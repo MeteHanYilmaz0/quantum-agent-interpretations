@@ -215,6 +215,15 @@ class LabRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(200, res)
                 return
 
+            if path == "/api/run/phase6":
+                from experiments.phase6_everett_stress_test import run_phase6_custom
+
+                max_res = int(body.get("max_resolution", 64))
+                seed = int(body.get("seed", 42))
+                res = run_phase6_custom(max_resolution=max_res, seed=seed)
+                self._send_json(200, res)
+                return
+
             self._send_json(404, {"error": f"Unknown API endpoint: {path}"})
         except Exception as exc:
             self._send_json(500, {"error": str(exc)})

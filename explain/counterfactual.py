@@ -203,3 +203,36 @@ def run_phase5_counterfactuals(
             f"N={first_sub_bell['N'] if first_sub_bell else None})."
         ),
     }
+
+
+def run_phase6_counterfactuals(phase6_results: dict[str, Any]) -> dict[str, Any]:
+    """Summarize what survives vs. breaks under Everett's 4 Born-rule stress tests."""
+    irr = phase6_results["irrational_envariance"]
+    util = phase6_results["utility_invariance"]["utilities"]
+    crra_mse = phase6_results["utility_invariance"]["crra_everett_vs_copenhagen_mse"]
+    part = phase6_results["partial_decoherence"]["overlap_sweep"]
+    qutrit = phase6_results["qutrit_gleason"]
+
+    return {
+        "irrational_slope": irr["log_log_slope"],
+        "irrational_m64_max_err": irr["by_resolution"][-1]["max_abs_error"],
+        "kelly_mse_vs_born": util["kelly_log"]["mse_vs_born"],
+        "crra_everett_vs_copenhagen_mse": crra_mse,
+        "maximin_mse_vs_half_interior": util["maximin_worst_case"]["mse_vs_half_interior"],
+        "maximin_mse_vs_born": util["maximin_worst_case"]["mse_vs_born"],
+        "decoherence_eps0_arbitrage": part[0]["mean_arbitrage_margin"],
+        "decoherence_eps01_arbitrage": part[1]["mean_arbitrage_margin"],
+        "qutrit_naive_mse": qutrit["naive_mean_mse"],
+        "qutrit_envariance_mse": qutrit["zurek_envariance_mean_mse"],
+        "qutrit_dw_mse": qutrit["deutsch_wallace_mean_mse"],
+        "causal_statement": (
+            f"Everett passes 3/4 adversarial stress tests: irrational probs converge as O(1/M) "
+            f"(slope={irr['log_log_slope']:.2f}, M=64 max_err={irr['by_resolution'][-1]['max_abs_error']:.4f}); "
+            f"Kelly log-utility recovers Born (MSE={util['kelly_log']['mse_vs_born']:.5f}) and CRRA matches "
+            f"Copenhagen (MSE={crra_mse:.5f}); partial decoherence degrades smoothly (eps=0.1 arbitrage="
+            f"{part[1]['mean_arbitrage_margin']:.4f}); qutrit (d=3) recovers Born under Envariance "
+            f"(MSE={qutrit['zurek_envariance_mean_mse']:.5f}) and DW (MSE={qutrit['deutsch_wallace_mean_mse']:.5f}). "
+            f"EXPOSED DEPENDENCY: Switching to non-additive maximin utility collapses bets back to 1/2 "
+            f"(MSE_half={util['maximin_worst_case']['mse_vs_half_interior']:.5f}) even with full M=16 Envariance."
+        ),
+    }

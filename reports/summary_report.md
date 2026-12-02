@@ -28,7 +28,7 @@
 - **Nedensel Çıkarım:** At g=0 (no decoherence), environment fragments carry zero system information (latent_R2=0.0000). Coupling crosses the 0.90 pointer-alignment threshold at g_c=0.050, reaching fidelity=1.0000 at g=pi/4 and tracking arbitrary rotated axes (alignment=1.0000).
 
 ## Faz 3: Wigner'in Arkadaşı ve Frauchiger-Renner Kripke Doğrulaması
-- **Üniter** $`P(W_1=\text{ok}, W_2=\text{ok})`$: `0.083333` (Teorik: `1/12 = 0.083333`)
+- **Üniter** $`P(W_1=\mathrm{ok}, W_2=\mathrm{ok})`$: `0.083333` (Teorik: `1/12 = 0.083333`)
 - **Nedensel Çıkarım:** Wigner's optimal strategy flips from interference_test to record_read at gamma_c=0.5 for Everett/Bohm/QBism. In GRW, even at gamma=0, spontaneous collapse destroys interference above N_c=13.86 (lambda=0.05). Shifting Copenhagen's Heisenberg cut from Wigner to Friend flips P(Phi+) from 1.0 to 0.5.
 
 | Yorum | Q (Üniterlik) | S (Tekil Sonuç) | C (Ajan Tutarlılığı) | M (Hafıza Kararlılığı) | İhlal Edilen Aksiyom |
@@ -72,10 +72,10 @@
 
 ## Faz 5: Bell/CHSH Yerel-Olmama, Tsirelson Öğrenimi ve GRW Çöküşü
 - **Klasik LHV Maksimum** $`S`$: `2.0000` | **Öğrenilen Kuantum** $`S`$: `2.8284`
-- **GRW Kritik Ölçek** ($`N_{\text{Bell}}`$): `6.93`
+- **GRW Kritik Ölçek** ($`N_{\mathrm{Bell}}`$): `6.93`
 - **Nedensel Çıkarım:** All 16 deterministic local hidden-variable strategies are capped at S=2.00 (P_win=0.75). Differentiable Adam agents discover Tsirelson angles achieving S=2.8284 (P_win=0.8536). Under GRW spontaneous collapse, S(N) decays as 2*sqrt(2)*exp(-lambda*N*tau) and crosses below the Bell bound S=2.0 at N_Bell=6.93 (first discrete crossing at N=7).
 
-| Yorum | L (Yerellik) | S (Tekil Sonuç) | R (Gerçekçilik) | I (Ölçüm Bağımsızlığı) | $S$ Değeri | İhlal Edilen Aksiyom |
+| Yorum | L (Yerellik) | S (Tekil Sonuç) | R (Gerçekçilik) | I (Ölçüm Bağımsızlığı) | $`S`$ Değeri | İhlal Edilen Aksiyom |
 | :--- | :---: | :---: | :---: | :---: | ---: | :--- |
 | `classical_lhv` | ✓ | ✓ | ✓ | ✓ | 2.0000 | `Yok (S <= 2.0)` |
 | `bohm` | ✗ | ✓ | ✓ | ✓ | 2.8284 | `L` |
@@ -83,3 +83,11 @@
 | `copenhagen` | ✓ | ✓ | ✗ | ✓ | 2.8284 | `R` |
 | `qbism` | ✓ | ✓ | ✗ | ✓ | 2.8284 | `R` |
 | `grw` | ✗ | ✓ | ✓ | ✓ | 1.7155 | `L` |
+
+## Faz 6: Everett Born Kuralı Stres Testi (Saldırı Testleri)
+- **İrrasyonel Envariance Yakınsama Eğimi:** `-0.96` (M=64 maks. hata: `0.0071`)
+- **Fayda Değişmezliği:** Kelly Log MSE = `0.00010` | CRRA (Everett vs Kopenhag) MSE = `0.00018`
+- **Açığa Çıkan Bağımlılık (Maximin):** Envariance açıkken bile `maximin_worst_case` **`1/2` tuzağına çöker** (MSE_half=`0.00224`, MSE_Born=`0.09194`)
+- **Kısmi Dekoherans Kararlılığı:** $`\epsilon = 0.0`$ arbitraj = `1.83e-17` | $`\epsilon = 0.1`$ arbitraj = `0.0299`
+- **Qutrit** ($`d=3`$, Gleason Rejimi): Naif MSE = `0.04297` | Zurek Envariance MSE = `0.00000` | Deutsch–Wallace MSE = `0.00000`
+- **Nedensel Çıkarım:** Everett passes 3/4 adversarial stress tests: irrational probs converge as O(1/M) (slope=-0.96, M=64 max_err=0.0071); Kelly log-utility recovers Born (MSE=0.00010) and CRRA matches Copenhagen (MSE=0.00018); partial decoherence degrades smoothly (eps=0.1 arbitrage=0.0299); qutrit (d=3) recovers Born under Envariance (MSE=0.00000) and DW (MSE=0.00000). EXPOSED DEPENDENCY: Switching to non-additive maximin utility collapses bets back to 1/2 (MSE_half=0.00224) even with full M=16 Envariance.

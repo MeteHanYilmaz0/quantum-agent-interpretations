@@ -1026,4 +1026,81 @@
       drawPhase5();
     }
   });
+
+  // ---------------- PHASE 6 (EVERETT STRESS TEST) ----------------
+  const p6 = DATA.phase6;
+  if (p6) {
+    // 6A: Irrational convergence
+    const irr = p6.irrational_envariance;
+    document.getElementById("p6-irr-metrics").innerHTML =
+      `<div class="metric-badge">Log-Log Eğimi: <strong>${irr.log_log_slope.toFixed(2)}</strong></div>` +
+      `<div class="metric-badge">M=64 Maks. Hata: <strong>${irr.by_resolution[irr.by_resolution.length - 1].max_abs_error.toFixed(4)}</strong></div>` +
+      `<div class="metric-badge">Durum: <strong class="${irr.passed ? "ok" : "fail"}">${irr.passed ? "GEÇTİ ✓" : "KALDI ✗"}</strong></div>`;
+
+    const cIrr = document.getElementById("canvas-p6-irr").getContext("2d");
+    const wI = 620, hI = 240, padI = { l: 50, r: 20, t: 20, b: 32 };
+    cIrr.clearRect(0, 0, wI, hI);
+    const maxErr = Math.max(0.15, ...irr.by_resolution.map((r) => r.max_abs_error));
+    cIrr.strokeStyle = "#34d399"; cIrr.lineWidth = 2.4; cIrr.beginPath();
+    irr.by_resolution.forEach((r, i) => {
+      const x = padI.l + (i / (irr.by_resolution.length - 1)) * (wI - padI.l - padI.r);
+      const y = padI.t + (1 - r.mean_abs_error / maxErr) * (hI - padI.t - padI.b);
+      if (i === 0) cIrr.moveTo(x, y); else cIrr.lineTo(x, y);
+      cIrr.fillStyle = "#e6ecff"; cIrr.font = "11px sans-serif";
+      cIrr.fillText(`M=${r.M}`, x - 12, hI - 10);
+    });
+    cIrr.stroke();
+
+    // 6B: Utility invariance vs Maximin
+    const u = p6.utility_invariance.utilities;
+    document.getElementById("p6-util-metrics").innerHTML =
+      `<div class="metric-badge">Kelly MSE: <strong>${u.kelly_log.mse_vs_born.toFixed(5)}</strong></div>` +
+      `<div class="metric-badge">CRRA Eşleşme MSE: <strong>${p6.utility_invariance.crra_everett_vs_copenhagen_mse.toFixed(5)}</strong></div>` +
+      `<div class="metric-badge">Maximin → 1/2 MSE: <strong class="fail">${u.maximin_worst_case.mse_vs_half_interior.toFixed(5)}</strong></div>`;
+
+    const cUtil = document.getElementById("canvas-p6-util").getContext("2d");
+    cUtil.clearRect(0, 0, wI, hI);
+    const ths = p6.utility_invariance.thetas;
+    [
+      { vals: p6.utility_invariance.born_reference, color: "#ffffff55", dash: [4, 4] },
+      { vals: u.kelly_log.learned_bets, color: "#34d399", dash: [] },
+      { vals: u.crra_risk_averse.learned_bets, color: "#38bdf8", dash: [] },
+      { vals: u.maximin_worst_case.learned_bets, color: "#f87171", dash: [] },
+    ].forEach((s) => {
+      cUtil.save(); cUtil.setLineDash(s.dash); cUtil.strokeStyle = s.color; cUtil.lineWidth = 2.2;
+      cUtil.beginPath();
+      ths.forEach((th, i) => {
+        const x = padI.l + (th / Math.PI) * (wI - padI.l - padI.r);
+        const y = padI.t + (1 - s.vals[i]) * (hI - padI.t - padI.b);
+        if (i === 0) cUtil.moveTo(x, y); else cUtil.lineTo(x, y);
+      });
+      cUtil.stroke(); cUtil.restore();
+    });
+
+    // 6C: Partial decoherence
+    const dec = p6.partial_decoherence.overlap_sweep;
+    const cDec = document.getElementById("canvas-p6-dec").getContext("2d");
+    const hD = 220;
+    cDec.clearRect(0, 0, wI, hD);
+    cDec.strokeStyle = "#fbbf24"; cDec.lineWidth = 2.4; cDec.beginPath();
+    dec.forEach((r, i) => {
+      const x = padI.l + r.overlap_eps * (wI - padI.l - padI.r);
+      const y = padI.t + (1 - Math.min(1, r.mean_arbitrage_margin / 0.35)) * (hD - padI.t - padI.b);
+      if (i === 0) cDec.moveTo(x, y); else cDec.lineTo(x, y);
+    });
+    cDec.stroke();
+    cDec.fillStyle = "#98a6cf"; cDec.font = "11px sans-serif";
+    cDec.fillText("ε = 0 (Tam Dekoherans)", padI.l, hD - 10);
+    cDec.fillText("ε = 0.95", wI - 70, hD - 10);
+
+    // 6D: Qutrit
+    const q = p6.qutrit_gleason;
+    document.getElementById("p6-qutrit-metrics").innerHTML =
+      `<div class="metric-badge">Naif MSE: <strong class="fail">${q.naive_mean_mse.toFixed(5)}</strong></div>` +
+      `<div class="metric-badge">Zurek Envariance MSE: <strong class="ok">${q.zurek_envariance_mean_mse.toFixed(5)}</strong></div>` +
+      `<div class="metric-badge">Deutsch-Wallace MSE: <strong class="ok">${q.deutsch_wallace_mean_mse.toFixed(5)}</strong></div>`;
+    if (DATA.counterfactuals && DATA.counterfactuals.phase6) {
+      document.getElementById("cf-phase6-box").textContent = DATA.counterfactuals.phase6.causal_statement;
+    }
+  }
 })();

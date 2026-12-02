@@ -11,6 +11,7 @@ from experiments.phase3_wigners_friend import (
 )
 from experiments.phase4_double_slit_eraser import run_phase4_custom, run_phase4_suite
 from experiments.phase5_bell_chsh import run_phase5_custom, run_phase5_suite
+from experiments.phase6_everett_stress_test import run_phase6_custom, run_phase6_suite
 from experiments.stats_benchmark import run_multiseed_benchmark
 
 __all__ = [
@@ -27,4 +28,6 @@ __all__ = [
     "run_phase4_suite",
     "run_phase5_custom",
     "run_phase5_suite",
+    "run_phase6_custom",
+    "run_phase6_suite",
 ]

@@ -14,6 +14,7 @@ from experiments.phase2_pointer_darwinism import run_phase2_suite
 from experiments.phase3_wigners_friend import run_phase3_suite
 from experiments.phase4_double_slit_eraser import run_phase4_suite
 from experiments.phase5_bell_chsh import run_phase5_suite
+from experiments.phase6_everett_stress_test import run_phase6_suite
 from experiments.stats_benchmark import run_multiseed_benchmark
 from explain.counterfactual import (
     run_phase1_counterfactuals,
@@ -21,6 +22,7 @@ from explain.counterfactual import (
     run_phase3_counterfactuals,
     run_phase4_counterfactuals,
     run_phase5_counterfactuals,
+    run_phase6_counterfactuals,
 )
 from explain.epistemic_logic import verify_bell_chsh_axioms, verify_frauchiger_renner_kripke
 
@@ -147,6 +149,20 @@ def _build_markdown_report(results: dict) -> str:
             f"| `{name}` | {'✓' if ax['L'] else '✗'} | {'✓' if ax['S'] else '✗'} | {'✓' if ax['R'] else '✗'} | {'✓' if ax['I'] else '✗'} | {rep['S_value']:.4f} | `{viol}` |"
         )
 
+    cf6 = results["counterfactuals"]["phase6"]
+    lines.extend(
+        [
+            "",
+            "## Faz 6: Everett Born Kuralı Stres Testi (Saldırı Testleri)",
+            f"- **İrrasyonel Envariance Yakınsama Eğimi:** `{cf6['irrational_slope']:.2f}` (M=64 maks. hata: `{cf6['irrational_m64_max_err']:.4f}`)",
+            f"- **Fayda Değişmezliği:** Kelly Log MSE = `{cf6['kelly_mse_vs_born']:.5f}` | CRRA (Everett vs Kopenhag) MSE = `{cf6['crra_everett_vs_copenhagen_mse']:.5f}`",
+            f"- **Açığa Çıkan Bağımlılık (Maximin):** Envariance açıkken bile `maximin_worst_case` **`1/2` tuzağına çöker** (MSE_half=`{cf6['maximin_mse_vs_half_interior']:.5f}`, MSE_Born=`{cf6['maximin_mse_vs_born']:.5f}`)",
+            f"- **Kısmi Dekoherans Kararlılığı:** $`\\epsilon = 0.0`$ arbitraj = `{cf6['decoherence_eps0_arbitrage']:.2e}` | $`\\epsilon = 0.1`$ arbitraj = `{cf6['decoherence_eps01_arbitrage']:.4f}`",
+            f"- **Qutrit** ($`d=3`$, Gleason Rejimi): Naif MSE = `{cf6['qutrit_naive_mse']:.5f}` | Zurek Envariance MSE = `{cf6['qutrit_envariance_mse']:.5f}` | Deutsch–Wallace MSE = `{cf6['qutrit_dw_mse']:.5f}`",
+            f"- **Nedensel Çıkarım:** {cf6['causal_statement']}",
+        ]
+    )
+
     return "\n".join(lines) + "\n"
 
 
@@ -219,6 +235,15 @@ def main() -> None:
         f"Learned S={cf5['quantum_learned_S']:.4f} | GRW N_Bell={cf5['grw_critical_N_bell']:.2f}"
     )
 
+    phase6 = run_phase6_suite(seed=42)
+    cf6 = run_phase6_counterfactuals(phase6)
+    print(
+        f"[Phase 6]  irr_slope={cf6['irrational_slope']:.2f} | "
+        f"kelly_mse={cf6['kelly_mse_vs_born']:.5f} | "
+        f"maximin_half_mse={cf6['maximin_mse_vs_half_interior']:.5f} | "
+        f"qutrit_env_mse={cf6['qutrit_envariance_mse']:.5f}"
+    )
+
     results = {
         "phase0_audit": audit,
         "phase1": phase1,
@@ -229,6 +254,7 @@ def main() -> None:
         "qbism_active_inference": qbism_active_inference,
         "phase4": phase4,
         "phase5": phase5,
+        "phase6": phase6,
         "bell_axioms": bell_axioms,
         "counterfactuals": {
             "phase1": cf1,
@@ -236,6 +262,7 @@ def main() -> None:
             "phase3": cf3,
             "phase4": cf4,
             "phase5": cf5,
+            "phase6": cf6,
         },
     }
 

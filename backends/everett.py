@@ -136,3 +136,58 @@ class EverettBackend:
         # Event E = {|00>, |10>} (index 0 and index 2)
         norm_sq = float((abs(psi[0]) ** 2 + abs(psi[2]) ** 2).item())
         return math.sqrt(max(0.0, min(1.0, norm_sq)))
+
+    def apply_qutrit_envariance_fine_graining(
+        self, counts: tuple[int, int, int], m_total: int = 16
+    ) -> tuple[Tensor, list[BranchNode]]:
+        """Unitary Zurek-envariance micro-branching for a 3-outcome qutrit (d=3).
+
+        System S=(q0,q1) encodes {|00>=0, |01>=1, |10>=2}; Memory M=(q2,q3) copies S;
+        Environment E=(q4..) has dimension m_total.
+        """
+        if m_total <= 0 or (m_total & (m_total - 1)) != 0:
+            raise ValueError("m_total must be a positive power of 2")
+        k0, k1, k2 = (int(counts[0]), int(counts[1]), int(counts[2]))
+        if k0 < 0 or k1 < 0 or k2 < 0 or (k0 + k1 + k2) != m_total:
+            raise ValueError(f"counts {counts} must be non-negative and sum to {m_total}")
+
+        n_env = int(math.log2(m_total))
+        n_qubits = 4 + n_env
+
+        # Prepare qutrit state on (q0, q1) via exact unitary statevector on 2 qubits
+        qutrit = torch.zeros(4, dtype=DTYPE)
+        qutrit[0] = math.sqrt(k0 / m_total)
+        qutrit[1] = math.sqrt(k1 / m_total)
+        qutrit[2] = math.sqrt(k2 / m_total)
+        u_qutrit = _householder_from_e0(qutrit)
+
+        psi = basis_state((0,) * n_qubits)
+        # Apply u_qutrit on (q0, q1)
+        psi_s = psi.reshape(4, -1)
+        psi = (u_qutrit @ psi_s).reshape(-1)
+        # Entangle memory M=(q2, q3) with S=(q0, q1)
+        psi = apply_cnot(psi, control=0, target=2, n_qubits=n_qubits)
+        psi = apply_cnot(psi, control=1, target=3, n_qubits=n_qubits)
+
+        # Build 3 disjoint equal-amplitude environment unitaries
+        offsets = [(0, k0), (k0, k0 + k1), (k0 + k1, m_total)]
+        unitaries: list[Tensor] = []
+        for start, end in offsets:
+            size = end - start
+            if size > 0:
+                vec = torch.zeros(m_total, dtype=DTYPE)
+                vec[start:end] = 1.0 / math.sqrt(size)
+                unitaries.append(_householder_from_e0(vec))
+            else:
+                unitaries.append(torch.eye(m_total, dtype=DTYPE))
+
+        # Reshape into (S=4, M=4, E=m_total) and apply controlled unitaries for S in {0, 1, 2}
+        psi_view = psi.reshape(4, 4, m_total)
+        out = psi_view.clone()
+        for s_idx in range(3):
+            out[s_idx] = psi_view[s_idx] @ unitaries[s_idx].T
+        psi_out = out.reshape(-1)
+
+        agent_qubits = list(range(2, n_qubits))
+        branches = active_branches(psi_out, agent_qubits=agent_qubits, n_qubits=n_qubits)
+        return psi_out, branches

@@ -4,6 +4,7 @@ from explain.counterfactual import (
     run_phase3_counterfactuals,
     run_phase4_counterfactuals,
     run_phase5_counterfactuals,
+    run_phase6_counterfactuals,
 )
 from explain.epistemic_logic import (
     AxiomVerificationReport,
@@ -24,6 +25,7 @@ __all__ = [
     "run_phase3_counterfactuals",
     "run_phase4_counterfactuals",
     "run_phase5_counterfactuals",
+    "run_phase6_counterfactuals",
     "verify_bell_chsh_axioms",
     "verify_frauchiger_renner_kripke",
 ]
