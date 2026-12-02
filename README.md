@@ -1,4 +1,12 @@
-# Kuantum Yorumlarını Ajanlarla Test Etme (Quantum Interpretations Agent Lab)
+<p align="center">
+  <strong>English</strong> |
+  <a href="./docs/README.tr.md">Türkçe</a> |
+  <a href="./docs/README.de.md">Deutsch</a> |
+  <a href="./docs/README.es.md">Español</a> |
+  <a href="./docs/README.zh.md">中文</a>
+</p>
+
+# Testing Quantum Interpretations with Learning Agents (Quantum Interpretations Agent Lab)
 
 [![PyTorch complex128](https://img.shields.io/badge/PyTorch-complex128-EE4C2C?logo=pytorch&logoColor=white)](./core/quantum_kernel.py)
 [![Tests 23/23](https://img.shields.io/badge/pytest-23%2F23%20passed-2ea44f)](./tests/)
@@ -6,29 +14,29 @@
 [![5 Interpretations](https://img.shields.io/badge/Interpretations-5%20Backends-8b5cf6)](./backends/)
 [![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](./video_3d/output/quantum_experiments_3d.mp4)
 
-**Everett (Çoklu Dünyalar)**, **Kopenhag**, **Bohm Mekaniği (Pilot Dalga)**, **GRW Spontan Çöküş** ve **QBism** yorumlarını; döngüsellikten arındırılmış (*non-circular*), şeffaf (*glass-box*) bir PyTorch `complex128` tensör çekirdeği üzerinde öğrenen ajanlar, sembolik regresyon, spektral pointer-baz hizalaması, Kripke kipli mantık doğrulayıcısı ve karşı-olgusal nedensellik motoruyla karşılaştıran deneysel araştırma platformu.
+An experimental research platform that evaluates **Everett (Many-Worlds)**, **Copenhagen**, **Bohmian Mechanics (Pilot-Wave)**, **GRW Spontaneous Collapse**, and **QBism** on a non-circular, glass-box PyTorch `complex128` tensor kernel using learning agents, symbolic regression, spectral pointer-basis alignment, a Kripke modal logic model checker, and a counterfactual causal intervention engine.
 
-> **Hızlı Erişim:**
-> - [Basitleştirilmiş Anlatım (README_SIMPLE.md)](./README_SIMPLE.md) — Herkes için sadeleştirilmiş özet
-> - [İnteraktif Sunum Slaytları (slides/index.html)](./slides/index.html) — Bölüm bazlı görsel sunum
-> - [İnteraktif Laboratuvar Arayüzü (lab_ui/index.html)](./lab_ui/index.html) — Tarayıcıda çevrimdışı veya `lab_server.py` ile canlı deneyler
-> - [3B Deney Videosu (quantum_experiments_3d.mp4)](./video_3d/output/quantum_experiments_3d.mp4) — Three.js + SwiftShader ile üretilmiş 3B anlatım
-> - [Otomatik Bilimsel Özet Raporu (summary_report.md)](./reports/summary_report.md) — Doğrudan deney çıktılarından derlenen ham rapor
+> **Quick Access:**
+> - [Plain-Language Guide (README_SIMPLE.md)](./README_SIMPLE.md) — Intuition-first overview for everyone
+> - [Interactive Presentation — English (slides/index.html)](./slides/index.html) | [Türkçe (slides/index_tr.html)](./slides/index_tr.html)
+> - [Interactive Lab UI (lab_ui/index.html)](./lab_ui/index.html) — Run offline in your browser or live via `lab_server.py`
+> - [3D Experiment Video (quantum_experiments_3d.mp4)](./video_3d/output/quantum_experiments_3d.mp4) — Three.js + SwiftShader 3D walkthrough
+> - [Automated Scientific Summary Report (summary_report.md)](./reports/summary_report.md) — Raw report compiled directly from experiment outputs
 
 ---
 
-## Görsel Galeri (3B Anahtar Kareler)
+## Visual Gallery (3D Keyframes)
 
-| Faz 1: Everett 16-Dallı Born Ağacı | Faz 4: 24 Kesişmeyen Bohm Çift-Yarık Yörüngesi |
+| Phase 1: Everett 16-Branch Born Tree | Phase 4: 24 Non-Crossing Bohmian Double-Slit Trajectories |
 | :---: | :---: |
 | ![Everett 16-branch Born tree](./video_3d/output/keyframes/ch1.png) | ![24 non-crossing Bohmian double-slit trajectories](./video_3d/output/keyframes/ch4.png) |
-| *Üniter $M=16$ envariance mikro-dallanması ve Born olasılıklarının ($\cos^2(\theta/2)$) öğrenimi* | *Pilot-dalga hız alanı altında kesişmeyen 24 Bohm yörüngesi ve $V^2 + D^2 = 1$ tamamlayıcılığı* |
+| Unitary $`M=16`$ envariance micro-branching and discovery of Born probabilities $`\cos^2(\theta/2)`$ | 24 non-crossing Bohmian trajectories under the pilot-wave velocity field and $`V^2 + D^2 = 1`$ complementarity |
 
 ---
 
-## Sistem Mimarisi
+## System Architecture
 
-Platform, ajanların fiziksel çekirdekteki gizli genliklere veya Born formüllerine sızmasını engelleyen dört katmanlı bir **cam kutu (glass-box)** mimarisi üzerine kuruludur:
+The platform is built on a four-layer **glass-box** architecture that prevents learning agents from leaking hidden amplitudes or hard-coded Born formulas from the physical kernel:
 
 ```mermaid
 flowchart LR
@@ -37,26 +45,26 @@ flowchart LR
     C --> D["Formal & Counterfactual Explainers<br/>(Symbolic Regression, Spectral, Kripke, Causal)"]
 ```
 
-1. **Glass-Box Tensor Core ([core/quantum_kernel.py](./core/quantum_kernel.py)):** Saf `complex128` üniter evrim, kısmi iz (*partial trace*), Kraus kanalları ve 5 yorum arka ucu ([backends/](./backends/)).
-2. **Leak-Proof Epistemic Wall ([core/epistemic_boundary.py](./core/epistemic_boundary.py)):** Ajanlara yalnızca gözlemlenebilir alt sistem/kayıt bilgisini veren sızıntısız filtre ve çekirdek/Everett kodunda `Born`/olasılık kestirmesi yasaklayan AST denetçisi.
-3. **Learning Agents ([experiments/](./experiments/)):** Dallanan bahis ajanları, öz-kodlayıcı (*autoencoder*) temsil öğrenicileri, aktif çıkarım (*active inference*) ajanları ve Bell/CHSH açı optimize edicileri.
-4. **Formal & Counterfactual Explainers ([explain/](./explain/)):** Sembolik regresyon, spektral hizalama, Kripke/Bell aksiyom doğrulayıcıları ve karşı-olgusal müdahale (*do-intervention*) motoru.
+1. **Glass-Box Tensor Core ([core/quantum_kernel.py](./core/quantum_kernel.py)):** Pure `complex128` unitary evolution, partial trace, Kraus channels, and 5 interpretation backends ([backends/](./backends/)).
+2. **Leak-Proof Epistemic Wall ([core/epistemic_boundary.py](./core/epistemic_boundary.py)):** A leak-proof observation filter exposing only observable subsystem/register records to agents, paired with an AST auditor forbidding `Born` or probability heuristics in the kernel and Everett code.
+3. **Learning Agents ([experiments/](./experiments/)):** Branching betting agents, autoencoder representation learners, active inference agents, and Bell/CHSH angle optimizers.
+4. **Formal & Counterfactual Explainers ([explain/](./explain/)):** Symbolic regression, spectral alignment, Kripke/Bell axiom verifiers, and a counterfactual `do(...)` intervention engine.
 
 ---
 
-## Faz 0 – Faz 5 Bilimsel Bulgular ve Doğrulanmış Metrikler
+## Phase 0 – Phase 5 Scientific Findings & Verified Metrics
 
-### Faz 0: Sıfır-Döngüsellik (Zero-Circularity) Denetimi
-- **AST Denetim Durumu:** `PASSED`
-- **Denetlenen Modüller:** [`quantum_kernel.py`](./core/quantum_kernel.py), [`everett.py`](./backends/everett.py)
-- **Doğrulama:** Çekirdek ve Everett dallanma mantığında Born kuralını önceden kodlayan (*hard-coded*) hiçbir olasılık kestirmesi bulunmadığı statik AST analiziyle kanıtlanmıştır.
+### Phase 0: Zero-Circularity Audit
+- **AST Audit Status:** `PASSED`
+- **Audited Modules:** [`quantum_kernel.py`](./core/quantum_kernel.py), [`everett.py`](./backends/everett.py)
+- **Verification:** Static AST analysis proves that no probability heuristics or hard-coded Born rules exist anywhere in the tensor kernel or Everett branching logic.
 
 ---
 
-### Faz 1: Dallanan Bahis ve Born Kuralı Keşfi (Sembolik Regresyon)
-Ajanlar yalnızca dal etiketleri ve ödül geri bildirimi görerek bahis politikası öğrenir; sembolik regresyon bu politikanın analitik yasasını çıkarır:
+### Phase 1: Branching Betting & Born Rule Discovery (Symbolic Regression)
+Agents learn betting policies solely from branch labels and reward feedback; symbolic regression extracts the closed-form analytical law of the learned policy:
 
-| Deney Kolu | Keşfedilen Formül | MSE (Born) | MSE (0.5 İç Bölge) | $R^2$ |
+| Experiment Arm | Discovered Formula | MSE (Born) | MSE (0.5 Interior) | $`R^2`$ |
 | :--- | :--- | ---: | ---: | ---: |
 | `naive_branch_counting` | `1/2` | 0.09563 | 0.00520 | -0.0013 |
 | `zurek_envariance` | `cos(theta/2)**2` | 0.00006 | 0.10882 | 0.9997 |
@@ -65,16 +73,20 @@ Ajanlar yalnızca dal etiketleri ve ödül geri bildirimi görerek bahis politik
 | `deutsch_wallace_no_symmetry` | `1 - sin(theta/2)**6.9051` | 0.06481 | 0.15812 | 0.9998 |
 | `copenhagen_baseline` | `cos(theta/2)**2` | 0.00016 | 0.10490 | 0.9986 |
 
-**Karşı-Olgusal Bulgular:**
-- **Zurek Envariance ($M=16$ eş-normlu mikro-dal):** Simetri/envariance olmadan ağırlıksız dal sayımı `1/2` sabit politikasına yakınsar ($\text{MSE}_{0.5} = 0.00520$). Üniter $M=16$ mikro-dallanma açıldığında keşfedilen yasa $\cos^2(\theta/2)$ olur ($\text{MSE}_{\text{Born}} = 0.00006$).
-- **Deutsch–Wallace Artzamanlı Tutarlılık Ablasyonu (`use_diachronic=False`):** Tam Deutsch–Wallace ajanları $\cos^2(\theta/2)$ bulurken ($\text{MSE}_{\text{Born}} = 0.00008$), artzamanlı tutarlılık kapatıldığında politika `1/2`'ye çöker ($\text{MSE}_{0.5} = 0.00771$).
-- **Deutsch–Wallace Değiş-Tokuş Simetrisi Ablasyonu (`use_symmetry=False`):** Simetri kaldırıldığında ajan Born-dışı asimetrik yasalara (`1 - sin(theta/2)**6.9051`, $\text{MSE}_{\text{Born}} = 0.06481$) kayar.
+$$
+P_{\mathrm{Born}}(\theta) = \cos^2\!\left(\frac{\theta}{2}\right)
+$$
 
-**Çoklu-Tohum İstatistiksel Karşılaştırma (5 Tohum: `[11, 22, 33, 42, 55]`, %95 Güven Aralığı):**
-- **Welch t-testi (Naive vs Zurek Envariance):** $p = 3.943 \times 10^{-8}$
-- **Welch t-testi (Naive vs Deutsch–Wallace):** $p = 3.923 \times 10^{-8}$
+**Counterfactual Findings:**
+- **Zurek Envariance ($`M=16`$ equal-norm micro-branches):** Without symmetry/envariance, unweighted branch counting converges to the constant `1/2` policy ($`\mathrm{MSE}_{0.5} = 0.00520`$). Enabling unitary $`M=16`$ micro-branching shifts the discovered law to $`\cos^2(\theta/2)`$ ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00006`$).
+- **Deutsch–Wallace Diachronic Consistency Ablation (`use_diachronic=False`):** Full Deutsch–Wallace converges to $`\cos^2(\theta/2)`$ ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00008`$), whereas disabling diachronic consistency collapses the policy back to `1/2` ($`\mathrm{MSE}_{0.5} = 0.00771`$).
+- **Deutsch–Wallace Exchange Symmetry Ablation (`use_symmetry=False`):** Removing exchange symmetry allows non-Born asymmetric laws (`1 - sin(theta/2)**6.9051`, $`\mathrm{MSE}_{\mathrm{Born}} = 0.06481`$).
 
-| Faz 1A Kolu | Ortalama MSE | Std | %95 Güven Aralığı |
+**Multi-Seed Statistical Comparison (5 Seeds: `[11, 22, 33, 42, 55]`, 95% Confidence Interval):**
+- **Welch's t-test (Naive vs Zurek Envariance):** $`p = 3.943 \times 10^{-8}`$
+- **Welch's t-test (Naive vs Deutsch–Wallace):** $`p = 3.923 \times 10^{-8}`$
+
+| Phase 1A Arm | Mean MSE | Std | 95% Confidence Interval |
 | :--- | ---: | ---: | :---: |
 | `naive_branch_counting` | 0.09234 | 0.00186 | `[0.09003, 0.09465]` |
 | `zurek_envariance` | 0.00007 | 0.00002 | `[0.00005, 0.00009]` |
@@ -84,15 +96,15 @@ Ajanlar yalnızca dal etiketleri ve ödül geri bildirimi görerek bahis politik
 
 ---
 
-### Faz 2: Kuantum Darwinizmi ve Pointer Bazı Keşfi
-Çevre parçacıklarından (*environment fragments*) sistemi yeniden kurmaya çalışan ajanlar, dekoherans eşiği geçildiğinde pointer bazını kendiliğinden keşfeder:
+### Phase 2: Quantum Darwinism & Pointer Basis Discovery
+Agents attempting to reconstruct the system state from environment fragments spontaneously discover the pointer basis once decoherence coupling crosses a critical threshold:
 
-- **Eşik Çiftlenim ($g_c$):** `0.050` (`0.05`) — $0.90$ pointer-hizalanma eşiğinin geçildiği nokta.
-- **$g = 0$ (Dekoherans Yok):** Çevre parçacıkları sıfır sistem bilgisi taşır ($\text{latent } R^2 = 0.0000$).
-- **$g = \pi/4$ Pointer Ekseni Hizalanması:** `1.0000` (Fidelity: `1.0000`).
-- **Döndürülmüş Eksen Testi Hizalanması:** `1.0000`.
+- **Critical Coupling ($`g_c`$):** `0.05` (`0.050`) — threshold where pointer-axis alignment crosses `0.90`.
+- **$`g = 0`$ (No Decoherence):** Environment fragments carry zero system information ($`\mathrm{latent}\ R^2 = 0.0000`$).
+- **$`g = \pi/4`$ Pointer Axis Alignment:** `1.0000` (Fidelity: `1.0000`).
+- **Rotated Axis Test Alignment:** `1.0000`.
 
-| Faz 2 Koşulu (5 Tohum) | Ortalama Hizalanma | Std | %95 Güven Aralığı |
+| Phase 2 Condition (5 Seeds) | Mean Alignment | Std | 95% Confidence Interval |
 | :--- | ---: | ---: | :---: |
 | `g_0.0` | 0.0000 | 0.0000 | `[0.0000, 0.0000]` |
 | `g_pi_4` | 1.0000 | 0.0000 | `[1.0000, 1.0000]` |
@@ -100,48 +112,58 @@ Ajanlar yalnızca dal etiketleri ve ödül geri bildirimi görerek bahis politik
 
 ---
 
-### Faz 3: Wigner'in Arkadaşı, Frauchiger–Renner Kripke Doğrulaması ve QBism
-- **Üniter $P(W_1 = \text{ok}, W_2 = \text{ok})$:** `0.083333` (Teorik: $1/12 = 0.083333$).
-- **Strateji Geçişi:** Everett, Bohm ve QBism için Wigner'in optimal stratejisi $\gamma_c = 0.5$ gürültü eşiğinde `interference_test` $\to$ `record_read` yönüne döner.
-- **GRW Kritik Ölçeği:** $\gamma = 0$ olsa bile spontan çöküş ($\lambda = 0.05$) $N_c = 13.86$ parçacık üstünde girişimi yok eder.
-- **Kopenhag Kesim Kayması:** Heisenberg kesimini Wigner'den Arkadaş'a kaydırmak $P(\Phi^+)$ değerini `1.0` $\to$ `0.5` seviyesine düşürür.
+### Phase 3: Wigner's Friend, Frauchiger–Renner Kripke Verification & QBism
+- **Unitary $`P(W_1 = \mathrm{ok}, W_2 = \mathrm{ok})`$:** `0.083333` (Theoretical: $`1/12 = 0.083333`$).
+- **Strategy Transition:** For Everett, Bohm, and QBism, Wigner's optimal strategy flips from `interference_test` to `record_read` at noise threshold $`\gamma_c = 0.5`$.
+- **GRW Critical Scale:** Even at $`\gamma = 0`$, spontaneous collapse ($`\lambda = 0.05`$) destroys interference above $`N_c = 13.86`$ particles.
+- **Copenhagen Cut Shift:** Shifting Copenhagen's Heisenberg cut from Wigner to the Friend flips $`P(\Phi^+)`$ from `1.0` to `0.5`.
 
-**Frauchiger–Renner Kripke Aksiyom Matrisi (`Q / S / C / M`):**
+**Frauchiger–Renner Kripke Axiom Matrix (`Q / S / C / M`):**
 
-| Yorum | Q (Üniterlik) | S (Tekil Sonuç) | C (Ajan Tutarlılığı) | M (Hafıza Kararlılığı) | İhlal Edilen Aksiyom |
+| Interpretation | Q (Unitarity) | S (Single Outcome) | C (Agent Consistency) | M (Memory Stability) | Violated Axiom |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | `everett` | ✓ | ✗ | ✓ | ✓ | `S` |
 | `grw` | ✗ | ✓ | ✓ | ✓ | `Q` |
 | `copenhagen_friend_cut` | ✗ | ✓ | ✓ | ✓ | `Q` |
-| `copenhagen_wigner_cut` | ✓ | ✓ | ✓ | ✓ | `Yok (Kesim-bağımlı)` |
+| `copenhagen_wigner_cut` | ✓ | ✓ | ✓ | ✓ | `None (Cut-dependent)` |
 | `bohm_equilibrium` | ✓ | ✓ | ✓ | ✗ | `M` |
 | `qbism` | ✓ | ✓ | ✗ | ✓ | `C` |
 
-**QBism SIC-POVM Aktif Çıkarım ve *Urgleichung*:**
-- **Başlangıç Entropisi:** `3.2581` $\to$ **Son Entropi:** `1.9309`
-- ***Urgleichung* Maksimum Hatası:** `2.78e-16`
-- **Dutch-Book Kâr Marjı (*Urgleichung* / İhlal):** `0.000000` / `0.2500`
+**QBism SIC-POVM Active Inference & *Urgleichung*:**
+- **Initial Entropy:** `3.2581` → **Final Entropy:** `1.9309`
+- ***Urgleichung* Maximum Error:** `2.78e-16`
+- **Dutch-Book Profit Margin (*Urgleichung* / Violation):** `0.000000` / `0.2500`
 
 ---
 
-### Faz 4: Çift Yarık, Gecikmeli Seçim Silgisi ve Bohm Yörüngeleri
-- **Englert Tamamlayıcılık Bağıntısı:** $V^2 + D^2 = 1.0000$ — tüm dedektör örtüşmelerinde maksimum sapma $|V^2 + D^2 - 1| = 4.44 \times 10^{-16}$.
-- **Gecikmeli Seçim Kuantum Silgisi:** Alt-topluluklarda ($+/-$) görünürlük $V_{\text{erased}} = 1.000$ olarak geri kazanılırken toplam desende görünürlük `0.000` kalır (**geriye-nedensel sinyal sıfırlığı:** `True`, İz Uzaklığı / *Trace Distance*: `1.67e-16`).
-- **Yorum Farklılaşması:** Kopenhag kesimini dedektöre yerleştirmek $V_{\text{erased}}$'i `1.0` $\to$ `0.0` yapar; GRW ise $N=80$'de $V_{\text{erased}}$'i üstel olarak `0.0183`'e bastırır.
-- **Bohm Pilot-Dalga Yörüngeleri:** `24` yörünge simüle edilmiş ve **kesişmeme doğrulaması** `True` çıkmıştır.
+### Phase 4: Double-Slit, Delayed-Choice Eraser & Bohmian Trajectories
+
+$$
+V^2 + D^2 = 1
+$$
+
+- **Englert Complementarity:** $`V^2 + D^2 = 1.0000`$ — maximum deviation across all detector overlaps is $`\lvert V^2 + D^2 - 1 \rvert = 4.44 \times 10^{-16}`$.
+- **Delayed-Choice Quantum Eraser:** Sub-ensembles (+ / −) recover fringe visibility $`V_{\mathrm{erased}} = 1.000`$, while total pattern visibility remains `0.000` (**zero retrocausal signaling:** `True`, Trace Distance: `1.67e-16`).
+- **Interpretation Divergence:** Placing Copenhagen's cut at the detector collapses $`V_{\mathrm{erased}}`$ from `1.0` to `0.0`, while GRW suppresses $`V_{\mathrm{erased}}`$ exponentially to `0.0183` by $`N = 80`$.
+- **Bohm Pilot-Wave Trajectories:** `24` trajectories simulated with **non-crossing verification:** `True`.
 
 ---
 
-### Faz 5: Bell/CHSH Yerel-Olmama, Tsirelson Öğrenimi ve GRW Çöküşü
-- **Klasik Yerel Gizli Değişken (LHV):** 16 deterministik stratejinin tamamı $S = 2.0000$ ($P_{\text{win}} = 0.75$ / %75) sınırında kalır.
-- **Öğrenilen Kuantum Stratejisi:** Türevlenebilir Adam ajanları Tsirelson sınırını keşfeder: $S = 2.8284$ ($P_{\text{win}} = 0.8536$ / %85.4).
-- **GRW Spontan Çöküşü:** $S(N) = 2\sqrt{2}\exp(-\lambda N \tau)$ şeklinde azalır ve $N_{\text{Bell}} = 6.93$ kritik ölçeğinde Bell sınırının ($S=2.0$) altına iner (ilk ayrık geçiş $N=7$, rapordaki GRW değeri $S = 1.7155$).
+### Phase 5: Bell/CHSH Nonlocality, Tsirelson Learning & GRW Collapse
 
-**Bell/CHSH Aksiyom Matrisi (`L / S / R / I`):**
+$$
+S(N) = 2\sqrt{2}\,\exp(-\lambda N \tau)
+$$
 
-| Yorum | L (Yerellik) | S (Tekil Sonuç) | R (Gerçekçilik) | I (Ölçüm Bağımsızlığı) | $S$ Değeri | İhlal Edilen Aksiyom |
+- **Classical Local Hidden Variables (LHV):** All 16 deterministic strategies are capped at $`S = 2.0000`$ ($`P_{\mathrm{win}} = 0.75`$ / 75%).
+- **Learned Quantum Strategy:** Differentiable Adam agents discover Tsirelson angles achieving $`S = 2.8284`$ ($`P_{\mathrm{win}} = 0.8536`$ / 85.4%).
+- **GRW Spontaneous Collapse:** $`S(N)`$ decays exponentially and crosses below the Bell bound $`S = 2.0`$ at critical scale $`N_{\mathrm{Bell}} = 6.93`$ (first discrete crossing at $`N = 7`$, reported GRW value $`S = 1.7155`$).
+
+**Bell/CHSH Axiom Matrix (`L / S / R / I`):**
+
+| Interpretation | L (Locality) | S (Single Outcome) | R (Realism) | I (Measurement Independence) | $`S`$ Value | Violated Axiom |
 | :--- | :---: | :---: | :---: | :---: | ---: | :--- |
-| `classical_lhv` | ✓ | ✓ | ✓ | ✓ | 2.0000 | `Yok (S <= 2.0)` |
+| `classical_lhv` | ✓ | ✓ | ✓ | ✓ | 2.0000 | `None (S <= 2.0)` |
 | `bohm` | ✗ | ✓ | ✓ | ✓ | 2.8284 | `L` |
 | `everett` | ✓ | ✗ | ✓ | ✓ | 2.8284 | `S` |
 | `copenhagen` | ✓ | ✓ | ✗ | ✓ | 2.8284 | `R` |
@@ -150,80 +172,81 @@ Ajanlar yalnızca dal etiketleri ve ödül geri bildirimi görerek bahis politik
 
 ---
 
-## Terminoloji Sözlüğü
+## Terminology Glossary
 
-| Terim | Açıklama |
+| Term | Definition |
 | :--- | :--- |
-| **Zero-Circularity (Sıfır-Döngüsellik)** | Ajanların Born kuralını veya ölçüm olasılıklarını çekirdek koddan kopyalamadan, yalnızca ödül ve gözlem yoluyla keşfetmesi ilkesi (`epistemic_boundary.py` AST denetimi). |
-| **Envariance (Doluluk-Varyans Değişmezliği)** | Zurek'in, sistem-çevre dolanık durumunun yerel üniter dönüşümler altında değişmez kalmasından yararlanarak Born ağırlıklarını türettiği simetri ilkesi. |
-| **Deutsch–Wallace Teoremi** | Çoklu dünyalarda rasyonel karar kuramı aksiyomlarının (değiş-tokuş simetrisi + artzamanlı tutarlılık) zorunlu olarak Born kuralına yol açtığını gösteren teorem. |
-| **Kuantum Darwinizmi & Pointer Bazı** | Çevrenin, sistemin yalnızca belirli kararlı (*pointer*) durumlarını çoğaltarak klasik nesnelliği ortaya çıkarması. |
-| **Frauchiger–Renner & Kripke Modeli** | Gözlemci-içinde-gözlemci senaryolarında Üniterlik (`Q`), Tekil Sonuç (`S`), Tutarlılık (`C`) ve Hafıza (`M`) aksiyomlarının aynı anda sağlanamayacağını gösteren kipli mantık çerçevesi. |
-| **SIC-POVM & *Urgleichung*** | QBism'de tekil-olmayan bilgi-tam ölçümler (*Symmetric Informationally Complete POVM*) ve bunların olasılık tutarlılık denklemi; ihlali **Dutch-Book** (garanti zarar) açığına yol açar. |
-| **Englert Tamamlayıcılığı ($V^2 + D^2 = 1$)** | Çift yarıkta girişim görünürlüğü ($V$, *visibility*) ile hangi-yol ayırt edilebilirliğinin ($D$, *distinguishability*) toplam karesel sınırı. |
-| **Bell / CHSH ve Tsirelson Sınırı** | Klasik yerel gerçekçi kuramların $S \le 2.0$ sınırına karşılık kuantum mekaniğinin ulaştığı $S = 2\sqrt{2} \approx 2.8284$ maksimum korelasyon sınırı. |
-| **GRW Spontan Çöküşü** | Dalga fonksiyonunun parçacık sayısı ($N$) ve $\lambda$ hızıyla kendiliğinden yerelleştiğini varsayan doğrusal olmayan çöküş modeli ($N_c = 13.86$, $N_{\text{Bell}} = 6.93$). |
-| **Sembolik Regresyon & Karşı-Olgusal Motor** | Eğitilmiş ajan politikalarından kapalı-form matematiksel denklemler çıkaran (`symbolic_regression.py`) ve `do(...)` müdahaleleriyle nedensel yargı üreten (`counterfactual.py`) açıklanabilirlik katmanı. |
+| **Zero-Circularity** | The principle that agents discover the Born rule or measurement probabilities solely from rewards and observations without reading them from kernel code (enforced by `epistemic_boundary.py` AST audit). |
+| **Envariance (Entanglement-Assisted Invariance)** | Zurek's symmetry principle showing that an entangled system-environment state remains invariant under local unitary swaps, uniquely fixing Born weights. |
+| **Deutsch–Wallace Theorem** | Decision-theoretic proof that rational agents in Many-Worlds obeying exchange symmetry and diachronic consistency must bet according to the Born rule. |
+| **Quantum Darwinism & Pointer Basis** | The mechanism by which the environment redundantly copies stable *pointer* states of a system, giving rise to objective classical reality. |
+| **Frauchiger–Renner & Kripke Model** | A modal-logic framework demonstrating that Unitarity (`Q`), Single Outcome (`S`), Agent Consistency (`C`), and Memory Stability (`M`) cannot all hold simultaneously in Wigner's Friend scenarios. |
+| **SIC-POVM & *Urgleichung*** | Symmetric Informationally Complete POVMs used in QBism together with their probability consistency relation; violating it exposes an agent to a **Dutch-Book** (guaranteed loss). |
+| **Englert Complementarity ($`V^2 + D^2 = 1`$)** | The strict quadratic trade-off in a double-slit interferometer between fringe visibility ($`V`$) and which-way distinguishability ($`D`$). |
+| **Bell / CHSH & Tsirelson Bound** | Classical local-realistic theories are bounded by $`S \le 2.0`$, whereas quantum entanglement reaches the Tsirelson bound $`S = 2\sqrt{2} \approx 2.8284`$. |
+| **GRW Spontaneous Collapse** | A nonlinear collapse model where wavefunctions localize spontaneously at a rate scaling with particle count $`N`$ and $`\lambda`$ ($`N_c = 13.86`$, $`N_{\mathrm{Bell}} = 6.93`$). |
+| **Symbolic Regression & Counterfactual Engine** | The explainability layer extracting closed-form equations from trained policies (`symbolic_regression.py`) and testing causal claims via `do(...)` interventions (`counterfactual.py`). |
 
 ---
 
-## Hızlı Başlangıç (Tekrarlanabilir Çalıştırma)
+## Quick Start (Reproducible Execution)
 
 ```bash
-# 1. Tüm birim ve fiziksel derinlik testlerini çalıştır (23/23)
+# 1. Run all unit and physical-depth tests (23/23)
 pytest -v
 
-# 2. Faz 0-5 deneylerini, çoklu-tohum istatistiklerini ve summary_report.md çıktısını üret
+# 2. Execute Phase 0-5 experiments, multi-seed stats, and regenerate summary_report.md
 python run_all.py
 
-# 3. İnteraktif laboratuvar sunucusunu başlat (http://127.0.0.1:8765)
+# 3. Launch the interactive lab server (http://127.0.0.1:8765)
 python lab_server.py
 
-# 4. 3B Three.js videosunu ve anahtar kareleri yeniden oluştur (opsiyonel ses için audio_synth.py)
+# 4. Regenerate the 3D Three.js video and keyframes (optional audio via audio_synth.py)
 python video_3d/audio_synth.py
 python video_3d/render_video.py
 ```
 
-- **Çevrimdışı Laboratuvar:** Sunucu başlatmadan [`lab_ui/index.html`](./lab_ui/index.html) dosyasını doğrudan tarayıcıda açabilirsiniz (`lab_ui/data/results_bundle.js` üzerinden çalışır).
-- **Sunum Slaytları:** [`slides/index.html`](./slides/index.html) dosyasını tarayıcıda açarak tüm fazların özet sunumunu inceleyebilirsiniz.
+- **Offline Lab:** Open [`lab_ui/index.html`](./lab_ui/index.html) directly in any browser without starting a server (powered by `lab_ui/data/results_bundle.js`).
+- **Presentation Slides:** Open [`slides/index.html`](./slides/index.html) (English) or [`slides/index_tr.html`](./slides/index_tr.html) (Türkçe) in your browser for the 18-slide visual walkthrough.
 
 ---
 
-## Modül Ağacı
+## Module Tree
 
 ```text
 quantum-agent-interpretations/
 ├── core/
-│   ├── quantum_kernel.py        # PyTorch complex128 üniter/Kraus tensör çekirdeği
-│   └── epistemic_boundary.py    # Sızıntısız gözlem filtresi & AST sıfır-döngüsellik denetçisi
+│   ├── quantum_kernel.py           # PyTorch complex128 unitary/Kraus tensor core
+│   └── epistemic_boundary.py       # Leak-proof observation filter & AST zero-circularity auditor
 ├── backends/
-│   ├── base.py                  # Ortak yorum arayüzü
-│   ├── everett.py               # Çoklu Dünyalar (M=16 envariance mikro-dallanma)
-│   ├── copenhagen.py            # Heisenberg kesimi & projektif çöküş
-│   ├── bohm.py                  # Pilot-dalga hız alanı & 24 kesişmeyen yörünge
-│   ├── grw.py                   # Spontan çöküş (N_c=13.86, N_Bell=6.93)
-│   └── qbism.py                 # SIC-POVM aktif çıkarım & Urgleichung / Dutch-Book
+│   ├── base.py                     # Shared interpretation interface
+│   ├── everett.py                  # Many-Worlds (M=16 envariance micro-branching)
+│   ├── copenhagen.py               # Heisenberg cut & projective collapse
+│   ├── bohm.py                     # Pilot-wave velocity field & 24 non-crossing trajectories
+│   ├── grw.py                      # Spontaneous collapse (N_c=13.86, N_Bell=6.93)
+│   └── qbism.py                    # SIC-POVM active inference & Urgleichung / Dutch-Book
 ├── experiments/
-│   ├── phase1_born_betting.py   # Faz 1: Born kuralı keşfi & Deutsch-Wallace ablasyonları
-│   ├── phase2_pointer_darwinism.py # Faz 2: Kuantum Darwinizmi & pointer ekseni
-│   ├── phase3_wigners_friend.py # Faz 3: Wigner'in Arkadaşı & Frauchiger-Renner
-│   ├── phase4_double_slit_eraser.py # Faz 4: Çift yarık, silgi & Bohm yörüngeleri
-│   ├── phase5_bell_chsh.py      # Faz 5: Bell/CHSH, Tsirelson & GRW çöküşü
-│   └── stats_benchmark.py       # 5-tohum istatistiksel kıyaslama & Welch t-testi
+│   ├── phase1_born_betting.py      # Phase 1: Born rule discovery & Deutsch-Wallace ablations
+│   ├── phase2_pointer_darwinism.py # Phase 2: Quantum Darwinism & pointer axis
+│   ├── phase3_wigners_friend.py    # Phase 3: Wigner's Friend & Frauchiger-Renner
+│   ├── phase4_double_slit_eraser.py# Phase 4: Double-slit, eraser & Bohm trajectories
+│   ├── phase5_bell_chsh.py         # Phase 5: Bell/CHSH, Tsirelson & GRW collapse
+│   └── stats_benchmark.py          # 5-seed statistical benchmark & Welch's t-test
 ├── explain/
-│   ├── symbolic_regression.py   # Politikalardan kapalı-form formül keşfi
-│   ├── spectral_alignment.py    # Pointer baz hizalama & fidelity analizi
-│   ├── epistemic_logic.py       # Kripke (Q/S/C/M) & Bell (L/S/R/I) doğrulayıcıları
-│   └── counterfactual.py        # Karşı-olgusal nedensellik (do-intervention) motoru
-├── lab_ui/                      # İnteraktif HTML5/Canvas/SVG laboratuvarı & JSON/JS veri paketi
-├── slides/                      # Etkileşimli sunum slaytları (slides/index.html)
-├── video_3d/                    # Three.js + Playwright 3B video & anahtar kare üreticisi
+│   ├── symbolic_regression.py      # Closed-form equation discovery from policies
+│   ├── spectral_alignment.py       # Pointer-basis alignment & fidelity analysis
+│   ├── epistemic_logic.py          # Kripke (Q/S/C/M) & Bell (L/S/R/I) verifiers
+│   └── counterfactual.py           # Counterfactual causal (do-intervention) engine
+├── docs/                           # Multilingual READMEs (TR, DE, ES, ZH & simple TR)
+├── lab_ui/                         # Interactive HTML5/Canvas/SVG lab & JSON/JS data bundle
+├── slides/                         # Interactive 18-slide decks (index.html & index_tr.html)
+├── video_3d/                       # Three.js + Playwright 3D video & keyframe renderer
 ├── reports/
-│   └── summary_report.md        # Otomatik üretilen bilimsel özet raporu
-├── tests/                       # Faz 0-5 ve fiziksel derinlik test paketi (23/23 pytest)
-├── lab_server.py                # Sıfır-bağımlılıklı canlı deney HTTP sunucusu
-├── run_all.py                   # Ana deney ve raporlama orkestratörü
-├── pyproject.toml               # Proje bağımlılıkları ve pytest yapılandırması
-├── README_SIMPLE.md             # Sadeleştirilmiş genel okur özeti
-└── .gitignore                   # Önbellekler ve yeniden üretilebilir ambient_score.wav hariç
+│   └── summary_report.md           # Automated scientific summary report
+├── tests/                          # Phase 0-5 & physical-depth test suite (23/23 pytest)
+├── lab_server.py                   # Zero-dependency live experiment HTTP server
+├── run_all.py                      # Main experiment & reporting orchestrator
+├── pyproject.toml                  # Project dependencies & pytest configuration
+├── README_SIMPLE.md                # Plain-language guide for general readers
+└── .gitignore                      # Excludes caches and reproducible ambient_score.wav
 ```

@@ -112,11 +112,11 @@ html, body {
 .slide {
   position: absolute;
   inset: 0;
-  padding: 26px 42px 50px 42px;
+  padding: 28px 42px 50px 42px;
   display: none;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   overflow: hidden;
 }
 
@@ -138,6 +138,7 @@ html, body {
   gap: 16px;
   border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 8px;
+  padding-right: 84px;
   flex-shrink: 0;
 }
 
@@ -368,6 +369,62 @@ html, body {
 .no { color: var(--accent-rose); font-weight: 700; }
 .warn { color: var(--accent-amber); font-weight: 700; }
 .mono { font-family: var(--font-mono); }
+
+/* Semantic Math Typography (No external MathJax/KaTeX CDN) */
+.math {
+  font-family: "Cambria Math", "STIX Two Math", "Times New Roman", Georgia, serif;
+  font-style: normal;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.math em {
+  font-style: italic;
+}
+
+.math sup,
+.math sub {
+  font-size: 0.74em;
+  line-height: 0;
+}
+
+/* Top-bar Language Switch Pill */
+.lang-switch {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid var(--border-subtle);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  backdrop-filter: blur(8px);
+}
+
+.lang-switch a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.lang-switch a:hover {
+  color: var(--accent-cyan);
+}
+
+.lang-switch strong {
+  color: var(--accent-cyan);
+  font-weight: 800;
+}
+
+.lang-switch span {
+  color: rgba(148, 163, 184, 0.35);
+}
 
 /* Media Frame for Keyframes & SVGs */
 .visual-frame {
@@ -640,7 +697,7 @@ html, body {
     box-shadow: none;
     overflow: visible;
   }
-  .progress-track, .hud, .notes-drawer, .grid-modal {
+  .progress-track, .hud, .notes-drawer, .grid-modal, .lang-switch {
     display: none !important;
   }
   .slide {

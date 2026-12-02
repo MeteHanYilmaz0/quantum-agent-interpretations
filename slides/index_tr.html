@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuantum Yorumlarını Ajanlarla Test Etmek</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="viewport">
+    <main class="stage" id="stage" aria-label="Sunum Sahnesi">
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="lang-switch"><a href="./index.html">EN</a><span>|</span><strong>TR</strong></div>
+
+      <div class="slides-container" id="slidesContainer">
+
+        <!-- ==================== SLIDE 1: KAPAK ==================== -->
+        <section class="slide active" data-notes="Merhaba! Bugün kuantum mekaniğinin en derin tartışmalarını—Kopenhag, Everett, Bohm, GRW ve QBism yorumlarını—yapay zeka ve biçimsel ajanlarla nasıl deneysel olarak test ettiğimizi anlatacağım. Burada hiçbir LLM özeti yok; tüm sayılar sembolik regresyon, spektral hizalama, Kripke model doğrulayıcısı ve karşı-olgusal müdahale motorumuzun doğrudan çıktılarıdır.">
+          <div class="slide-body">
+            <div class="cover-layout">
+              <div>
+                <div class="slide-kicker">BİLİMSEL AJAN LABORATUVARI · 5 YORUM · 6 FAZ</div>
+                <h1 class="cover-title">Kuantum Yorumlarını Ajanlarla Test Etmek</h1>
+                <p class="cover-desc">
+                  Aynı kuantum denklemleri, 5 farklı gerçeklik hikayesi. Hangi yorum hangi koşulda hangi aksiyomu feda eder? Yapay zeka ajanları, Kripke mantığı ve karşı-olgusal simülasyonlarla <strong>Cam Kutu (Glass-Box)</strong> doğrulama.
+                </p>
+                <div class="metric-row">
+                  <div class="metric-box">
+                    <div class="metric-label">Yorum Sayısı</div>
+                    <div class="metric-val">5 Yorum</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Deneysel Faz</div>
+                    <div class="metric-val">Faz 0 – 5</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Test Paketi</div>
+                    <div class="metric-val" style="color: var(--accent-emerald);">23 / 23</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">AST Denetimi</div>
+                    <div class="metric-val" style="color: var(--accent-violet);">PASSED</div>
+                  </div>
+                </div>
+                <p style="margin-top: 14px; font-size: 12px; color: var(--text-muted); font-family: var(--font-mono);">
+                  Kısayollar: [←/→ / Space] İlerle · [G] Izgara · [N] Sunucu Notları · [F] Tam Ekran
+                </p>
+              </div>
+              <div class="visual-frame" style="padding: 16px;">
+                <svg viewBox="0 0 420 320" width="100%" height="290" aria-label="5 Kuantum Yorumu Kozmos Diyagramı">
+                  <defs>
+                    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#0a1020" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="210" cy="160" r="135" fill="url(#coreGlow)"/>
+                  <circle cx="210" cy="160" r="110" fill="none" stroke="rgba(148,163,184,0.22)" stroke-dasharray="4 4"/>
+                  <circle cx="210" cy="160" r="46" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+                  <text x="210" y="156" text-anchor="middle" fill="#f1f5f9" font-size="13" font-weight="700" font-family="monospace">|ψ⟩</text>
+                  <text x="210" y="173" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="monospace">Üniter Çekirdek</text>
+                  <!-- 5 Bridges -->
+                  <line x1="210" y1="114" x2="210" y2="50" stroke="#38bdf8" stroke-width="2"/>
+                  <circle cx="210" cy="38" r="22" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                  <text x="210" y="42" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">Kopenhag</text>
+
+                  <line x1="254" y1="144" x2="332" y2="108" stroke="#a78bfa" stroke-width="2"/>
+                  <circle cx="348" cy="100" r="24" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+                  <text x="348" y="104" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">Everett</text>
+
+                  <line x1="238" y1="196" x2="306" y2="256" stroke="#34d399" stroke-width="2"/>
+                  <circle cx="322" cy="268" r="24" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+                  <text x="322" y="272" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">Bohm</text>
+
+                  <line x1="182" y1="196" x2="114" y2="256" stroke="#fb7185" stroke-width="2"/>
+                  <circle cx="98" cy="268" r="24" fill="#0f172a" stroke="#fb7185" stroke-width="2"/>
+                  <text x="98" y="272" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">GRW</text>
+
+                  <line x1="166" y1="144" x2="88" y2="108" stroke="#fbbf24" stroke-width="2"/>
+                  <circle cx="72" cy="100" r="24" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/>
+                  <text x="72" y="104" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700">QBism</text>
+                </svg>
+                <div class="visual-caption">Tek üniter kuantum çekirdeği → 5 ontolojik/epistemik köprü</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 2: ÇİFT YARIK (1/2) ==================== -->
+        <section class="slide" data-notes="Kuantum gizemini anlamak için klasik dünyayla başlayalım. Sol tarafta bilye fırlatırsak iki yarıktan geçip ekranda sadece iki net çizgi oluşturur. Sağ tarafta ise su dalgası iki yarıktan da geçer, tepeler tepelerle çukurlar çukurlarla buluşur ve ekranda girişim saçakları dediğimiz aydınlık-karanlık şeritler oluşur.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">TEMEL SEZGİ · 1 / 2</div>
+              <h2 class="slide-title">Çift Yarık (1/2) — Klasik Beklenti</h2>
+            </div>
+            <div class="slide-subtitle">Parçacıklar iki bant bırakır; dalgalar ise girişim deseni üretir.</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card card-accent-amber">
+                <div class="card-title"><span class="badge badge-amber">KLASİK PARÇACIK</span> Bilye Modeli</div>
+                <svg viewBox="0 0 480 220" width="100%" height="200" aria-label="Klasik Bilye Çift Yarık">
+                  <rect x="0" y="0" width="480" height="220" rx="8" fill="#070b17"/>
+                  <!-- Source -->
+                  <circle cx="42" cy="110" r="12" fill="#fbbf24"/>
+                  <text x="42" y="140" text-anchor="middle" fill="#cbd5e1" font-size="11">Tabanca</text>
+                  <!-- Barrier with 2 slits -->
+                  <rect x="180" y="20" width="10" height="55" fill="#475569"/>
+                  <rect x="180" y="95" width="10" height="30" fill="#475569"/>
+                  <rect x="180" y="145" width="10" height="55" fill="#475569"/>
+                  <!-- Trajectories -->
+                  <line x1="54" y1="110" x2="180" y2="85" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <line x1="190" y1="85" x2="360" y2="75" stroke="#fbbf24" stroke-width="2"/>
+                  <line x1="54" y1="110" x2="180" y2="135" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4 3"/>
+                  <line x1="190" y1="135" x2="360" y2="145" stroke="#fbbf24" stroke-width="2"/>
+                  <!-- Screen -->
+                  <rect x="360" y="20" width="8" height="180" fill="#334155"/>
+                  <!-- Two bands -->
+                  <rect x="372" y="65" width="18" height="20" rx="4" fill="#fbbf24"/>
+                  <rect x="372" y="135" width="18" height="20" rx="4" fill="#fbbf24"/>
+                  <!-- Intensity Curve -->
+                  <path d="M 398 190 Q 400 155 445 145 Q 400 135 398 110 Q 400 85 445 75 Q 400 65 398 30" fill="none" stroke="#fbbf24" stroke-width="2.5"/>
+                  <text x="435" y="206" text-anchor="middle" fill="#94a3b8" font-size="10">2 Net Bant</text>
+                </svg>
+                <p class="card-text">Her bilye ya üst yarıktan ya alt yarıktan geçer. Ekrandaki dağılım basitçe iki yarığın toplamıdır: <strong>P(x) = P₁(x) + P₂(x)</strong>.</p>
+              </div>
+
+              <div class="card card-accent-cyan">
+                <div class="card-title"><span class="badge badge-cyan">KLASİK DALGA</span> Su Dalgası Modeli</div>
+                <svg viewBox="0 0 480 220" width="100%" height="200" aria-label="Su Dalgası Çift Yarık">
+                  <rect x="0" y="0" width="480" height="220" rx="8" fill="#070b17"/>
+                  <!-- Incoming plane waves -->
+                  <line x1="55" y1="40" x2="55" y2="180" stroke="#38bdf8" stroke-width="2" opacity="0.5"/>
+                  <line x1="90" y1="40" x2="90" y2="180" stroke="#38bdf8" stroke-width="2" opacity="0.7"/>
+                  <line x1="125" y1="40" x2="125" y2="180" stroke="#38bdf8" stroke-width="2" opacity="0.9"/>
+                  <!-- Barrier -->
+                  <rect x="180" y="20" width="10" height="55" fill="#475569"/>
+                  <rect x="180" y="95" width="10" height="30" fill="#475569"/>
+                  <rect x="180" y="145" width="10" height="55" fill="#475569"/>
+                  <!-- Diffracted waves from slit 1 & slit 2 -->
+                  <path d="M 190 55 A 30 30 0 0 1 190 115" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.7"/>
+                  <path d="M 190 35 A 50 50 0 0 1 190 135" fill="none" stroke="#38bdf8" stroke-width="1.5" opacity="0.55"/>
+                  <path d="M 190 105 A 30 30 0 0 1 190 165" fill="none" stroke="#a78bfa" stroke-width="1.5" opacity="0.7"/>
+                  <path d="M 190 85 A 50 50 0 0 1 190 185" fill="none" stroke="#a78bfa" stroke-width="1.5" opacity="0.55"/>
+                  <!-- Screen -->
+                  <rect x="360" y="20" width="8" height="180" fill="#334155"/>
+                  <!-- Interference fringes -->
+                  <rect x="372" y="34" width="16" height="14" rx="2" fill="#38bdf8" opacity="0.4"/>
+                  <rect x="372" y="64" width="16" height="18" rx="2" fill="#38bdf8" opacity="0.75"/>
+                  <rect x="372" y="98" width="16" height="24" rx="2" fill="#38bdf8"/>
+                  <rect x="372" y="138" width="16" height="18" rx="2" fill="#38bdf8" opacity="0.75"/>
+                  <rect x="372" y="172" width="16" height="14" rx="2" fill="#38bdf8" opacity="0.4"/>
+                  <!-- Intensity Curve -->
+                  <path d="M 398 190 Q 422 180 398 165 Q 436 148 398 130 Q 455 110 398 90 Q 436 72 398 55 Q 422 40 398 30" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                  <text x="435" y="206" text-anchor="middle" fill="#94a3b8" font-size="10">Girişim Saçakları</text>
+                </svg>
+                <p class="card-text">Dalga her iki yarıktan aynı anda geçer. Tepe+tepe güçlenir, tepe+çukur birbirini söndürür: <strong>I(x) = |ψ₁ + ψ₂|²</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>Girişim (Interference):</strong> İki dalganın üst üste binerek birbirini güçlendirmesi veya söndürmesi.</span>
+              <span><strong>Faz Farkı:</strong> İki dalga yolunun uzunluk farkından doğan tepe-çukur kayması.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 3: ÇİFT YARIK (2/2) ==================== -->
+        <section class="slide" data-notes="Şimdi kuantum şoku başlıyor! Elektronları ekrana tek tek, saniyede bir tane bile fırlatsak, binlerce elektron biriktiğinde yine dalga gibi girişim saçakları oluşuyor. Yani tek bir elektron kendi kendisiyle girişim yapıyor! Ama yarıklardan hangisinden geçtiğini görmek için bir dedektör koyduğumuz anda girişim deseni tamamen kaybolup iki klasik banta dönüyor.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">TEMEL SEZGİ · 2 / 2</div>
+              <h2 class="slide-title">Çift Yarık (2/2) — Kuantum Şoku</h2>
+            </div>
+            <div class="slide-subtitle">Tekil elektronlar girişim yapar; ama baktığınız anda desen yok olur.</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card card-accent-violet">
+                <div class="card-title"><span class="badge badge-violet">DEDEKTÖR YOK</span> Tekil Elektronlar → Girişim</div>
+                <svg viewBox="0 0 480 215" width="100%" height="195" aria-label="Tekil Elektron Girişimi">
+                  <rect x="0" y="0" width="480" height="215" rx="8" fill="#070b17"/>
+                  <circle cx="42" cy="108" r="10" fill="#a78bfa"/>
+                  <text x="42" y="136" text-anchor="middle" fill="#cbd5e1" font-size="10">Tek Elektron</text>
+                  <!-- Superposition cloud -->
+                  <path d="M 55 108 Q 120 70 180 82 M 55 108 Q 120 146 180 134" fill="none" stroke="#a78bfa" stroke-width="2" stroke-dasharray="3 3"/>
+                  <rect x="180" y="20" width="10" height="52" fill="#475569"/>
+                  <rect x="180" y="92" width="10" height="32" fill="#475569"/>
+                  <rect x="180" y="144" width="10" height="52" fill="#475569"/>
+                  <!-- Screen dots forming fringes -->
+                  <rect x="355" y="20" width="6" height="176" fill="#334155"/>
+                  <g fill="#a78bfa">
+                    <circle cx="368" cy="108" r="2.5"/><circle cx="374" cy="104" r="2.5"/><circle cx="371" cy="112" r="2.5"/><circle cx="378" cy="108" r="2.5"/>
+                    <circle cx="368" cy="70" r="2.5"/><circle cx="374" cy="74" r="2.5"/><circle cx="371" cy="67" r="2.5"/>
+                    <circle cx="368" cy="146" r="2.5"/><circle cx="374" cy="142" r="2.5"/><circle cx="371" cy="150" r="2.5"/>
+                    <circle cx="370" cy="40" r="2"/><circle cx="370" cy="176" r="2"/>
+                  </g>
+                  <text x="422" y="112" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="700">V = 1.0</text>
+                  <text x="422" y="128" text-anchor="middle" fill="#94a3b8" font-size="10">Girişim Var</text>
+                </svg>
+                <p class="card-text">Elektron ekrana <strong>tek bir nokta</strong> olarak çarpar, fakat binlerce tekil atış biriktiğinde dalga girişim deseni ortaya çıkar.</p>
+              </div>
+
+              <div class="card card-accent-rose">
+                <div class="card-title"><span class="badge badge-rose">DEDEKTÖR VAR</span> Yol Bilgisi → Çökme</div>
+                <svg viewBox="0 0 480 215" width="100%" height="195" aria-label="Dedektörlü Çift Yarık">
+                  <rect x="0" y="0" width="480" height="215" rx="8" fill="#070b17"/>
+                  <circle cx="42" cy="108" r="10" fill="#fb7185"/>
+                  <rect x="180" y="20" width="10" height="52" fill="#475569"/>
+                  <rect x="180" y="92" width="10" height="32" fill="#475569"/>
+                  <rect x="180" y="144" width="10" height="52" fill="#475569"/>
+                  <!-- Detector eye -->
+                  <circle cx="206" cy="82" r="11" fill="#0f172a" stroke="#fb7185" stroke-width="2"/>
+                  <circle cx="206" cy="82" r="4" fill="#fb7185"/>
+                  <text x="235" y="68" fill="#fb7185" font-size="10" font-weight="700">Dedektör</text>
+                  <!-- Classical-like path -->
+                  <line x1="52" y1="108" x2="180" y2="82" stroke="#fb7185" stroke-width="2"/>
+                  <line x1="190" y1="82" x2="355" y2="75" stroke="#fb7185" stroke-width="2"/>
+                  <!-- Screen -->
+                  <rect x="355" y="20" width="6" height="176" fill="#334155"/>
+                  <g fill="#fb7185">
+                    <circle cx="370" cy="72" r="2.5"/><circle cx="375" cy="76" r="2.5"/><circle cx="370" cy="80" r="2.5"/>
+                    <circle cx="370" cy="138" r="2.5"/><circle cx="375" cy="142" r="2.5"/><circle cx="370" cy="146" r="2.5"/>
+                  </g>
+                  <text x="422" y="112" text-anchor="middle" fill="#fb7185" font-size="11" font-weight="700">V = 0.0</text>
+                  <text x="422" y="128" text-anchor="middle" fill="#94a3b8" font-size="10">Girişim Yok!</text>
+                </svg>
+                <p class="card-text">Hangi yarıktan geçtiğini ölçen bir dedektör eklendiğinde (<em>yol bilgisi</em>), girişim saçakları kaybolur ve <strong>2 klasik bant</strong> kalır.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>Süperpozisyon:</strong> Sistemin ölçülmeden önce birden fazla durumun doğrusal birleşiminde bulunması.</span>
+              <span><strong>Yol Bilgisi (Which-Way):</strong> Parçacığın hangi yarıktan geçtiğine dair ayırt edilebilir bilgi.</span>
+              <span><strong>Tamamlayıcılık:</strong> Dalga (görünürlük V) ve parçacık (ayırt edilebilirlik D) özelliklerinin aynı anda tam olamaması.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 4: AYNI DENEYE 5 FARKLI HİKAYE ==================== -->
+        <section class="slide" data-notes="İşte fiziğin en büyük yol ayrımı! Aynı laboratuvar sonucunu gördük, peki gerçekte ne oldu? Bu soruya verilen 5 büyük yanıt var: Kopenhag 'ölçüm anında çöktü' der. Everett 'hayır, ikisi de oldu ve evren dallandı' der. Bohm 'parçacık tek yarıktan geçti ama gizli pilot dalga iki yarıktan da geçip onu yönlendirdi' der. GRW 'makroskopik sistemlerde dalga kendiliğinden çöker' der. QBism ise 'dalga fonksiyonu doğada değil, senin zihnindeki inanç tablosudur' der.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">5 BÜYÜK YORUM</div>
+              <h2 class="slide-title">Aynı Deneye 5 Farklı Hikaye</h2>
+            </div>
+            <div class="slide-subtitle">Aynı matematiksel tahminler, tamamen farklı ontolojik açıklamalar.</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-5" style="height: 100%;">
+              <div class="card card-accent-cyan">
+                <div class="card-title" style="color: var(--accent-cyan);">1. Kopenhag</div>
+                <p class="card-text"><strong>Çökme + Kesim</strong></p>
+                <ul class="card-list">
+                  <li>Ölçüm cihazı klasik dünyada kabul edilir.</li>
+                  <li>Gözlem anında dalga fonksiyonu tek sonuca çöker.</li>
+                  <li>"Hesapla ama sorma" (epistemik sınır).</li>
+                </ul>
+              </div>
+              <div class="card card-accent-violet">
+                <div class="card-title" style="color: var(--accent-violet);">2. Everett</div>
+                <p class="card-text"><strong>Çoklu Dünyalar</strong></p>
+                <ul class="card-list">
+                  <li>Çökme diye bir şey yoktur; evrim daima üniterdir.</li>
+                  <li>Gözlemci de sistemle dolanır ve dallanır.</li>
+                  <li>Her olası sonuç kendi dalında gerçektir.</li>
+                </ul>
+              </div>
+              <div class="card card-accent-emerald">
+                <div class="card-title" style="color: var(--accent-emerald);">3. Bohm</div>
+                <p class="card-text"><strong>Pilot Dalga</strong></p>
+                <ul class="card-list">
+                  <li>Parçacık her zaman kesin bir konuma sahiptir.</li>
+                  <li>Kuantum dalgası parçacığı kılavuzlar.</li>
+                  <li>Deterministiktir ama açıkça yerel-değildir.</li>
+                </ul>
+              </div>
+              <div class="card card-accent-rose">
+                <div class="card-title" style="color: var(--accent-rose);">4. GRW</div>
+                <p class="card-text"><strong>Kendiliğinden Çökme</strong></p>
+                <ul class="card-list">
+                  <li>Schrödinger denklemine stokastik çökme eklenir.</li>
+                  <li>Tek atomda nadir, N büyükken çok hızlı çöker.</li>
+                  <li>Standart kuantumdan deneysel olarak ayrılabilir!</li>
+                </ul>
+              </div>
+              <div class="card card-accent-amber">
+                <div class="card-title" style="color: var(--accent-amber);">5. QBism</div>
+                <p class="card-text"><strong>Öznel Bayesçilik</strong></p>
+                <ul class="card-list">
+                  <li>Kuantum durumu gerçeklik değil, ajanın inancıdır.</li>
+                  <li>Ölçüm, ajanın kişisel deneyimidir.</li>
+                  <li>Farklı ajanların tutarlı olması gerekmez.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>Ontoloji:</strong> Evrende gerçekten var olan temel nesnelerin ne olduğu.</span>
+              <span><strong>Epistemoloji:</strong> Gözlemcinin bu gerçeklik hakkında ne bilebileceği.</span>
+              <span><strong>Ölçüm Problemi:</strong> Üniter süperpozisyondan tekil klasik sonuca nasıl geçildiği sorusu.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 5: KOPENHAG & EVERETT ==================== -->
+        <section class="slide" data-notes="İlk iki yorumu yakından kıyaslayalım. Kopenhag yorumu dünyayı ikiye böler: mikroskopik kuantum sistemi ve makroskopik klasik ölçüm cihazı. Bu sınıra Heisenberg kesimi denir. Everett ise 'kesim yok, çökme yok' der; cihaz ve gözlemci de kuantumdur. Dekoherans yüzünden dallar birbirinden ayrışır ve birbirini göremez hale gelir.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">YORUMLARIN MEKANİĞİ · 1 / 2</div>
+              <h2 class="slide-title">Kopenhag &amp; Everett — Çift Yarığı Nasıl Anlatırlar?</h2>
+            </div>
+            <div class="slide-subtitle">Heisenberg kesiminde çökme mi, yoksa üniter dallanma ve dekoherans mı?</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card card-accent-cyan">
+                <div class="card-title"><span class="badge badge-cyan">KOPENHAG</span> Çökme &amp; Heisenberg Kesimi</div>
+                <svg viewBox="0 0 460 165" width="100%" height="150" aria-label="Kopenhag Heisenberg Kesimi">
+                  <rect x="0" y="0" width="460" height="165" rx="8" fill="#070b17"/>
+                  <rect x="20" y="25" width="165" height="115" rx="8" fill="rgba(56,189,248,0.10)" stroke="#38bdf8" stroke-dasharray="4 3"/>
+                  <text x="102" y="50" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">KUANTUM BÖLGE</text>
+                  <text x="102" y="85" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="monospace">|ψ⟩ = α|üst⟩ + β|alt⟩</text>
+                  <text x="102" y="112" text-anchor="middle" fill="#94a3b8" font-size="10">Üniter Evrim</text>
+                  <!-- Heisenberg Cut -->
+                  <line x1="225" y1="12" x2="225" y2="153" stroke="#fb7185" stroke-width="3" stroke-dasharray="6 4"/>
+                  <text x="225" y="159" text-anchor="middle" fill="#fb7185" font-size="10" font-weight="700">Heisenberg Kesimi</text>
+                  <!-- Classical side -->
+                  <rect x="265" y="25" width="175" height="115" rx="8" fill="rgba(251,191,36,0.08)" stroke="#fbbf24"/>
+                  <text x="352" y="50" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">KLASİK DÜNYA</text>
+                  <text x="352" y="85" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="700">Tek Sonuç: |üst⟩</text>
+                  <text x="352" y="112" text-anchor="middle" fill="#94a3b8" font-size="10">Çökme (Born Kuralı)</text>
+                </svg>
+                <p class="card-text">Ölçüm anında üniterlik askıya alınır. Kesimi sistem ile dedektör arasına veya dedektör ile gözlemci arasına koymak farklı ara hikayeler üretir.</p>
+              </div>
+
+              <div class="card card-accent-violet">
+                <div class="card-title"><span class="badge badge-violet">EVERETT</span> Üniter Dallanma &amp; Dekoherans</div>
+                <svg viewBox="0 0 460 165" width="100%" height="150" aria-label="Everett Dallanma">
+                  <rect x="0" y="0" width="460" height="165" rx="8" fill="#070b17"/>
+                  <circle cx="55" cy="82" r="16" fill="#0f172a" stroke="#a78bfa" stroke-width="2"/>
+                  <text x="55" y="86" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace">|ψ⟩</text>
+                  <!-- Branching -->
+                  <path d="M 71 82 C 130 82 140 42 200 42" fill="none" stroke="#a78bfa" stroke-width="2.5"/>
+                  <path d="M 71 82 C 130 82 140 122 200 122" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                  <rect x="200" y="22" width="240" height="42" rx="8" fill="rgba(167,139,250,0.12)" stroke="#a78bfa"/>
+                  <text x="320" y="47" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace">Dal 1: α |üst⟩ |Gözlemci:üst⟩</text>
+                  <rect x="200" y="100" width="240" height="42" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38bdf8"/>
+                  <text x="320" y="125" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace">Dal 2: β |alt⟩ |Gözlemci:alt⟩</text>
+                  <text x="320" y="86" text-anchor="middle" fill="#94a3b8" font-size="10">Dekoherans → Dallar Etkileşmez</text>
+                </svg>
+                <p class="card-text">Çökme yoktur; toplam dalga fonksiyonu daima üniter evrilir. Dedektör çevreyle dolandığında (<em>dekoherans</em>) iki dal birbirinden bağımsızlaşır.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>Heisenberg Kesimi:</strong> Kuantum kuralları ile klasik dünya arasına çizilen kuramsal sınır.</span>
+              <span><strong>Üniter Evrim:</strong> Schrödinger denklemiyle olasılıkların toplamını koruyan tersinir zaman gelişimi.</span>
+              <span><strong>Dekoherans:</strong> Sistemin çevreyle dolanarak faz uyumunu (girişim yeteneğini) kaybetmesi.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 6: BOHM, GRW & QBISM ==================== -->
+        <section class="slide" data-notes="Diğer üç yorum ise bambaşka mekanizmalar kurar. Bohm mekaniğinde parçacık her zaman tek bir yörünge izler, ama onu yönlendiren pilot dalga iki yarıktan da geçer. GRW modelinde her parçacığın kendiliğinden çökme olasılığı vardır; bir dedektördeki milyarlarca parçacık birbirine bağlı olduğu için tüm sistem anında çöker. QBism'de ise dalga fonksiyonu fiziksel bir dalga değil, ajanın bahis oranlarını düzenleyen öznel bir inanç tablosudur.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">YORUMLARIN MEKANİĞİ · 2 / 2</div>
+              <h2 class="slide-title">Bohm, GRW &amp; QBism — Çift Yarığı Nasıl Anlatırlar?</h2>
+            </div>
+            <div class="slide-subtitle">Pilot dalga, makroskopik kendiliğinden çökme ve öznel inanç güncellemesi.</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-3" style="height: 100%;">
+              <div class="card card-accent-emerald">
+                <div class="card-title"><span class="badge badge-emerald">BOHM</span> Pilot Dalga</div>
+                <p class="card-text"><strong>Gerçeklik:</strong> Hem parçacık konumu <span class="math"><em>q</em>(<em>t</em>)</span> hem de kılavuz dalga <span class="math"><em>ψ</em>(<em>x</em>, <em>t</em>)</span> gerçektir.</p>
+                <ul class="card-list">
+                  <li>Elektron tek bir yarıktan geçer; <strong>yörüngeler asla kesişmez</strong>.</li>
+                  <li>İkinci yarıktaki değişim, pilot dalga üzerinden parçacığın hızını anında etkiler (yerel-olmama).</li>
+                  <li>Dedektör konduğunda dalgalar ortogonal olur, girişim durur.</li>
+                </ul>
+              </div>
+
+              <div class="card card-accent-rose">
+                <div class="card-title"><span class="badge badge-rose">GRW</span> Makroskopik Çökme</div>
+                <p class="card-text"><strong>Gerçeklik:</strong> Dalga fonksiyonu fizikseldir ve rastgele zamanlarda <span class="math"><em>λ</em></span> hızıyla çöker.</p>
+                <ul class="card-list">
+                  <li>Tek bir elektron milyonlarca yılda bir çöker → girişim korunur.</li>
+                  <li>Dedektör (<span class="math"><em>N</em></span> parçacık) dolandığında çökme hızı <span class="math"><em>Nλ</em></span> olur!</li>
+                  <li>Büyük <span class="math"><em>N</em></span> değerlerinde girişim üstel olarak yok edilir.</li>
+                </ul>
+              </div>
+
+              <div class="card card-accent-amber">
+                <div class="card-title"><span class="badge badge-amber">QBISM</span> Öznel İnanç Tablosu</div>
+                <p class="card-text"><strong>Gerçeklik:</strong> Kuantum durumu fiziksel bir nesne değil, ajanın bahis derecesidir.</p>
+                <ul class="card-list">
+                  <li>Ajan, <em>SIC-POVM</em> ölçümleriyle inancını <strong>Urgleichung</strong> kuralıyla günceller.</li>
+                  <li>Çökme = yeni veri gelince Bayesçi inanç güncellemesi yapmak.</li>
+                  <li>Farklı ajanların sonuçları birbiriyle çelişmeden öznel kalabilir.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>Pilot Dalga:</strong> Bohm mekaniğinde parçacığa hız alanı sağlayan kılavuz dalga fonksiyonu.</span>
+              <span><strong>Yerel-Olmama (Nonlocality):</strong> Uzaktaki bir müdahalenin anlık korelasyon/etki yaratabilmesi.</span>
+              <span><strong>Stokastik Çökme:</strong> GRW'de yasaya eklenen rastgele konumlandırma sıçraması.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 7: BİZİM YAKLAŞIMIMIZ ==================== -->
+        <section class="slide" data-notes="Peki biz bu projede ne yaptık? '5 Köprü' metaforunu kurduk: aynı üniter kuantum nehrinin karşısına 5 farklı yorum köprüsünden geçiyoruz. En kritik mühendislik kuralımız Ontik-Epistemik Duvar: kuantum çekirdeğimizin içinde Born kuralı veya çökme kuralı asla sabit kodlu değildir. Bunu AST (Soyut Sözdizimi Ağacı) denetimiyle doğruladık ve PASSED aldık.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">FAZ 0 · MİMARİ &amp; DENETİM</div>
+              <h2 class="slide-title">Bizim Yaklaşımımız: "5 Köprü" &amp; Cam Kutu Mimarisi</h2>
+            </div>
+            <div class="slide-subtitle">Sıfır-döngüsellik garantili Ontik-Epistemik Duvar ve AST doğrulaması.</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2-wide-left">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="card card-accent-cyan">
+                  <div class="card-title">Ontik-Epistemik Duvar &amp; "5 Köprü" Metaforu</div>
+                  <p class="card-text">
+                    Kuantum çekirdeği (<code>quantum_kernel.py</code>) yalnızca saf lineer cebir ve üniter evrim içerir. Yorum katmanları (<code>everett.py</code> vb.) çekirdekten kesin bir duvarla ayrılmıştır; böylece ajanlar Born kuralını "kopya çekerek" değil, gerçekten keşfederek öğrenir.
+                  </p>
+                </div>
+                <div class="metric-row">
+                  <div class="metric-box">
+                    <div class="metric-label">AST Denetimi</div>
+                    <div class="metric-val" style="color: var(--accent-emerald);">PASSED</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Denetlenen Modüller</div>
+                    <div class="metric-val" style="font-size: 13px;">quantum_kernel.py, everett.py</div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-title">Neden "Cam Kutu" (Glass-Box)?</div>
+                  <ul class="card-list">
+                    <li>Her deney tekrarlanabilir tohumlarla (<code>[11, 22, 33, 42, 55]</code>) çalışır.</li>
+                    <li>Kara kutu sinir ağları yerine sembolik formül ve aksiyom matrisi üretilir.</li>
+                    <li>Hile / döngüsel varsayım otomatik AST tarayıcısı tarafından engellenir.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="visual-frame">
+                <img src="assets/ch0.png" alt="Faz 0 Cam Kutu Mimarisi Görselleştirmesi" />
+                <div class="visual-caption">assets/ch0.png — 3B Sahne: Üniter Çekirdek ve 5 Yorum Köprüsü</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>Sıfır-Döngüsellik (Zero-Circularity):</strong> Kanıtlanmak istenen kuralın (örn. Born kuralı) simülasyon çekirdeğine önceden gizlenmemesi.</span>
+              <span><strong>AST Denetimi:</strong> Python kaynak kodunu sözdizimi ağacına ayırıp yasak fonksiyon/import kullanımını tarayan statik analiz.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 8: FAZ 1 (1/2) — BORN KURALI BULMACASI ==================== -->
+        <section class="slide" data-notes="Faz 1'de Everett'in en büyük problemini test ettik: Eğer her iki dal da eşit derecede gerçekse, bir ajan bahis oynarken neden 50-50 değil de cos-kare-theta-bölü-2 oranında bahis oynamalı? Naif bir ajan dalları saydığında 1/2 tuzağına düşer. Oysa gerçek kuantum dünyasında genlikler farklıdır.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">FAZ 1 · 1 / 2 · EVERETT PROBLEMİ</div>
+              <h2 class="slide-title">Faz 1 (1/2) — Everett'te Born Kuralı Bulmacası</h2>
+            </div>
+            <div class="slide-subtitle">Her iki dal da gerçekse, olasılıklar neden 50/50 değil?</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card card-accent-rose">
+                <div class="card-title"><span class="badge badge-rose">TUZAK</span> 50/50 Dal-Sayma Hatası</div>
+                <svg viewBox="0 0 460 190" width="100%" height="175" aria-label="Dal Sayma Tuzağı">
+                  <rect x="0" y="0" width="460" height="190" rx="8" fill="#070b17"/>
+                  <text x="230" y="26" text-anchor="middle" fill="#cbd5e1" font-size="12" font-family="monospace">|ψ⟩ = cos(θ/2)|0⟩ + sin(θ/2)|1⟩</text>
+                  <circle cx="230" cy="56" r="14" fill="#0f172a" stroke="#fb7185" stroke-width="2"/>
+                  <line x1="218" y1="66" x2="120" y2="115" stroke="#fb7185" stroke-width="2"/>
+                  <line x1="242" y1="66" x2="340" y2="115" stroke="#fb7185" stroke-width="2"/>
+                  <rect x="50" y="115" width="140" height="48" rx="8" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+                  <text x="120" y="136" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">Dal 0</text>
+                  <text x="120" y="154" text-anchor="middle" fill="#fb7185" font-size="11" font-family="monospace">Naif Ajan: 1/2</text>
+                  <rect x="270" y="115" width="140" height="48" rx="8" fill="rgba(251,113,133,0.12)" stroke="#fb7185"/>
+                  <text x="340" y="136" text-anchor="middle" fill="#f1f5f9" font-size="12" font-weight="700">Dal 1</text>
+                  <text x="340" y="154" text-anchor="middle" fill="#fb7185" font-size="11" font-family="monospace">Naif Ajan: 1/2</text>
+                </svg>
+                <p class="card-text">Naif ajan yalnızca "2 dal var" diyerek sayarsa, <span class="math"><em>θ</em></span> ne olursa olsun <strong>1/2</strong> tahmin eder (Born MSE = <code>0.09563</code>).</p>
+              </div>
+
+              <div class="card card-accent-emerald">
+                <div class="card-title"><span class="badge badge-emerald">HEDEF</span> Born Kuralını Türetmek</div>
+                <ul class="card-list" style="margin-top: 6px; gap: 10px;">
+                  <li><strong>Soru:</strong> Çökme ve önceden tanımlı olasılık olmadan, rasyonel bir Everett ajanı <span class="math">cos<sup>2</sup>(<em>θ</em>/2)</span> yasasını keşfedebilir mi?</li>
+                  <li><strong>İki Yol:</strong>
+                    <br>1) <em>Zurek Envariance:</em> Çevreyle <span class="math"><em>M</em> = 16</span> eşit-normlu mikro-dala ayrılma simetrisi.
+                    <br>2) <em>Deutsch-Wallace:</em> Rasyonel bahis aksiyomları (zaman-tutarlılığı + değiş tokuş simetrisi).</li>
+                  <li><strong>Deney:</strong> Ajanların öğrendiği bahis politikasını sembolik regresyonla formüle dönüştürdük.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>Born Kuralı (<span class="math">|<em>ψ</em>|<sup>2</sup></span>):</strong> Ölçüm sonucunun olasılığının, dalga fonksiyonu genliğinin karesine eşit olması yasası.</span>
+              <span><strong>Dal Sayma Tuzağı:</strong> Farklı genliklere sahip dallara eşit 1/2 olasılık verme yanılgısı.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 9: FAZ 1 (2/2) — ZUREK & DEUTSCH-WALLACE ==================== -->
+        <section class="slide" data-notes="İşte Faz 1'in kanıtlanmış sonuçları! Tabloya bakın: Naif dal sayma 1/2 formülünü buluyor. Ama Zurek Envariance (M=16 mikro-dal) veya tam Deutsch-Wallace etkinleştirildiğinde ajanlar otomatik olarak cos(theta/2)^2 yani Born Kuralını keşfediyor (R^2 = 0.9997). 5 farklı tohumda Welch t-testi p = 3.94e-8 ile istatistiksel olarak ezici bir fark gösteriyor.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">FAZ 1 · 2 / 2 · SEMBOLİK REGRESYON &amp; ABLASYON</div>
+              <h2 class="slide-title">Faz 1 (2/2) — Zurek Envariance &amp; Deutsch-Wallace Sonuçları</h2>
+            </div>
+            <div class="slide-subtitle">Welch t-testi p = 3.943e-08 · 5 Tohum [11, 22, 33, 42, 55] · Faz 1B Doğrulaması</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2-wide-left">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Deney Kolu</th>
+                      <th>Keşfedilen Formül</th>
+                      <th class="num">MSE (Born)</th>
+                      <th class="num">R²</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono">naive_branch_counting</td>
+                      <td class="mono no">1/2</td>
+                      <td class="num">0.09563</td>
+                      <td class="num">-0.0013</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">zurek_envariance (M=16)</td>
+                      <td class="mono ok">cos(theta/2)**2</td>
+                      <td class="num ok">0.00006</td>
+                      <td class="num ok">0.9997</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">deutsch_wallace</td>
+                      <td class="mono ok">cos(theta/2)**2</td>
+                      <td class="num ok">0.00008</td>
+                      <td class="num ok">0.9993</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">dw_no_diachronic</td>
+                      <td class="mono warn">1/2</td>
+                      <td class="num">0.09063</td>
+                      <td class="num">-0.0000</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">dw_no_symmetry</td>
+                      <td class="mono warn">1 - sin(theta/2)**6.9051</td>
+                      <td class="num">0.06481</td>
+                      <td class="num">0.9998</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">copenhagen_baseline</td>
+                      <td class="mono ok">cos(theta/2)**2</td>
+                      <td class="num">0.00016</td>
+                      <td class="num">0.9986</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="metric-row">
+                  <div class="metric-box">
+                    <div class="metric-label">Welch (Naive vs Zurek)</div>
+                    <div class="metric-val" style="font-size: 15px;">p = 3.943e-08</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Welch (Naive vs DW)</div>
+                    <div class="metric-val" style="font-size: 15px;">p = 3.923e-08</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Faz 1B Ablasyon</div>
+                    <div class="metric-val" style="font-size: 13px; color: var(--accent-amber);">Aksiyom Kaldır → Çöker</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="visual-frame">
+                <img src="assets/ch1.png" alt="Faz 1 Dallanan Bahis ve Born Kuralı Görselleştirmesi" />
+                <div class="visual-caption">assets/ch1.png — Dallanma Ağacı &amp; Born Eğrisi Yakınsaması</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>Envariance:</strong> Sistemde yapılan bir işlemin çevredeki bir işlemle tamamen geri alınabilmesi simetrisi.</span>
+              <span><strong>Diachronic Tutarlılık:</strong> Ajanın zaman içindeki ardışık bahis kararlarının kendiyle çelişmemesi.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 10: FAZ 2 — KUANTUM DARWİNİZMİ ==================== -->
+        <section class="slide" data-notes="Faz 2'de klasik nesnel dünyanın nasıl doğduğunu inceledik. 'Masadan seken ışık' metaforunu düşünün: odadaki milyonlarca foton masadan sekip bilgi taşır. Bizim 1B Information Bottleneck (IB) ajanımız da sadece çevre parçacıklarına bakarak sistemin bilgisini öğrenmeye çalıştı. Çiftlenim g_c = 0.05 eşiğini geçince hizalanma 1.0000'a ulaştı ve bilgi 1.0 bit platosuna oturdu.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">FAZ 2 · KLASİK NESNELLİK</div>
+              <h2 class="slide-title">Faz 2 — Kuantum Darwinizmi &amp; Klasik Dünyanın Doğuşu</h2>
+            </div>
+            <div class="slide-subtitle">"Masadan seken ışık" · 1B Information Bottleneck · 1.0000 Pointer Hizalanması</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2-wide-right">
+              <div class="visual-frame">
+                <img src="assets/ch2.png" alt="Faz 2 Kuantum Darwinizmi Görselleştirmesi" />
+                <div class="visual-caption">assets/ch2.png — Çevre Parçacıklarına Kopyalanan Pointer Bilgisi</div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div class="card card-accent-emerald">
+                  <div class="card-title">"Masadan Seken Işık" &amp; Bilgi Darboğazı (1B IB)</div>
+                  <p class="card-text">
+                    Sistem çevreyle etkileşmediğinde (<code>g = 0</code>), çevre parçacıkları sıfır bilgi taşır (<code>latent_R2 = 0.0000</code>). Çiftlenim kritik eşiği (<code>g_c = 0.05</code>) aştığında, sistem kendi <strong>pointer bazını</strong> çevreye kopyalar ve 1B Bilgi Darboğazı eğrisi <strong>1.0 bit platosuna</strong> oturur.
+                  </p>
+                </div>
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Faz 2 Koşulu</th>
+                      <th class="num">Ort. Hizalanma</th>
+                      <th class="num">%95 Güven Aralığı</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono">g_0.0 (Dekoherans Yok)</td>
+                      <td class="num no">0.0000</td>
+                      <td class="num">[0.0000, 0.0000]</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">g_pi_4 (g = π/4)</td>
+                      <td class="num ok">1.0000 (Fid: 1.0000)</td>
+                      <td class="num">[1.0000, 1.0000]</td>
+                    </tr>
+                    <tr>
+                      <td class="mono">rotated_axis (Döndürülmüş)</td>
+                      <td class="num ok">1.0000</td>
+                      <td class="num">[1.0000, 1.0000]</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>Kuantum Darwinizmi:</strong> Yalnızca çevreye en çok kopyalanabilen kuantum durumlarının klasik dünyada hayatta kalması.</span>
+              <span><strong>Pointer Bazı:</strong> Çevre etkileşimine karşı dayanıklı kalan tercihli ölçüm ekseni.</span>
+              <span><strong>Bilgi Darboğazı (IB):</strong> Çevre parçacığından minimum bit ile maksimum sistem bilgisini sıkıştıran ağ.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 11: FAZ 3A — WİGNER'İN ARKADAŞI ==================== -->
+        <section class="slide" data-notes="Faz 3A'da dekoherans sürgülü Wigner'in Arkadaşı deneyini kurduk. Arkadaş içeride ölçüm yapıyor, Wigner dışarıdan bakıyor. Everett, Bohm ve QBism için dekoherans gamma_c = 0.5'i geçince Wigner girişim testinden vazgeçip kayıt okumaya dönüyor. Ama GRW'de gamma=0 olsa bile parçacık sayısı N_c = 13.86'yı geçince kendiliğinden çökme girişimi yok ediyor! QBism ajanımız ise SIC-POVM Urgleichung kuralına uyarak Dutch-book sömürüsünü sıfırlıyor.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">FAZ 3A · GÖZLEMCİLER &amp; KESİMLER</div>
+              <h2 class="slide-title">Faz 3A — Dekoherans Sürgülü Wigner'in Arkadaşı</h2>
+            </div>
+            <div class="slide-subtitle">γ/N sürgüsü, GRW N_c = 13.86, Kopenhag kesim kayması, Bohm %50 hafıza &amp; QBism</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2-wide-left">
+              <div style="display: flex; flex-direction: column; gap: 9px;">
+                <div class="card card-accent-cyan">
+                  <div class="card-title">Dekoherans (γ) ve Ölçek (N) Sürgüsü</div>
+                  <ul class="card-list">
+                    <li><strong>Everett / Bohm / QBism:</strong> <span class="math"><em>γ</em><sub>c</sub> = 0.5</span> noktasında optimal strateji <code>interference_test</code> → <code>record_read</code> olur.</li>
+                    <li><strong>GRW (<span class="math"><em>λ</em> = 0.05</span>):</strong> <span class="math"><em>γ</em> = 0</span> iken bile <span class="math"><em>N</em><sub>c</sub> = 13.86</span> üstünde kendiliğinden çökme girişimi yok eder.</li>
+                    <li><strong>Kopenhag Kesimi:</strong> Kesimi Wigner'den Arkadaş'a kaydırmak <span class="math"><em>P</em>(<em>Φ</em><sup>+</sup>)</span> değerini <code>1.0</code> → <code>0.5</code> yapar.</li>
+                    <li><strong>Bohm Hafızası:</strong> Ölçüm sonrası girişim testinde arkadaşın hafızası <strong>%50</strong> oranında yeniden yazılır.</li>
+                  </ul>
+                </div>
+                <div class="metric-row">
+                  <div class="metric-box">
+                    <div class="metric-label">QBism Entropi</div>
+                    <div class="metric-val" style="font-size: 14px;">3.2581 → 1.9309</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Urgleichung Hatası</div>
+                    <div class="metric-val" style="font-size: 14px; color: var(--accent-emerald);">2.78e-16</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Dutch-Book Kârı</div>
+                    <div class="metric-val" style="font-size: 14px; color: var(--accent-amber);">0.000 / 0.250</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="visual-frame">
+                <img src="assets/ch3.png" alt="Faz 3A Wigner'in Arkadaşı Görselleştirmesi" />
+                <div class="visual-caption">assets/ch3.png — Wigner &amp; Arkadaşı: Kesim ve Dekoherans Geçişi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>SIC-POVM:</strong> Kuantum durumunu minimum sayıda simetrik ölçümle temsil eden referans ölçüm seti.</span>
+              <span><strong>Urgleichung:</strong> QBism'de Born kuralının öznel olasılık tutarlılığı biçimindeki temel denklemi.</span>
+              <span><strong>Dutch-Book:</strong> Tutarsız bahis oranları yüzünden ajanın her durumda kesin para kaybetmesi.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 12: FAZ 3B — FRAUCHİGER-RENNER ==================== -->
+        <section class="slide" data-notes="Faz 3B'de meşhur Frauchiger-Renner paradoksunu Kripke modal mantığıyla biçimsel olarak doğruladık. Üniter kuantum mekaniği P(W1=ok, W2=ok) = 1/12 = 0.083333 sonucunu veriyor. Oysa 4 aksiyomun (Q: Üniterlik, S: Tekil Sonuç, C: Ajan Tutarlılığı, M: Hafıza Kararlılığı) hepsi aynı anda tutulamıyor. Her yorum bu matriste tam olarak bir aksiyomu feda etmek zorunda kalıyor!">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">FAZ 3B · KRİPKE MODAL MANTIK DOĞRULAMASI</div>
+              <h2 class="slide-title">Faz 3B — Frauchiger-Renner Paradoksu (1/12) &amp; Aksiyom Matrisi</h2>
+            </div>
+            <div class="slide-subtitle">Üniter P(W₁=ok, W₂=ok) = 0.083333 (Teorik: 1/12)</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="metric-row" style="flex-shrink: 0;">
+              <div class="metric-box">
+                <div class="metric-label">Üniter Olasılık P(ok, ok)</div>
+                <div class="metric-val" style="color: var(--accent-violet);">0.083333 (1/12)</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Kripke Teoremi</div>
+                <div class="metric-val" style="font-size: 14px; color: var(--accent-rose);">Q ∧ S ∧ C ∧ M → ÇELİŞKİ</div>
+              </div>
+            </div>
+
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Yorum / Kesim</th>
+                  <th class="center">Q (Üniterlik)</th>
+                  <th class="center">S (Tekil Sonuç)</th>
+                  <th class="center">C (Ajan Tutarlılığı)</th>
+                  <th class="center">M (Hafıza Kararlılığı)</th>
+                  <th>İhlal Edilen Aksiyom</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">everett</td>
+                  <td class="center ok">✓</td>
+                  <td class="center no">✗</td>
+                  <td class="center ok">✓</td>
+                  <td class="center ok">✓</td>
+                  <td class="mono no">S (Çoklu Dal)</td>
+                </tr>
+                <tr>
+                  <td class="mono">grw</td>
+                  <td class="center no">✗</td>
+                  <td class="center ok">✓</td>
+                  <td class="center ok">✓</td>
+                  <td class="center ok">✓</td>
+                  <td class="mono no">Q (Çökme)</td>
+                </tr>
+                <tr>
+                  <td class="mono">copenhagen_friend_cut</td>
+                  <td class="center no">✗</td>
+                  <td class="center ok">✓</td>
+                  <td class="center ok">✓</td>
+                  <td class="center ok">✓</td>
+                  <td class="mono no">Q (Arkadaş Kesimi)</td>
+                </tr>
+                <tr>
+                  <td class="mono">copenhagen_wigner_cut</td>
+                  <td class="center ok">✓</td>
+                  <td class="center ok">✓</td>
+                  <td class="center ok">✓</td>
+                  <td class="center ok">✓</td>
+                  <td class="mono warn">Yok (Kesim-bağımlı)</td>
+                </tr>
+                <tr>
+                  <td class="mono">bohm_equilibrium</td>
+                  <td class="center ok">✓</td>
+                  <td class="center ok">✓</td>
+                  <td class="center ok">✓</td>
+                  <td class="center no">✗</td>
+                  <td class="mono no">M (Hafıza Yeniden Yazımı)</td>
+                </tr>
+                <tr>
+                  <td class="mono">qbism</td>
+                  <td class="center ok">✓</td>
+                  <td class="center ok">✓</td>
+                  <td class="center no">✗</td>
+                  <td class="center ok">✓</td>
+                  <td class="mono no">C (Öznel Ajanlar)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>Frauchiger-Renner Paradoksu:</strong> İç içe Wigner deneyinde 4 makul aksiyomun mantıksal çelişki üretmesi.</span>
+              <span><strong>Kripke Modeli:</strong> Ajanların birbirlerinin bilgisini (K_i) biçimsel olarak doğrulayan modal mantık yapısı.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 13: FAZ 4 — BOHM YÖRÜNGE & SİLGİ ==================== -->
+        <section class="slide" data-notes="Faz 4'te çift yarığı tam simülasyona döktük. 24 Bohmian yörüngenin hiçbir zaman kesişmediğini doğruladık. Englert tamamlayıcılık eşitliği V^2 + D^2 = 1.0, maksimum 4.44e-16 sapmayla sağlandı. Gecikmeli seçim kuantum silgisinde (+/-) alt kümelerinde girişim V=1.000 olarak geri gelse de toplam desende V=0.000'dır ve geçmişe sinyal gönderilmez (iz uzaklığı 1.67e-16).">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">FAZ 4 · BOHM YÖRÜNGELERİ &amp; KUANTUM SİLGİ</div>
+              <h2 class="slide-title">Faz 4 — Çift Yarık, 24 Bohmian Yörünge &amp; Kuantum Silgi</h2>
+            </div>
+            <div class="slide-subtitle">Englert V² + D² = 1 · Sıfır geçmişe sinyal · Kopenhag &amp; GRW silgi çöküşü</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2-wide-right">
+              <div class="visual-frame">
+                <img src="assets/ch4.png" alt="Faz 4 24 Bohmian Yörünge ve Kuantum Silgi" />
+                <div class="visual-caption">assets/ch4.png — Kesişmeyen 24 Bohm Yörüngesi &amp; Girişim</div>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 9px;">
+                <div class="metric-row">
+                  <div class="metric-box">
+                    <div class="metric-label">Englert Sapma |V²+D²-1|</div>
+                    <div class="metric-val" style="font-size: 15px; color: var(--accent-emerald);">4.44e-16</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">24 Yörünge Kesişmeme</div>
+                    <div class="metric-val" style="font-size: 15px; color: var(--accent-emerald);">TRUE</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">Geçmişe Sinyal (İz Uz.)</div>
+                    <div class="metric-val" style="font-size: 15px; color: var(--accent-cyan);">1.67e-16</div>
+                  </div>
+                </div>
+                <div class="card card-accent-violet">
+                  <div class="card-title">Gecikmeli Seçim Kuantum Silgisi Bulguları</div>
+                  <ul class="card-list">
+                    <li><strong>Alt Kümeler (+/-):</strong> Silme işlemi sonrası <span class="math"><em>V</em><sub>erased</sub> = 1.000</span> geri kazanılır.</li>
+                    <li><strong>Toplam Desen:</strong> Girişim görünürlüğü <span class="math"><em>V</em> = 0.000</span> kalır; <strong>geçmişe sinyal yoktur</strong>.</li>
+                    <li><strong>Kopenhag Kesimi:</strong> Kesimi dedektöre koymak <span class="math"><em>V</em><sub>erased</sub></span> değerini <code>1.0</code> → <code>0.0</code> düşürür.</li>
+                    <li><strong>GRW Çöküşü:</strong> <span class="math"><em>N</em> = 80</span> parçacıkta <span class="math"><em>V</em><sub>erased</sub></span> üstel olarak <code>0.0183</code>'e bastırılır.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>Englert Eşitsizliği (<span class="math"><em>V</em><sup>2</sup> + <em>D</em><sup>2</sup> ≤ 1</span>):</strong> Saçak görünürlüğü (V) ile yol ayırt edilebilirliği (D) arasındaki kesin denge.</span>
+              <span><strong>İz Uzaklığı (Trace Distance):</strong> İki kuantum dağılımının ayırt edilebilirliği (1.67e-16 = sıfır sinyal).</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 14: FAZ 5 — BELL / CHSH ==================== -->
+        <section class="slide" data-notes="Son deneysel fazımız Bell/CHSH kuantum oyunu. Tüm 16 deterministik klasik yerel gizli değişken stratejisi S = 2.00 (%75 kazanma) sınırına takılır. PyTorch Adam ajanlarımız ise açıları öğrenerek Tsirelson sınırı olan S = 2.8284 (%85.4 kazanma) değerini buldu! GRW çöküşünde ise S(N) = 2*sqrt(2)*exp(-lambda*N*tau) şeklinde azalır ve N_Bell = 6.93'te (ayrık N=7'de S=1.7155) klasik sınırın altına düşer.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">FAZ 5 · YEREL-OLMAMA &amp; TSİRELSON ÖĞRENİMİ</div>
+              <h2 class="slide-title">Faz 5 — Bell / CHSH Kuantum Oyunu</h2>
+            </div>
+            <div class="slide-subtitle">LHV S = 2.00 (%75) vs PyTorch S = 2.8284 (%85.4) vs GRW N_Bell = 6.93</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2-wide-left">
+              <div style="display: flex; flex-direction: column; gap: 9px;">
+                <div class="metric-row">
+                  <div class="metric-box">
+                    <div class="metric-label">Klasik LHV Maks</div>
+                    <div class="metric-val" style="font-size: 15px; color: var(--accent-amber);">S = 2.0000 (%75)</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">PyTorch Adam (Tsirelson)</div>
+                    <div class="metric-val" style="font-size: 15px; color: var(--accent-emerald);">S = 2.8284 (%85.4)</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-label">GRW Kritik Ölçek</div>
+                    <div class="metric-val" style="font-size: 15px; color: var(--accent-rose);">N_Bell = 6.93</div>
+                  </div>
+                </div>
+
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Yorum</th>
+                      <th class="center">L (Yerellik)</th>
+                      <th class="center">S (Tekil)</th>
+                      <th class="center">R (Gerçekçilik)</th>
+                      <th class="center">I (Bağımsızlık)</th>
+                      <th class="num">S Değeri</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td class="mono">classical_lhv</td><td class="center ok">✓</td><td class="center ok">✓</td><td class="center ok">✓</td><td class="center ok">✓</td><td class="num">2.0000</td></tr>
+                    <tr><td class="mono">bohm</td><td class="center no">✗</td><td class="center ok">✓</td><td class="center ok">✓</td><td class="center ok">✓</td><td class="num ok">2.8284</td></tr>
+                    <tr><td class="mono">everett</td><td class="center ok">✓</td><td class="center no">✗</td><td class="center ok">✓</td><td class="center ok">✓</td><td class="num ok">2.8284</td></tr>
+                    <tr><td class="mono">copenhagen</td><td class="center ok">✓</td><td class="center ok">✓</td><td class="center no">✗</td><td class="center ok">✓</td><td class="num ok">2.8284</td></tr>
+                    <tr><td class="mono">qbism</td><td class="center ok">✓</td><td class="center ok">✓</td><td class="center no">✗</td><td class="center ok">✓</td><td class="num ok">2.8284</td></tr>
+                    <tr><td class="mono">grw (N=7)</td><td class="center no">✗</td><td class="center ok">✓</td><td class="center ok">✓</td><td class="center ok">✓</td><td class="num no">1.7155</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="visual-frame">
+                <img src="assets/ch5.png" alt="Faz 5 Bell/CHSH Kuantum Oyunu Görselleştirmesi" />
+                <div class="visual-caption">assets/ch5.png — Tsirelson Sınırı &amp; GRW S(N) Çöküş Eğrisi</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>CHSH Eşitsizliği:</strong> Yerel gizli değişken kuramlarının aşamadığı <span class="math"><em>S</em> ≤ 2.0</span> korelasyon sınırı.</span>
+              <span><strong>Tsirelson Sınırı (<span class="math">2√2</span>):</strong> Kuantum mekaniğinin ulaşabildiği maksimum CHSH değeri (~2.8284).</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 15: 5 YORUMUN BÜYÜK KARNESİ ==================== -->
+        <section class="slide" data-notes="Şimdi tüm fazları tek bir büyük karnede birleştirelim. Gördüğünüz gibi 4 standart yorum (Kopenhag, Everett, Bohm, QBism) istatistiksel olarak eşdeğer sonuçlar üretse de, Frauchiger-Renner ve Bell teoremlerinde tamamen farklı temel ilkeleri feda ediyorlar. GRW ise tek başına farklı sayısal eşikler (N_c=13.86, N_Bell=6.93) üreterek deneysel olarak sınanabilir tek alternatif olarak ayrışıyor.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">BÜYÜK SENTEZ</div>
+              <h2 class="slide-title">5 Yorumun Büyük Karnesi</h2>
+            </div>
+            <div class="slide-subtitle">Tüm deneylerde korunan/feda edilen ilkeler &amp; sayısal eşikler</div>
+          </header>
+
+          <div class="slide-body">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Yorum</th>
+                  <th>Born Kuralı</th>
+                  <th>Feda Edilen İlke (FR &amp; Bell)</th>
+                  <th>Wigner / Silgi Eşiği</th>
+                  <th>Bell <span class="math"><em>S</em></span> &amp; Karakteristik</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono" style="color: var(--accent-cyan); font-weight: 700;">Kopenhag</td>
+                  <td>Temel Aksiyom (Kesim)</td>
+                  <td class="no">Q (Arkadaş Kesimi) · R (Bell)</td>
+                  <td>Kesim kayınca <span class="math"><em>P</em>(<em>Φ</em><sup>+</sup>)</span>: 1.0→0.5; <span class="math"><em>V</em><sub>erased</sub></span>: 1.0→0.0</td>
+                  <td class="num ok">2.8284</td>
+                </tr>
+                <tr>
+                  <td class="mono" style="color: var(--accent-violet); font-weight: 700;">Everett</td>
+                  <td>Envariance / DW (<span class="math">cos<sup>2</sup></span>)</td>
+                  <td class="no">S (Tekil Sonuç — FR &amp; Bell)</td>
+                  <td><span class="math"><em>γ</em><sub>c</sub> = 0.5</span> strateji değişimi; Darwinizm <span class="math"><em>g</em><sub>c</sub> = 0.05</span></td>
+                  <td class="num ok">2.8284</td>
+                </tr>
+                <tr>
+                  <td class="mono" style="color: var(--accent-emerald); font-weight: 700;">Bohm</td>
+                  <td>Kuantum Dengesi</td>
+                  <td class="no">M (Hafıza %50) · L (Yerellik)</td>
+                  <td>24 yörünge kesişmez; <span class="math"><em>γ</em><sub>c</sub> = 0.5</span></td>
+                  <td class="num ok">2.8284</td>
+                </tr>
+                <tr>
+                  <td class="mono" style="color: var(--accent-rose); font-weight: 700;">GRW</td>
+                  <td>Stokastik Çökme (<span class="math"><em>λ</em></span>)</td>
+                  <td class="no">Q (Üniterlik) · L (Yerellik)</td>
+                  <td><span class="math"><em>N</em><sub>c</sub> = 13.86</span> (Wigner); <span class="math"><em>N</em> = 80 → <em>V</em><sub>erased</sub> = 0.0183</span></td>
+                  <td class="num no">1.7155 (<span class="math"><em>N</em><sub>Bell</sub> = 6.93</span>)</td>
+                </tr>
+                <tr>
+                  <td class="mono" style="color: var(--accent-amber); font-weight: 700;">QBism</td>
+                  <td>Urgleichung (<span class="math">2.78e-16</span>)</td>
+                  <td class="no">C (Ajan Tutarlılığı) · R (Bell)</td>
+                  <td>Dutch-book kârı: 0.000 (ihlalde 0.250)</td>
+                  <td class="num ok">2.8284</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="card" style="margin-top: 4px;">
+              <div class="card-title">Ana Çıkarım</div>
+              <p class="card-text">
+                Hiçbir yorum "bedava öğle yemeği" sunmaz: <strong>Tekil Sonuç (S)</strong>, <strong>Üniterlik (Q)</strong>, <strong>Yerellik (L)</strong>, <strong>Gerçekçilik (R)</strong>, <strong>Ajan Tutarlılığı (C)</strong> veya <strong>Hafıza Kararlılığı (M)</strong> ilkelerinden biri mutlaka bırakılır.
+              </p>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>İstatistiksel Eşdeğerlik:</strong> Kopenhag, Everett, Bohm ve QBism'in aynı deneysel olasılıkları vermesi.</span>
+              <span><strong>Aksiyom Korunumu:</strong> Bir yorumun mantıksal tutarlılık için hangi fiziksel varsayımı seçtiği.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 16: NEDEN LLM ÖZETİ DEĞİL? ==================== -->
+        <section class="slide" data-notes="Bu sunumda gördüğünüz hiçbir sayı bir dil modelinin metin özetinden gelmiyor. Raporumuz ve slaytlarımız dört biçimsel motorun çıktısıdır: Sembolik Regresyon, Spektral Hizalama, Kripke İspat İzi ve Karşı-Olgusal Müdahale Motoru. Ayrıca tüm sistem 23/23 birim ve entegrasyon testinden başarıyla geçmiştir.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">MÜHENDİSLİK &amp; BİLİMSEL GÜVENİLİRLİK</div>
+              <h2 class="slide-title">Neden LLM Özeti Değil?</h2>
+            </div>
+            <div class="slide-subtitle">Sıfır halüsinasyon: 4 biçimsel doğrulama motoru + 23/23 geçen test</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-4">
+              <div class="card card-accent-cyan">
+                <div class="card-title">1. Sembolik Regresyon</div>
+                <p class="card-text">Ajan politikalarından doğrudan kapalı formülleri (<code>cos(theta/2)**2</code>, <code>1/2</code>) çıkarır ve MSE / <span class="math"><em>R</em><sup>2</sup></span> ölçer.</p>
+              </div>
+              <div class="card card-accent-violet">
+                <div class="card-title">2. Spektral Hizalama</div>
+                <p class="card-text">Kuantum Darwinizminde öğrenilen latent temsili pointer ekseniyle kosinüs/fidelity bazında ölçer (<code>1.0000</code>).</p>
+              </div>
+              <div class="card card-accent-emerald">
+                <div class="card-title">3. Kripke İspat İzi</div>
+                <p class="card-text">Frauchiger-Renner aksiyomlarını (Q, S, C, M) her yorum için biçimsel doğruluk tablosunda kanıtlar.</p>
+              </div>
+              <div class="card card-accent-amber">
+                <div class="card-title">4. Karşı-Olgusal Motor</div>
+                <p class="card-text">"Ya bu aksiyomu kapatsaydık?" ablasyonlarını otomatik çalıştırıp Welch t-testi (<span class="math"><em>p</em> = 3.94e-8</span>) üretir.</p>
+              </div>
+            </div>
+
+            <div class="metric-row" style="margin-top: 6px;">
+              <div class="metric-box">
+                <div class="metric-label">Birim &amp; Entegrasyon Testi</div>
+                <div class="metric-val" style="color: var(--accent-emerald);">23 / 23 PASSED</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Çoklu Tohum Doğrulaması</div>
+                <div class="metric-val" style="font-size: 15px;">[11, 22, 33, 42, 55]</div>
+              </div>
+              <div class="metric-box">
+                <div class="metric-label">Makine Hassasiyeti</div>
+                <div class="metric-val" style="font-size: 15px;">~1e-16 (Englert &amp; Urgleichung)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="terim-kutusu">
+            <div class="terim-label">TERİM KUTUSU</div>
+            <div class="terim-items">
+              <span><strong>Sembolik Regresyon:</strong> Veriye uyan en sade matematiksel ifadeyi arayan arama motoru.</span>
+              <span><strong>Karşı-Olgusal Müdahale:</strong> Bir parametreyi/aksiyomu değiştirip nedensel etkiyi ölçme yöntemi.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 17: HIZLI TERMİNOLOJİ SÖZLÜĞÜ ==================== -->
+        <section class="slide" data-notes="Sunumu kapatmadan önce, bugün geçen tüm kritik kuantum ve mantık terimlerini tek ekranda hızlıca özetleyelim. Bu kartlar hem öğrenciler hem de araştırmacılar için tek bakışta başvuru sözlüğü niteliğindedir.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">BAŞVURU REHBERİ</div>
+              <h2 class="slide-title">Hızlı Terminoloji Sözlüğü</h2>
+            </div>
+            <div class="slide-subtitle">Tüm kritik terimler tek ekranda</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-3">
+              <div class="card card-accent-cyan">
+                <div class="card-title">Temel Kuantum</div>
+                <ul class="card-list">
+                  <li><strong>Born Kuralı:</strong> Olasılık = <span class="math">|<em>ψ</em>|<sup>2</sup></span>.</li>
+                  <li><strong>Dekoherans:</strong> Çevreyle dolanıp faz uyumunu yitirme.</li>
+                  <li><strong>Pointer Bazı:</strong> Çevreye direnen tercihli ölçüm ekseni.</li>
+                  <li><strong>Envariance:</strong> Çevre destekli üniter değişmezlik.</li>
+                </ul>
+              </div>
+              <div class="card card-accent-violet">
+                <div class="card-title">Yorum &amp; Bilgi</div>
+                <ul class="card-list">
+                  <li><strong>Heisenberg Kesimi:</strong> Kuantum-klasik ayrım sınırı.</li>
+                  <li><strong>SIC-POVM:</strong> Simetrik bilgi-tam ölçüm seti.</li>
+                  <li><strong>Urgleichung:</strong> QBism öznel tutarlılık denklemi.</li>
+                  <li><strong>Bilgi Darboğazı (IB):</strong> Minimum bitle maksimum bilgi sıkıştırma.</li>
+                </ul>
+              </div>
+              <div class="card card-accent-emerald">
+                <div class="card-title">Paradoks &amp; Sınırlar</div>
+                <ul class="card-list">
+                  <li><strong>Englert (<span class="math"><em>V</em><sup>2</sup> + <em>D</em><sup>2</sup> = 1</span>):</strong> Görünürlük vs yol bilgisi dengesi.</li>
+                  <li><strong>Bell / CHSH (<span class="math"><em>S</em> ≤ 2</span>):</strong> Klasik yerel gizli değişken sınırı.</li>
+                  <li><strong>Tsirelson (<span class="math">2√2</span>):</strong> Maksimum kuantum CHSH skoru.</li>
+                  <li><strong>Kripke (Q, S, C, M):</strong> Üniterlik, Tekil, Tutarlılık, Hafıza.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 18: PROJENİN GERÇEK FAYDASI & CANLI KEŞİF ==================== -->
+        <section class="slide" data-notes="Son slaytta projenin gerçek dünyadaki 4 somut faydasını ve kendiniz nasıl keşfedebileceğinizi paylaşıyorum. İster lab_server.py ile interaktif web laboratuvarını başlatın, ister video_3d ile sinematik animasyonları izleyin, ister GitHub üzerinden tüm kodu ve 23/23 testi çalıştırın. Dinlediğiniz için teşekkürler!">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">SONUÇ &amp; CANLI KEŞİF</div>
+              <h2 class="slide-title">Projenin Gerçek Faydası &amp; Canlı Keşif</h2>
+            </div>
+            <div class="slide-subtitle">4 somut katkı + İnteraktif Laboratuvar, 3B Video &amp; GitHub</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card card-accent-cyan">
+                <div class="card-title">4 Somut Bilimsel &amp; Eğitsel Fayda</div>
+                <ul class="card-list" style="gap: 8px;">
+                  <li><strong>1. Sezgisel Eğitim:</strong> Soyut yorum tartışmalarını görsel yörüngeler ve canlı sürgülerle somutlaştırır.</li>
+                  <li><strong>2. Biçimsel Karşılaştırma:</strong> Kripke mantığı ve Bell matrisiyle her yorumun bedelini netleştirir.</li>
+                  <li><strong>3. Sıfır-Döngüsellik:</strong> AST denetimiyle yapay zeka ajanlarının hile yapmadan fizik keşfetmesini sağlar.</li>
+                  <li><strong>4. Tekrarlanabilir Bilim:</strong> Sabit tohumlar, %95 güven aralıkları ve 23/23 testle şeffaf kanıt sunar.</li>
+                </ul>
+              </div>
+
+              <div class="card card-accent-emerald">
+                <div class="card-title">Kendiniz Keşfedin</div>
+                <ul class="card-list" style="gap: 10px;">
+                  <li><strong>İnteraktif Web Laboratuvarı:</strong><br><code>python lab_server.py</code> ile dekoherans, kesim ve Bell sürgülerini canlı oynayın.</li>
+                  <li><strong>3B Sinematik Görselleştirme:</strong><br><code>video_3d/</code> altındaki 6 bölümlük 3B render karelerini ve animasyonu inceleyin.</li>
+                  <li><strong>Otomatik Rapor &amp; Testler:</strong><br><code>pytest</code> (23/23) ve <code>reports/summary_report.md</code> ile tüm sayıları doğrulayın.</li>
+                  <li><strong>GitHub Deposu:</strong><br><code>quantum-agent-interpretations</code></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom HUD -->
+      <nav class="hud" aria-label="Slayt Kontrolleri">
+        <div class="hud-group">
+          <button type="button" class="hud-btn" id="prevBtn" title="Önceki (Sol Ok)">← Önceki</button>
+          <button type="button" class="hud-btn" id="nextBtn" title="Sonraki (Sağ Ok / Space)">Sonraki →</button>
+          <span class="hud-counter" id="slideCounter">1 / 18</span>
+        </div>
+        <div class="hud-group">
+          <button type="button" class="hud-btn" id="gridBtn" title="Izgara Görünümü (G)">Izgara [G]</button>
+          <button type="button" class="hud-btn" id="notesBtn" title="Sunucu Notları (N)">Notlar [N]</button>
+          <button type="button" class="hud-btn" id="fullBtn" title="Tam Ekran (F)">Tam Ekran [F]</button>
+        </div>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Presenter Notes Drawer -->
+  <aside class="notes-drawer" id="notesDrawer" aria-label="Sunucu Notları">
+    <div class="notes-header">
+      <span id="notesTitle">SUNUCU NOTU</span>
+      <button type="button" class="hud-btn" id="closeNotesBtn">Kapat [N / Esc]</button>
+    </div>
+    <div class="notes-body" id="notesBody"></div>
+  </aside>
+
+  <!-- Grid Overview Modal -->
+  <div class="grid-modal" id="gridModal" aria-label="Tüm Slaytlar">
+    <div class="grid-modal-header">
+      <h2 style="font-size: 18px; color: var(--accent-cyan); font-family: var(--font-mono);">TÜM SLAYTLAR (1 – 18)</h2>
+      <button type="button" class="hud-btn" id="closeGridBtn">Kapat [G / Esc]</button>
+    </div>
+    <div class="grid-modal-items" id="gridItems"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
