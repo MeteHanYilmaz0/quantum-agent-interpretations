@@ -72,7 +72,7 @@ $$
 | `copenhagen_baseline` | `cos(theta/2)**2` | 0.00016 | 0.10490 | 0.9986 |
 
 **Hallazgos Contrafácticos:**
-- **Envarianza de Zurek (micro-ramas de igual norma, $`M=16`$):** Sin simetría ni envarianza, el conteo ingenuo de ramas converge a la política constante `1/2` ($`\mathrm{MSE}_{0.5} = 0.00520`$). Al habilitar la micro-ramificación unitaria de envarianza con $`M=16`$, la ley descubierta cambia a $`\cos^2(\theta/2)`$ ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00006`$).
+- **Envarianza de Zurek** (micro-ramas de igual norma, $`M=16`$): Sin simetría ni envarianza, el conteo ingenuo de ramas converge a la política constante `1/2` ($`\mathrm{MSE}_{0.5} = 0.00520`$). Al habilitar la micro-ramificación unitaria de envarianza con $`M=16`$, la ley descubierta cambia a $`\cos^2(\theta/2)`$ ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00006`$).
 - **Ablación de Consistencia Diacrónica de Deutsch–Wallace (`use_diachronic=False`):** Los agentes Deutsch–Wallace completos descubren $`\cos^2(\theta/2)`$ ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00008`$), mientras que desactivar la consistencia diacrónica colapsa la política a `1/2` ($`\mathrm{MSE}_{0.5} = 0.00771`$).
 - **Ablación de Simetría de Intercambio de Deutsch–Wallace (`use_symmetry=False`):** Eliminar la simetría de intercambio permite leyes asimétricas ajenas a Born (`1 - sin(theta/2)**6.9051`, $`\mathrm{MSE}_{\mathrm{Born}} = 0.06481`$).
 
@@ -93,9 +93,9 @@ $$
 ### Fase 2: Darwinismo Cuántico y Descubrimiento de la Base Puntero (*Pointer Basis*)
 Los agentes que intentan reconstruir el sistema a partir de fragmentos del entorno (*environment fragments*) descubren espontáneamente la base puntero una vez superado el umbral de decoherencia:
 
-- **Acoplamiento Crítico ($`g_c`$):** `0.05` (`0.050`) — punto en el que se supera el umbral de alineación puntero de `0.90`.
-- **$`g = 0`$ (Sin Decoherencia):** Los fragmentos del entorno transportan cero información del sistema ($`\mathrm{latent}\ R^2 = 0.0000`$).
-- **Alineación del Eje Puntero en $`g = \pi/4`$:** `1.0000` (Fidelidad: `1.0000`).
+- **Acoplamiento Crítico** ($`g_c`$): `0.05` (`0.050`) — punto en el que se supera el umbral de alineación puntero de `0.90`.
+- $`g = 0`$ **(Sin Decoherencia):** Los fragmentos del entorno transportan cero información del sistema ($`\mathrm{latent}\ R^2 = 0.0000`$).
+- **Alineación del Eje Puntero en** $`g = \pi/4`$: `1.0000` (Fidelidad: `1.0000`).
 - **Alineación en Prueba de Eje Rotado:** `1.0000`.
 
 | Condición de Fase 2 (5 Semillas) | Alineación Promedio | Desv. Est. | IC del 95 % |
@@ -107,7 +107,7 @@ Los agentes que intentan reconstruir el sistema a partir de fragmentos del entor
 ---
 
 ### Fase 3: Amigo de Wigner, Verificación Kripke de Frauchiger–Renner y QBism
-- **Probabilidad Unitaria ($`P(W_1 = \text{ok}, W_2 = \text{ok})`$)**: `0.083333` (Teórico: $`1/12 = 0.083333`$).
+- **Probabilidad Unitaria** ($`P(W_1 = \text{ok}, W_2 = \text{ok})`$): `0.083333` (Teórico: $`1/12 = 0.083333`$).
 - **Cambio de Estrategia:** Para Everett, Bohm y QBism, la estrategia óptima de Wigner cambia de `interference_test` a `record_read` en el umbral de ruido $`\gamma_c = 0.5`$.
 - **Escala Crítica GRW:** Incluso con $`\gamma = 0`$, el colapso espontáneo ($`\lambda = 0.05`$) destruye la interferencia por encima de $`N_c = 13.86`$ partículas.
 - **Desplazamiento del Corte de Copenhague:** Mover el corte de Heisenberg de Wigner al Amigo reduce $`P(\Phi^+)`$ de `1.0` a `0.5`.
@@ -176,7 +176,7 @@ $$
 | **Darwinismo Cuántico y Base Puntero** | Mecanismo por el cual el entorno replica únicamente ciertos estados estables (*pointer states*) del sistema, haciendo emerger la objetividad clásica. |
 | **Frauchiger–Renner y Modelo de Kripke** | Marco de lógica modal que demuestra que, en escenarios de observador dentro de observador, los axiomas de Unitariedad (`Q`), Resultado Único (`S`), Consistencia (`C`) y Memoria (`M`) no pueden satisfacerse simultáneamente. |
 | **SIC-POVM y *Urgleichung*** | Medidas informacionalmente completas y simétricas (*Symmetric Informationally Complete POVM*) en QBism y su ecuación de coherencia probabilística; su violación abre una brecha de **Dutch-Book** (pérdida garantizada). |
-| **Complementariedad de Englert ($`V^2 + D^2 = 1`$)** | Límite cuadrático conjunto entre la visibilidad de interferencia ($`V`$) y la distinguibilidad de camino ($`D`$) en la doble rendija. |
+| **Complementariedad de Englert** ($`V^2 + D^2 = 1`$) | Límite cuadrático conjunto entre la visibilidad de interferencia ($`V`$) y la distinguibilidad de camino ($`D`$) en la doble rendija. |
 | **Bell / CHSH y Límite de Tsirelson** | Frente al límite $`S \le 2.0`$ de las teorías realistas locales clásicas, la mecánica cuántica alcanza una correlación máxima de $`S = 2\sqrt{2} \approx 2.8284`$. |
 | **Colapso Espontáneo GRW** | Modelo de colapso no lineal que postula la localización espontánea de la función de onda proporcional al número de partículas ($`N`$) y a la tasa $`\lambda`$ ($`N_c = 13.86`$, $`N_{\mathrm{Bell}} = 6.93`$). |
 | **Regresión Simbólica y Motor Contrafáctico** | Capa de explicabilidad que extrae ecuaciones matemáticas cerradas de políticas entrenadas (`symbolic_regression.py`) y genera inferencias causales mediante intervenciones `do(...)` (`counterfactual.py`). |

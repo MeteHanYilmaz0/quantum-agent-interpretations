@@ -20,7 +20,7 @@ An experimental research platform that evaluates **Everett (Many-Worlds)**, **Co
 > - [Plain-Language Guide (README_SIMPLE.md)](./README_SIMPLE.md) — Intuition-first overview for everyone
 > - [Interactive Presentation — English (slides/index.html)](./slides/index.html) | [Türkçe (slides/index_tr.html)](./slides/index_tr.html)
 > - [Interactive Lab UI (lab_ui/index.html)](./lab_ui/index.html) — Run offline in your browser or live via `lab_server.py`
-> - [3D Experiment Video (quantum_experiments_3d.mp4)](./video_3d/output/quantum_experiments_3d.mp4) — Three.js + SwiftShader 3D walkthrough
+> - [3D Experiment Video (quantum_experiments_3d.mp4)](./video_3d/output/quantum_experiments_3d.mp4) — Three.js + SwiftShader 3D walkthrough (English primary + selectable [EN](./video_3d/output/subtitles_en.srt) / [TR](./video_3d/output/subtitles_tr.srt) subtitles, or [live EN/TR 3D player](./video_3d/index.html))
 > - [Automated Scientific Summary Report (summary_report.md)](./reports/summary_report.md) — Raw report compiled directly from experiment outputs
 
 ---
@@ -78,7 +78,7 @@ P_{\mathrm{Born}}(\theta) = \cos^2\!\left(\frac{\theta}{2}\right)
 $$
 
 **Counterfactual Findings:**
-- **Zurek Envariance ($`M=16`$ equal-norm micro-branches):** Without symmetry/envariance, unweighted branch counting converges to the constant `1/2` policy ($`\mathrm{MSE}_{0.5} = 0.00520`$). Enabling unitary $`M=16`$ micro-branching shifts the discovered law to $`\cos^2(\theta/2)`$ ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00006`$).
+- **Zurek Envariance** ($`M=16`$ equal-norm micro-branches): Without symmetry/envariance, unweighted branch counting converges to the constant `1/2` policy ($`\mathrm{MSE}_{0.5} = 0.00520`$). Enabling unitary $`M=16`$ micro-branching shifts the discovered law to $`\cos^2(\theta/2)`$ ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00006`$).
 - **Deutsch–Wallace Diachronic Consistency Ablation (`use_diachronic=False`):** Full Deutsch–Wallace converges to $`\cos^2(\theta/2)`$ ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00008`$), whereas disabling diachronic consistency collapses the policy back to `1/2` ($`\mathrm{MSE}_{0.5} = 0.00771`$).
 - **Deutsch–Wallace Exchange Symmetry Ablation (`use_symmetry=False`):** Removing exchange symmetry allows non-Born asymmetric laws (`1 - sin(theta/2)**6.9051`, $`\mathrm{MSE}_{\mathrm{Born}} = 0.06481`$).
 
@@ -99,9 +99,9 @@ $$
 ### Phase 2: Quantum Darwinism & Pointer Basis Discovery
 Agents attempting to reconstruct the system state from environment fragments spontaneously discover the pointer basis once decoherence coupling crosses a critical threshold:
 
-- **Critical Coupling ($`g_c`$):** `0.05` (`0.050`) — threshold where pointer-axis alignment crosses `0.90`.
-- **$`g = 0`$ (No Decoherence):** Environment fragments carry zero system information ($`\mathrm{latent}\ R^2 = 0.0000`$).
-- **$`g = \pi/4`$ Pointer Axis Alignment:** `1.0000` (Fidelity: `1.0000`).
+- **Critical Coupling** ($`g_c`$): `0.05` (`0.050`) — threshold where pointer-axis alignment crosses `0.90`.
+- $`g = 0`$ **(No Decoherence):** Environment fragments carry zero system information ($`\mathrm{latent}\ R^2 = 0.0000`$).
+- $`g = \pi/4`$ **Pointer Axis Alignment:** `1.0000` (Fidelity: `1.0000`).
 - **Rotated Axis Test Alignment:** `1.0000`.
 
 | Phase 2 Condition (5 Seeds) | Mean Alignment | Std | 95% Confidence Interval |
@@ -113,7 +113,7 @@ Agents attempting to reconstruct the system state from environment fragments spo
 ---
 
 ### Phase 3: Wigner's Friend, Frauchiger–Renner Kripke Verification & QBism
-- **Unitary $`P(W_1 = \mathrm{ok}, W_2 = \mathrm{ok})`$:** `0.083333` (Theoretical: $`1/12 = 0.083333`$).
+- **Unitary** $`P(W_1 = \mathrm{ok}, W_2 = \mathrm{ok})`$: `0.083333` (Theoretical: $`1/12 = 0.083333`$).
 - **Strategy Transition:** For Everett, Bohm, and QBism, Wigner's optimal strategy flips from `interference_test` to `record_read` at noise threshold $`\gamma_c = 0.5`$.
 - **GRW Critical Scale:** Even at $`\gamma = 0`$, spontaneous collapse ($`\lambda = 0.05`$) destroys interference above $`N_c = 13.86`$ particles.
 - **Copenhagen Cut Shift:** Shifting Copenhagen's Heisenberg cut from Wigner to the Friend flips $`P(\Phi^+)`$ from `1.0` to `0.5`.
@@ -182,7 +182,7 @@ $$
 | **Quantum Darwinism & Pointer Basis** | The mechanism by which the environment redundantly copies stable *pointer* states of a system, giving rise to objective classical reality. |
 | **Frauchiger–Renner & Kripke Model** | A modal-logic framework demonstrating that Unitarity (`Q`), Single Outcome (`S`), Agent Consistency (`C`), and Memory Stability (`M`) cannot all hold simultaneously in Wigner's Friend scenarios. |
 | **SIC-POVM & *Urgleichung*** | Symmetric Informationally Complete POVMs used in QBism together with their probability consistency relation; violating it exposes an agent to a **Dutch-Book** (guaranteed loss). |
-| **Englert Complementarity ($`V^2 + D^2 = 1`$)** | The strict quadratic trade-off in a double-slit interferometer between fringe visibility ($`V`$) and which-way distinguishability ($`D`$). |
+| **Englert Complementarity** ($`V^2 + D^2 = 1`$) | The strict quadratic trade-off in a double-slit interferometer between fringe visibility ($`V`$) and which-way distinguishability ($`D`$). |
 | **Bell / CHSH & Tsirelson Bound** | Classical local-realistic theories are bounded by $`S \le 2.0`$, whereas quantum entanglement reaches the Tsirelson bound $`S = 2\sqrt{2} \approx 2.8284`$. |
 | **GRW Spontaneous Collapse** | A nonlinear collapse model where wavefunctions localize spontaneously at a rate scaling with particle count $`N`$ and $`\lambda`$ ($`N_c = 13.86`$, $`N_{\mathrm{Bell}} = 6.93`$). |
 | **Symbolic Regression & Counterfactual Engine** | The explainability layer extracting closed-form equations from trained policies (`symbolic_regression.py`) and testing causal claims via `do(...)` interventions (`counterfactual.py`). |

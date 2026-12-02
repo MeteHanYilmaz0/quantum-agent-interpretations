@@ -21,104 +21,215 @@ if (isRenderMode) {
   document.body.classList.add("render-mode");
 }
 
+let currentLang = urlParams.get("lang") === "tr" ? "tr" : "en";
 const data = window.QUANTUM_LAB_RESULTS || {};
 
-function buildChapterMetadata(d) {
-  const zurekMse = d?.phase1?.phase1a?.zurek_envariance?.mse_vs_born;
-  const bornStr =
-    typeof zurekMse === "number"
-      ? `Born MSE: ${zurekMse.toExponential(2)}`
-      : "Born Kuralı: cos²(θ/2)";
+const UI_STRINGS = {
+  en: {
+    metricLabel: "LIVE METRIC",
+    play: "Play",
+    pause: "Pause",
+    orbitOn: "Orbit: On",
+    orbitOff: "Orbit: Off",
+    record: "Download WebM",
+    recording: "Recording (36s)...",
+    langBtn: "Lang: EN",
+    chapters: [
+      "1. Intro",
+      "2. Born & Everett",
+      "3. Darwinism",
+      "4. Wigner & GRW",
+      "5. Double-Slit & Bohm",
+      "6. Bell & CHSH"
+    ]
+  },
+  tr: {
+    metricLabel: "CANLI ÖLÇÜM",
+    play: "Oynat",
+    pause: "Duraklat",
+    orbitOn: "Orbit: Açık",
+    orbitOff: "Orbit: Kapalı",
+    record: "WebM İndir",
+    recording: "Kaydediliyor (36s)...",
+    langBtn: "Dil: TR",
+    chapters: [
+      "1. Giriş",
+      "2. Born & Everett",
+      "3. Darwinizm",
+      "4. Wigner & GRW",
+      "5. Çift Yarık & Bohm",
+      "6. Bell & CHSH"
+    ]
+  }
+};
 
+function buildChapterMetadata(d, lang = "en") {
+  const zurekMse = d?.phase1?.phase1a?.zurek_envariance?.mse_vs_born;
   const darwinLast = Array.isArray(d?.phase2?.coupling_sweep)
     ? d.phase2.coupling_sweep[d.phase2.coupling_sweep.length - 1]
     : null;
-  const alignStr =
-    typeof darwinLast?.axis_alignment === "number"
-      ? `Hizalama: ${darwinLast.axis_alignment.toFixed(4)} · I: 1.00 bit`
-      : "Hizalama: 1.0000 · I: 1.00 bit";
-
   const bellS = d?.phase5?.quantum_learned?.S;
   const bellN = d?.phase5?.grw_critical_N_bell;
+  const grwNote = typeof bellN === "number" ? ` · GRW N_c ≈ ${bellN.toFixed(2)}` : "";
+
+  if (lang === "tr") {
+    const bornStr =
+      typeof zurekMse === "number"
+        ? `Born MSE: ${zurekMse.toExponential(2)}`
+        : "Born Kuralı: cos²(θ/2)";
+    const alignStr =
+      typeof darwinLast?.axis_alignment === "number"
+        ? `Hizalama: ${darwinLast.axis_alignment.toFixed(4)} · I: 1.00 bit`
+        : "Hizalama: 1.0000 · I: 1.00 bit";
+    const bellStr =
+      typeof bellS === "number"
+        ? `CHSH S = ${bellS.toFixed(4)} (Klasik ≤ 2.00)`
+        : "CHSH S = 2.8284 (Klasik ≤ 2.00)";
+
+    return [
+      {
+        num: "BÖLÜM 01 / 06",
+        title: "Kuantum Ajan Laboratuvarı",
+        metric: "5 Yorum · 5 Deney Fazı · Tek Çekirdek",
+        subtitles: [
+          "Kuantum mekaniğinin aynı matematiksel çekirdeği, farklı gerçeklik yorumlarında bambaşka dünyalar kurar.",
+          "Everett, Bohm, GRW, QBism ve Kopenhag; beş deney fazında gerçek zamanlı olarak sınanıyor."
+        ]
+      },
+      {
+        num: "BÖLÜM 02 / 06",
+        title: "Everett Çoklu Dünyalar & Born Kuralı",
+        metric: `Zurek Envaryansı · ${bornStr}`,
+        subtitles: [
+          "Naif dal sayımı olasılıkları 1/2'ye kilitlerken, Zurek envaryansı eşit normlu 16 mikro-dal üretir.",
+          "Bu simetri altında ajan bahisleri kendiliğinden cos²(θ/2) Born kuralına yakınsar."
+        ]
+      },
+      {
+        num: "BÖLÜM 03 / 06",
+        title: "Kuantum Darwinizm & Çevre Seçilimi",
+        metric: alignStr,
+        subtitles: [
+          "Çevre fotonları sistem bilgisini çoğaltarak işaretçi durumlarını uzaya kopyalar.",
+          "Eşleşme arttıkça ajanlar gizli ekseni 1.0000 doğrulukla öğrenir ve nesnellik doğar."
+        ]
+      },
+      {
+        num: "BÖLÜM 04 / 06",
+        title: "Wigner'ın Arkadaşı & GRW Çöküşü",
+        metric: "Kripke Aksiyomları · Everett vs. GRW",
+        subtitles: [
+          "Wigner'ın laboratuvarı büyüdükçe dekoherans yayılır; GRW ölçek arttıkça süperpozisyonu söndürür.",
+          "Beş yorum aynı anda tekil aksiyomlarla tutarlı kalsa da farklı fiziksel ilkelerden vazgeçer."
+        ]
+      },
+      {
+        num: "BÖLÜM 05 / 06",
+        title: "Çift Yarık, Bohm Yörüngeleri & Silgi",
+        metric: "Englert V² + D² = 1 · Kesişimsiz Bohm",
+        subtitles: [
+          "Bohmian pilot dalga yörüngeleri birbirini asla kesmeden ekranda girişim desenini örer.",
+          "Yol dedektörü girişimi yok eder; kuantum silgisi faz bilgisini geri çağırarak saçakları diriltir."
+        ]
+      },
+      {
+        num: "BÖLÜM 06 / 06",
+        title: "Bell Eşitsizliği & CHSH Oyunu",
+        metric: `${bellStr}${grwNote}`,
+        subtitles: [
+          "Klasik yerel gizli değişken stratejileri CHSH skorunda S = 2.00 sınırını aşamaz.",
+          "Dolanık |Φ+⟩ çiftiyle öğrenen Alice ve Bob, Tsirelson sınırı S = 2.8284'e ulaşır."
+        ]
+      }
+    ];
+  }
+
+  const bornStr =
+    typeof zurekMse === "number"
+      ? `Born MSE: ${zurekMse.toExponential(2)}`
+      : "Born Rule: cos²(θ/2)";
+  const alignStr =
+    typeof darwinLast?.axis_alignment === "number"
+      ? `Alignment: ${darwinLast.axis_alignment.toFixed(4)} · I: 1.00 bit`
+      : "Alignment: 1.0000 · I: 1.00 bit";
   const bellStr =
     typeof bellS === "number"
-      ? `CHSH S = ${bellS.toFixed(4)} (Klasik ≤ 2.00)`
-      : "CHSH S = 2.8284 (Klasik ≤ 2.00)";
-
-  const grwNote =
-    typeof bellN === "number" ? ` · GRW N_c ≈ ${bellN.toFixed(2)}` : "";
+      ? `CHSH S = ${bellS.toFixed(4)} (Classical ≤ 2.00)`
+      : "CHSH S = 2.8284 (Classical ≤ 2.00)";
 
   return [
     {
-      num: "BÖLÜM 01 / 06",
-      title: "Kuantum Ajan Laboratuvarı",
-      metric: "6 Yorum · 5 Deney Fazı · Tek Çekirdek",
+      num: "CHAPTER 01 / 06",
+      title: "Quantum Agent Laboratory",
+      metric: "5 Interpretations · 5 Verified Phases",
       subtitles: [
-        "Kuantum mekaniğinin aynı matematiksel çekirdeği, farklı gerçeklik yorumlarında bambaşka dünyalar kurar.",
-        "Everett, Bohm, GRW, QBism ve Kopenhag; beş deney fazında gerçek zamanlı olarak sınanıyor."
+        "The same mathematical core of quantum mechanics builds radically different realities under each interpretation.",
+        "Everett, Bohm, GRW, QBism, and Copenhagen are tested head-to-head across five zero-circularity experiments."
       ]
     },
     {
-      num: "BÖLÜM 02 / 06",
-      title: "Everett Çoklu Dünyalar & Born Kuralı",
-      metric: `Zurek Envaryansı · ${bornStr}`,
+      num: "CHAPTER 02 / 06",
+      title: "Everett Many-Worlds & Born's Rule",
+      metric: `Zurek Envariance · ${bornStr}`,
       subtitles: [
-        "Naif dal sayımı olasılıkları 1/2'ye kilitlerken, Zurek envaryansı eşit normlu 16 mikro-dal üretir.",
-        "Bu simetri altında ajan bahisleri kendiliğinden cos²(θ/2) Born kuralına yakınsar."
+        "Naive branch counting traps agents at 1/2, while Zurek envariance splits the state into 16 equal-norm micro-branches.",
+        "Under symmetry or diachronic consistency, agents autonomously discover the exact cos²(θ/2) Born rule."
       ]
     },
     {
-      num: "BÖLÜM 03 / 06",
-      title: "Kuantum Darwinizm & Çevre Seçilimi",
+      num: "CHAPTER 03 / 06",
+      title: "Quantum Darwinism & Pointer States",
       metric: alignStr,
       subtitles: [
-        "Çevre fotonları sistem bilgisini çoğaltarak işaretçi durumlarını uzaya kopyalar.",
-        "Eşleşme arttıkça ajanlar gizli ekseni 1.0000 doğrulukla öğrenir ve nesnellik doğar."
+        "Environment photons redundantly copy pointer-state information outward into the surrounding space.",
+        "As coupling grows, blind agents lock onto the hidden classical axis with 1.0000 alignment."
       ]
     },
     {
-      num: "BÖLÜM 04 / 06",
-      title: "Wigner'ın Arkadaşı & GRW Çöküşü",
-      metric: "Kripke Aksiyomları · Everett vs. GRW",
+      num: "CHAPTER 04 / 06",
+      title: "Wigner's Friend & GRW Collapse",
+      metric: "Kripke Axioms · Everett vs. GRW",
       subtitles: [
-        "Wigner'ın laboratuvarı büyüdükçe dekoherans yayılır; GRW ölçek arttıkça süperpozisyonu söndürür.",
-        "Beş yorum aynı anda tekil aksiyomlarla tutarlı kalsa da farklı fiziksel ilkelerden vazgeçer."
+        "As Wigner's lab leaks to the environment or grows in scale N, GRW spontaneous collapse destroys superposition.",
+        "To escape the Frauchiger-Renner 1/12 paradox, each interpretation must surrender a different core axiom."
       ]
     },
     {
-      num: "BÖLÜM 05 / 06",
-      title: "Çift Yarık, Bohm Yörüngeleri & Silgi",
-      metric: "Englert V² + D² = 1 · Kesişimsiz Bohm",
+      num: "CHAPTER 05 / 06",
+      title: "Double-Slit, Bohmian Paths & Eraser",
+      metric: "Englert V² + D² = 1 · Non-Crossing Bohm",
       subtitles: [
-        "Bohmian pilot dalga yörüngeleri birbirini asla kesmeden ekranda girişim desenini örer.",
-        "Yol dedektörü girişimi yok eder; kuantum silgisi faz bilgisini geri çağırarak saçakları diriltir."
+        "24 continuous Bohmian pilot-wave trajectories weave the interference fringes without ever crossing.",
+        "A which-way detector erases fringes (V² + D² = 1); the quantum eraser revives them—unless GRW collapses the detector."
       ]
     },
     {
-      num: "BÖLÜM 06 / 06",
-      title: "Bell Eşitsizliği & CHSH Oyunu",
+      num: "CHAPTER 06 / 06",
+      title: "Bell Inequality & CHSH Game",
       metric: `${bellStr}${grwNote}`,
       subtitles: [
-        "Klasik yerel gizli değişken stratejileri CHSH skorunda S = 2.00 sınırını aşamaz.",
-        "Dolanık |Φ+⟩ çiftiyle öğrenen Alice ve Bob, Tsirelson sınırı S = 2.8284'e ulaşır."
+        "Classical local hidden-variable strategies are strictly trapped at the CHSH limit S = 2.00 (75% win rate).",
+        "Entangled agents Alice and Bob learn optimal angles on |Φ+⟩, reaching the Tsirelson bound S = 2.8284 (85.4%)."
       ]
     }
   ];
 }
 
-const CHAPTERS = buildChapterMetadata(data);
+let CHAPTERS = buildChapterMetadata(data, currentLang);
 
 // DOM references
 const canvas = document.getElementById("webgl-canvas");
 const hudChapterNum = document.getElementById("hud-chapter-num");
 const hudTimecode = document.getElementById("hud-timecode");
 const hudChapterTitle = document.getElementById("hud-chapter-title");
+const hudMetricLabel = document.getElementById("hud-metric-label");
 const hudMetricValue = document.getElementById("hud-metric-value");
 const hudSubtitleText = document.getElementById("hud-subtitle-text");
 const btnPlay = document.getElementById("btn-play");
 const btnPlayIcon = document.getElementById("btn-play-icon");
 const btnPlayLabel = document.getElementById("btn-play-label");
 const scrubber = document.getElementById("timeline-scrubber");
+const btnLang = document.getElementById("btn-lang");
 const btnOrbit = document.getElementById("btn-orbit");
 const btnRecord = document.getElementById("btn-record");
 const chapterBtns = Array.from(document.querySelectorAll(".chap-btn"));
@@ -364,18 +475,37 @@ function animate(now) {
   renderAt(currentTime);
 }
 
+function applyLanguage(lang) {
+  currentLang = lang === "tr" ? "tr" : "en";
+  CHAPTERS = buildChapterMetadata(data, currentLang);
+  const s = UI_STRINGS[currentLang];
+  document.documentElement.lang = currentLang;
+  if (hudMetricLabel) hudMetricLabel.textContent = s.metricLabel;
+  if (btnLang) btnLang.textContent = s.langBtn;
+  if (btnPlayLabel) btnPlayLabel.textContent = isPlaying ? s.pause : s.play;
+  if (btnOrbit) btnOrbit.textContent = orbitEnabled ? s.orbitOn : s.orbitOff;
+  if (btnRecord && !btnRecord.disabled) btnRecord.textContent = s.record;
+  chapterBtns.forEach((btn, idx) => {
+    if (s.chapters[idx]) btn.textContent = s.chapters[idx];
+  });
+  lastChapterIdx = -1;
+  renderAt(currentTime);
+}
+
 // UI event bindings
 if (!isRenderMode) {
   btnPlay?.addEventListener("click", () => {
+    const s = UI_STRINGS[currentLang];
     isPlaying = !isPlaying;
     btnPlayIcon.textContent = isPlaying ? "❚❚" : "▶";
-    btnPlayLabel.textContent = isPlaying ? "Duraklat" : "Oynat";
+    btnPlayLabel.textContent = isPlaying ? s.pause : s.play;
   });
 
   scrubber?.addEventListener("input", (e) => {
+    const s = UI_STRINGS[currentLang];
     isPlaying = false;
     btnPlayIcon.textContent = "▶";
-    btnPlayLabel.textContent = "Oynat";
+    btnPlayLabel.textContent = s.play;
     renderAt(parseFloat(e.target.value));
   });
 
@@ -386,16 +516,22 @@ if (!isRenderMode) {
     });
   });
 
+  btnLang?.addEventListener("click", () => {
+    applyLanguage(currentLang === "en" ? "tr" : "en");
+  });
+
   btnOrbit?.addEventListener("click", () => {
+    const s = UI_STRINGS[currentLang];
     orbitEnabled = !orbitEnabled;
     controls.enabled = orbitEnabled;
     btnOrbit.classList.toggle("active", orbitEnabled);
-    btnOrbit.textContent = orbitEnabled ? "Orbit: Açık" : "Orbit: Kapalı";
+    btnOrbit.textContent = orbitEnabled ? s.orbitOn : s.orbitOff;
   });
 
   btnRecord?.addEventListener("click", () => {
+    const s = UI_STRINGS[currentLang];
     if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
-      alert("Tarayıcınız WebM MediaRecorder desteklemiyor.");
+      alert("WebM MediaRecorder is not supported in this browser.");
       return;
     }
     const stream = canvas.captureStream(30);
@@ -416,19 +552,19 @@ if (!isRenderMode) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "quantum_interpretations_3d.webm";
+      a.download = `quantum_interpretations_3d_${currentLang}.webm`;
       a.click();
       URL.revokeObjectURL(url);
-      btnRecord.textContent = "WebM İndir";
+      btnRecord.textContent = UI_STRINGS[currentLang].record;
       btnRecord.disabled = false;
     };
 
     btnRecord.disabled = true;
-    btnRecord.textContent = "Kaydediliyor (36s)...";
+    btnRecord.textContent = s.recording;
     currentTime = 0;
     isPlaying = true;
     btnPlayIcon.textContent = "❚❚";
-    btnPlayLabel.textContent = "Duraklat";
+    btnPlayLabel.textContent = s.pause;
     recorder.start();
 
     setTimeout(() => {
@@ -455,7 +591,7 @@ window.addEventListener("resize", () => {
 });
 
 // Initial render and readiness flag
-renderAt(0);
+applyLanguage(currentLang);
 window.__VIDEO_READY__ = true;
 
 if (!isRenderMode) {

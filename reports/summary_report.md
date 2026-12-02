@@ -22,13 +22,13 @@
 - **Ablate Deutsch-Wallace Exchange Symmetry (use_symmetry=False):** Removing exchange symmetry allows non-Born asymmetric laws (1 - sin(theta/2)**6.9051, MSE_born=0.06481).
 
 ## Faz 2: Kuantum Darwinizmi ve Pointer Bazı Keşfi
-- **Eşik Çiftlenim ($g_c$):** `0.05`
-- **$g = \pi/4$ Pointer Ekseni Hizalanması:** `1.0000` (Fidelity: `1.0000`)
+- **Eşik Çiftlenim** ($`g_c`$): `0.05`
+- $`g = \pi/4`$ **Pointer Ekseni Hizalanması:** `1.0000` (Fidelity: `1.0000`)
 - **Döndürülmüş Eksen Testi Hizalanması:** `1.0000`
 - **Nedensel Çıkarım:** At g=0 (no decoherence), environment fragments carry zero system information (latent_R2=0.0000). Coupling crosses the 0.90 pointer-alignment threshold at g_c=0.050, reaching fidelity=1.0000 at g=pi/4 and tracking arbitrary rotated axes (alignment=1.0000).
 
 ## Faz 3: Wigner'in Arkadaşı ve Frauchiger-Renner Kripke Doğrulaması
-- **Üniter $P(W_1=\text{ok}, W_2=\text{ok})$:** `0.083333` (Teorik: `1/12 = 0.083333`)
+- **Üniter** $`P(W_1=\text{ok}, W_2=\text{ok})`$: `0.083333` (Teorik: `1/12 = 0.083333`)
 - **Nedensel Çıkarım:** Wigner's optimal strategy flips from interference_test to record_read at gamma_c=0.5 for Everett/Bohm/QBism. In GRW, even at gamma=0, spontaneous collapse destroys interference above N_c=13.86 (lambda=0.05). Shifting Copenhagen's Heisenberg cut from Wigner to Friend flips P(Phi+) from 1.0 to 0.5.
 
 | Yorum | Q (Üniterlik) | S (Tekil Sonuç) | C (Ajan Tutarlılığı) | M (Hafıza Kararlılığı) | İhlal Edilen Aksiyom |
@@ -65,14 +65,14 @@
 - **Dutch-Book Kâr Marjı (Urgleichung / İhlal):** `0.000000` / `0.2500`
 
 ## Faz 4: Çift Yarık, Gecikmeli Seçim Silgisi ve Bohm Yörüngeleri
-- **Englert Tamamlayıcılık Maks. Sapma ($|V^2+D^2-1|$):** `4.44e-16`
+- **Englert Tamamlayıcılık Maks. Sapma** ($`\lvert V^2+D^2-1 \rvert`$): `4.44e-16`
 - **Geriye-Nedensel Sinyal Sıfırlığı:** `True` (İz Uzaklığı: `1.67e-16`)
 - **Bohm Yörünge Kesişmeme Doğrulaması:** `True`
 - **Nedensel Çıkarım:** Englert complementarity V^2 + D^2 = 1.0 holds exactly across all detector overlaps. Delayed-choice erasing recovers V_erased=1.000 in sub-ensembles (+/-) while total pattern visibility remains 0.000 (zero retrocausal signaling, trace_dist=1.67e-16). Placing Copenhagen's cut at the detector collapses V_erased from 1.0 to 0.0, while GRW suppresses V_erased exponentially to 0.0183 by N=80.
 
 ## Faz 5: Bell/CHSH Yerel-Olmama, Tsirelson Öğrenimi ve GRW Çöküşü
-- **Klasik LHV Maksimum $S$:** `2.0000` | **Öğrenilen Kuantum $S$:** `2.8284`
-- **GRW Kritik Ölçek ($N_{\text{Bell}}$):** `6.93`
+- **Klasik LHV Maksimum** $`S`$: `2.0000` | **Öğrenilen Kuantum** $`S`$: `2.8284`
+- **GRW Kritik Ölçek** ($`N_{\text{Bell}}`$): `6.93`
 - **Nedensel Çıkarım:** All 16 deterministic local hidden-variable strategies are capped at S=2.00 (P_win=0.75). Differentiable Adam agents discover Tsirelson angles achieving S=2.8284 (P_win=0.8536). Under GRW spontaneous collapse, S(N) decays as 2*sqrt(2)*exp(-lambda*N*tau) and crosses below the Bell bound S=2.0 at N_Bell=6.93 (first discrete crossing at N=7).
 
 | Yorum | L (Yerellik) | S (Tekil Sonuç) | R (Gerçekçilik) | I (Ölçüm Bağımsızlığı) | $S$ Değeri | İhlal Edilen Aksiyom |

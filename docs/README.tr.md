@@ -72,7 +72,7 @@ $$
 | `copenhagen_baseline` | `cos(theta/2)**2` | 0.00016 | 0.10490 | 0.9986 |
 
 **Karşı-Olgusal Bulgular:**
-- **Zurek Envariance ($`M=16`$ eş-normlu mikro-dal):** Simetri/envariance olmadan ağırlıksız dal sayımı `1/2` sabit politikasına yakınsar ($`\mathrm{MSE}_{0.5} = 0.00520`$). Üniter $`M=16`$ mikro-dallanma açıldığında keşfedilen yasa $`\cos^2(\theta/2)`$ olur ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00006`$).
+- **Zurek Envariance** ($`M=16`$ eş-normlu mikro-dal): Simetri/envariance olmadan ağırlıksız dal sayımı `1/2` sabit politikasına yakınsar ($`\mathrm{MSE}_{0.5} = 0.00520`$). Üniter $`M=16`$ mikro-dallanma açıldığında keşfedilen yasa $`\cos^2(\theta/2)`$ olur ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00006`$).
 - **Deutsch–Wallace Artzamanlı Tutarlılık Ablasyonu (`use_diachronic=False`):** Tam Deutsch–Wallace ajanları $`\cos^2(\theta/2)`$ formülünü bulurken ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00008`$), artzamanlı tutarlılık kapatıldığında politika `1/2` değerine çöker ($`\mathrm{MSE}_{0.5} = 0.00771`$).
 - **Deutsch–Wallace Değiş-Tokuş Simetrisi Ablasyonu (`use_symmetry=False`):** Simetri kaldırıldığında ajan Born-dışı asimetrik yasalara (`1 - sin(theta/2)**6.9051`, $`\mathrm{MSE}_{\mathrm{Born}} = 0.06481`$) kayar.
 
@@ -93,9 +93,9 @@ $$
 ### Faz 2: Kuantum Darwinizmi ve Pointer Bazı Keşfi
 Çevre parçacıklarından (*environment fragments*) sistemi yeniden kurmaya çalışan ajanlar, dekoherans eşiği geçildiğinde pointer bazını kendiliğinden keşfeder:
 
-- **Eşik Çiftlenim ($`g_c`$):** `0.050` (`0.05`) — $`0.90`$ pointer-hizalanma eşiğinin geçildiği nokta.
-- **$`g = 0`$ (Dekoherans Yok):** Çevre parçacıkları sıfır sistem bilgisi taşır ($`\mathrm{latent}\ R^2 = 0.0000`$).
-- **$`g = \pi/4`$ Pointer Ekseni Hizalanması:** `1.0000` (Fidelity: `1.0000`).
+- **Eşik Çiftlenim** ($`g_c`$): `0.050` (`0.05`) — $`0.90`$ pointer-hizalanma eşiğinin geçildiği nokta.
+- $`g = 0`$ **(Dekoherans Yok):** Çevre parçacıkları sıfır sistem bilgisi taşır ($`\mathrm{latent}\ R^2 = 0.0000`$).
+- $`g = \pi/4`$ **Pointer Ekseni Hizalanması:** `1.0000` (Fidelity: `1.0000`).
 - **Döndürülmüş Eksen Testi Hizalanması:** `1.0000`.
 
 | Faz 2 Koşulu (5 Tohum) | Ortalama Hizalanma | Std | %95 Güven Aralığı |
@@ -107,7 +107,7 @@ $$
 ---
 
 ### Faz 3: Wigner'in Arkadaşı, Frauchiger–Renner Kripke Doğrulaması ve QBism
-- **Üniter $`P(W_1 = \mathrm{ok}, W_2 = \mathrm{ok})`$:** `0.083333` (Teorik: $`1/12 = 0.083333`$).
+- **Üniter** $`P(W_1 = \mathrm{ok}, W_2 = \mathrm{ok})`$: `0.083333` (Teorik: $`1/12 = 0.083333`$).
 - **Strateji Geçişi:** Everett, Bohm ve QBism için Wigner'in optimal stratejisi $`\gamma_c = 0.5`$ gürültü eşiğinde `interference_test` → `record_read` yönüne döner.
 - **GRW Kritik Ölçeği:** $`\gamma = 0`$ olsa bile spontan çöküş ($`\lambda = 0.05`$) $`N_c = 13.86`$ parçacık üstünde girişimi yok eder.
 - **Kopenhag Kesim Kayması:** Heisenberg kesimini Wigner'den Arkadaş'a kaydırmak $`P(\Phi^+)`$ değerini `1.0` → `0.5` seviyesine düşürür.
@@ -176,7 +176,7 @@ $$
 | **Kuantum Darwinizmi & Pointer Bazı** | Çevrenin, sistemin yalnızca belirli kararlı (*pointer*) durumlarını çoğaltarak klasik nesnelliği ortaya çıkarması. |
 | **Frauchiger–Renner & Kripke Modeli** | Gözlemci-içinde-gözlemci senaryolarında Üniterlik (`Q`), Tekil Sonuç (`S`), Tutarlılık (`C`) ve Hafıza (`M`) aksiyomlarının aynı anda sağlanamayacağını gösteren kipli mantık çerçevesi. |
 | **SIC-POVM & *Urgleichung*** | QBism'de tekil-olmayan bilgi-tam ölçümler (*Symmetric Informationally Complete POVM*) ve bunların olasılık tutarlılık denklemi; ihlali **Dutch-Book** (garanti zarar) açığına yol açar. |
-| **Englert Tamamlayıcılığı ($`V^2 + D^2 = 1`$)** | Çift yarıkta girişim görünürlüğü (`V`, *visibility*) ile hangi-yol ayırt edilebilirliğinin (`D`, *distinguishability*) toplam karesel sınırı. |
+| **Englert Tamamlayıcılığı** ($`V^2 + D^2 = 1`$) | Çift yarıkta girişim görünürlüğü (`V`, *visibility*) ile hangi-yol ayırt edilebilirliğinin (`D`, *distinguishability*) toplam karesel sınırı. |
 | **Bell / CHSH ve Tsirelson Sınırı** | Klasik yerel gerçekçi kuramların $`S \le 2.0`$ sınırına karşılık kuantum mekaniğinin ulaştığı $`S = 2\sqrt{2} \approx 2.8284`$ maksimum korelasyon sınırı. |
 | **GRW Spontan Çöküşü** | Dalga fonksiyonunun parçacık sayısı (`N`) ve $`\lambda`$ hızıyla kendiliğinden yerelleştiğini varsayan doğrusal olmayan çöküş modeli ($`N_c = 13.86`$, $`N_{\mathrm{Bell}} = 6.93`$). |
 | **Sembolik Regresyon & Karşı-Olgusal Motor** | Eğitilmiş ajan politikalarından kapalı-form matematiksel denklemler çıkaran (`symbolic_regression.py`) ve `do(...)` müdahaleleriyle nedensel yargı üreten (`counterfactual.py`) açıklanabilirlik katmanı. |

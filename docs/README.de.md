@@ -72,7 +72,7 @@ $$
 | `copenhagen_baseline` | `cos(theta/2)**2` | 0.00016 | 0.10490 | 0.9986 |
 
 **Kontrafaktische Befunde:**
-- **Zurek Envariance ($`M=16`$ gleichnormierte Mikrozweige):** Ohne Symmetrie/Envariance konvergiert ungewichtetes Zweigzählen gegen die konstante Politik `1/2` ($`\mathrm{MSE}_{0.5} = 0.00520`$). Aktiviert man unitäre Mikroverzweigungen ($`M=16`$), verschiebt sich das entdeckte Gesetz zu $`\cos^2(\theta/2)`$ ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00006`$).
+- **Zurek Envariance** ($`M=16`$ gleichnormierte Mikrozweige): Ohne Symmetrie/Envariance konvergiert ungewichtetes Zweigzählen gegen die konstante Politik `1/2` ($`\mathrm{MSE}_{0.5} = 0.00520`$). Aktiviert man unitäre Mikroverzweigungen ($`M=16`$), verschiebt sich das entdeckte Gesetz zu $`\cos^2(\theta/2)`$ ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00006`$).
 - **Deutsch–Wallace Ablation der diachronen Konsistenz (`use_diachronic=False`):** Vollständige Deutsch–Wallace-Agenten entdecken $`\cos^2(\theta/2)`$ ($`\mathrm{MSE}_{\mathrm{Born}} = 0.00008`$), während das Deaktivieren der diachronen Konsistenz die Strategie auf `1/2` kollabieren lässt ($`\mathrm{MSE}_{0.5} = 0.00771`$).
 - **Deutsch–Wallace Ablation der Austauschsymmetrie (`use_symmetry=False`):** Wird die Symmetrie entfernt, weichen die Agenten auf asymmetrische Nicht-Born-Gesetze aus (`1 - sin(theta/2)**6.9051`, $`\mathrm{MSE}_{\mathrm{Born}} = 0.06481`$).
 
@@ -93,9 +93,9 @@ $$
 ### Phase 2: Quantendarwinismus & Entdeckung der Pointer-Basis
 Agenten, die das System aus Umgebungsfragmenten (*environment fragments*) rekonstruieren, entdecken beim Überschreiten der Dekohärenzschwelle selbstständig die Pointer-Basis:
 
-- **Schwellenkopplung ($`g_c`$):** `0.050` (`0.05`) — Punkt, an dem die 0.90-Pointer-Ausrichtungsschwelle überschritten wird.
-- **$`g = 0`$ (Keine Dekohärenz):** Umgebungsfragmente tragen null Systeminformation ($`\mathrm{latent}\ R^2 = 0.0000`$).
-- **$`g = \pi/4`$ Pointer-Achsen-Ausrichtung:** `1.0000` (Fidelity: `1.0000`).
+- **Schwellenkopplung** ($`g_c`$): `0.050` (`0.05`) — Punkt, an dem die 0.90-Pointer-Ausrichtungsschwelle überschritten wird.
+- $`g = 0`$ **(Keine Dekohärenz):** Umgebungsfragmente tragen null Systeminformation ($`\mathrm{latent}\ R^2 = 0.0000`$).
+- $`g = \pi/4`$ **Pointer-Achsen-Ausrichtung:** `1.0000` (Fidelity: `1.0000`).
 - **Ausrichtung bei gedrehter Achse:** `1.0000`.
 
 | Phase-2-Bedingung (5 Seeds) | Mittlere Ausrichtung | Std | 95-%-Konfidenzintervall |
@@ -107,7 +107,7 @@ Agenten, die das System aus Umgebungsfragmenten (*environment fragments*) rekons
 ---
 
 ### Phase 3: Wigners Freund, Frauchiger–Renner Kripke-Verifikation & QBism
-- **Unitäres $`P(W_1 = \mathrm{ok}, W_2 = \mathrm{ok})`$:** `0.083333` (Theoretisch: $`1/12 = 0.083333`$).
+- **Unitäres** $`P(W_1 = \mathrm{ok}, W_2 = \mathrm{ok})`$: `0.083333` (Theoretisch: $`1/12 = 0.083333`$).
 - **Strategiewechsel:** Für Everett, Bohm und QBism wechselt Wigners optimale Strategie bei der Rauschschwelle $`\gamma_c = 0.5`$ von `interference_test` → `record_read`.
 - **GRW-Kritische Skala:** Selbst bei $`\gamma = 0`$ zerstört der spontane Kollaps ($`\lambda = 0.05`$) die Interferenz oberhalb von $`N_c = 13.86`$ Teilchen.
 - **Verschiebung des Kopenhagener Schnitts:** Eine Verschiebung des Heisenberg-Schnitts von Wigner zum Freund senkt $`P(\Phi^+)`$ von `1.0` → `0.5`.
@@ -176,7 +176,7 @@ $$
 | **Quantendarwinismus & Pointer-Basis** | Prozess, bei dem die Umgebung ausschließlich stabile (*Pointer*-)Zustände eines Systems vervielfältigt und so klassische Objektivität hervorbringt. |
 | **Frauchiger–Renner & Kripke-Modell** | Modallogischer Rahmen für Beobachter-in-Beobachter-Szenarien, der zeigt, dass Unitarität (`Q`), Einzelergebnis (`S`), Konsistenz (`C`) und Speicher (`M`) nicht gleichzeitig erfüllt sein können. |
 | **SIC-POVM & *Urgleichung*** | Informationsvollständige symmetrische Messungen (*Symmetric Informationally Complete POVM*) im QBism und ihre Konsistenzgleichung; jede Verletzung eröffnet eine **Dutch-Book**-Wettfalle (garantierter Verlust). |
-| **Englert-Komplementarität ($`V^2 + D^2 = 1`$)** | Quadratische Schranke zwischen Interferenzsichtbarkeit (`V`, *visibility*) und Pfadunterscheidbarkeit (`D`, *distinguishability*) am Doppelspalt. |
+| **Englert-Komplementarität** ($`V^2 + D^2 = 1`$) | Quadratische Schranke zwischen Interferenzsichtbarkeit (`V`, *visibility*) und Pfadunterscheidbarkeit (`D`, *distinguishability*) am Doppelspalt. |
 | **Bell / CHSH & Tsirelson-Schranke** | Klassische lokal-realistische Grenze $`S \le 2.0`$ gegenüber der maximalen quantenmechanischen Korrelation $`S = 2\sqrt{2} \approx 2.8284`$. |
 | **GRW Spontaner Kollaps** | Nichtlineares Kollapsmodell, bei dem Wellenfunktionen mit Teilchenzahl (`N`) und Rate $`\lambda`$ spontan lokalisieren ($`N_c = 13.86`$, $`N_{\mathrm{Bell}} = 6.93`$). |
 | **Symbolische Regression & Kontrafaktische Engine** | Erklärbarkeitsschicht, die aus trainierten Agentenpolitiken geschlossene Formeln extrahiert (`symbolic_regression.py`) und per `do(...)`-Intervention kausale Aussagen trifft (`counterfactual.py`). |

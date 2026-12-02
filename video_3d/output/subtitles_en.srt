@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:03,000
+The same mathematical core of quantum mechanics builds radically different realities under each interpretation.
+
+2
+00:00:03,000 --> 00:00:06,000
+Everett, Bohm, GRW, QBism, and Copenhagen are tested head-to-head across five zero-circularity experiments.
+
+3
+00:00:06,000 --> 00:00:09,000
+Naive branch counting traps agents at 1/2, while Zurek envariance splits the state into 16 equal-norm micro-branches.
+
+4
+00:00:09,000 --> 00:00:12,000
+Under symmetry or diachronic consistency, agents autonomously discover the exact cos^2(theta/2) Born rule.
+
+5
+00:00:12,000 --> 00:00:15,000
+Environment photons redundantly copy pointer-state information outward into the surrounding space.
+
+6
+00:00:15,000 --> 00:00:18,000
+As coupling grows, blind agents lock onto the hidden classical axis with 1.0000 alignment.
+
+7
+00:00:18,000 --> 00:00:21,000
+As Wigner's lab leaks to the environment or grows in scale N, GRW spontaneous collapse destroys superposition.
+
+8
+00:00:21,000 --> 00:00:24,000
+To escape the Frauchiger-Renner 1/12 paradox, each interpretation must surrender a different core axiom.
+
+9
+00:00:24,000 --> 00:00:27,000
+24 continuous Bohmian pilot-wave trajectories weave the interference fringes without ever crossing.
+
+10
+00:00:27,000 --> 00:00:30,000
+A which-way detector erases fringes (V^2 + D^2 = 1); the quantum eraser revives them—unless GRW collapses the detector.
+
+11
+00:00:30,000 --> 00:00:33,000
+Classical local hidden-variable strategies are strictly trapped at the CHSH limit S = 2.00 (75% win rate).
+
+12
+00:00:33,000 --> 00:00:36,000
+Entangled agents Alice and Bob learn optimal angles on |Phi+>, reaching the Tsirelson bound S = 2.8284 (85.4%).

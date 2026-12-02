@@ -22,7 +22,57 @@ OUTPUT_DIR = VIDEO_DIR / "output"
 KEYFRAMES_DIR = OUTPUT_DIR / "keyframes"
 DEFAULT_MP4 = OUTPUT_DIR / "quantum_experiments_3d.mp4"
 DEFAULT_WAV = OUTPUT_DIR / "ambient_score.wav"
+SRT_EN_PATH = OUTPUT_DIR / "subtitles_en.srt"
+SRT_TR_PATH = OUTPUT_DIR / "subtitles_tr.srt"
 KEYFRAME_TIMES = [3.0, 9.5, 15.5, 21.5, 27.0, 33.5]
+
+SUBTITLE_CUES = {
+    "en": [
+        (0.0, 3.0, "The same mathematical core of quantum mechanics builds radically different realities under each interpretation."),
+        (3.0, 6.0, "Everett, Bohm, GRW, QBism, and Copenhagen are tested head-to-head across five zero-circularity experiments."),
+        (6.0, 9.0, "Naive branch counting traps agents at 1/2, while Zurek envariance splits the state into 16 equal-norm micro-branches."),
+        (9.0, 12.0, "Under symmetry or diachronic consistency, agents autonomously discover the exact cos^2(theta/2) Born rule."),
+        (12.0, 15.0, "Environment photons redundantly copy pointer-state information outward into the surrounding space."),
+        (15.0, 18.0, "As coupling grows, blind agents lock onto the hidden classical axis with 1.0000 alignment."),
+        (18.0, 21.0, "As Wigner's lab leaks to the environment or grows in scale N, GRW spontaneous collapse destroys superposition."),
+        (21.0, 24.0, "To escape the Frauchiger-Renner 1/12 paradox, each interpretation must surrender a different core axiom."),
+        (24.0, 27.0, "24 continuous Bohmian pilot-wave trajectories weave the interference fringes without ever crossing."),
+        (27.0, 30.0, "A which-way detector erases fringes (V^2 + D^2 = 1); the quantum eraser revives them—unless GRW collapses the detector."),
+        (30.0, 33.0, "Classical local hidden-variable strategies are strictly trapped at the CHSH limit S = 2.00 (75% win rate)."),
+        (33.0, 36.0, "Entangled agents Alice and Bob learn optimal angles on |Phi+>, reaching the Tsirelson bound S = 2.8284 (85.4%)."),
+    ],
+    "tr": [
+        (0.0, 3.0, "Kuantum mekaniğinin aynı matematiksel çekirdeği, farklı gerçeklik yorumlarında bambaşka dünyalar kurar."),
+        (3.0, 6.0, "Everett, Bohm, GRW, QBism ve Kopenhag; beş deney fazında gerçek zamanlı olarak sınanıyor."),
+        (6.0, 9.0, "Naif dal sayımı olasılıkları 1/2'ye kilitlerken, Zurek envaryansı eşit normlu 16 mikro-dal üretir."),
+        (9.0, 12.0, "Bu simetri altında ajan bahisleri kendiliğinden cos²(θ/2) Born kuralına yakınsar."),
+        (12.0, 15.0, "Çevre fotonları sistem bilgisini çoğaltarak işaretçi durumlarını uzaya kopyalar."),
+        (15.0, 18.0, "Eşleşme arttıkça ajanlar gizli ekseni 1.0000 doğrulukla öğrenir ve nesnellik doğar."),
+        (18.0, 21.0, "Wigner'ın laboratuvarı büyüdükçe dekoherans yayılır; GRW ölçek arttıkça süperpozisyonu söndürür."),
+        (21.0, 24.0, "Beş yorum aynı anda tekil aksiyomlarla tutarlı kalsa da farklı fiziksel ilkelerden vazgeçer."),
+        (24.0, 27.0, "Bohmian pilot dalga yörüngeleri birbirini asla kesmeden ekranda girişim desenini örer."),
+        (27.0, 30.0, "Yol dedektörü girişimi yok eder; kuantum silgisi faz bilgisini geri çağırarak saçakları diriltir."),
+        (30.0, 33.0, "Klasik yerel gizli değişken stratejileri CHSH skorunda S = 2.00 sınırını aşamaz."),
+        (33.0, 36.0, "Dolanık |Φ+⟩ çiftiyle öğrenen Alice ve Bob, Tsirelson sınırı S = 2.8284'e ulaşır."),
+    ],
+}
+
+
+def _fmt_srt_time(sec: float) -> str:
+    ms = int(round(sec * 1000))
+    hrs, rem = divmod(ms, 3600000)
+    mins, rem = divmod(rem, 60000)
+    secs, millis = divmod(rem, 1000)
+    return f"{hrs:02d}:{mins:02d}:{secs:02d},{millis:03d}"
+
+
+def write_srt_files() -> None:
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    for lang, path in (("en", SRT_EN_PATH), ("tr", SRT_TR_PATH)):
+        blocks = []
+        for idx, (start, end, text) in enumerate(SUBTITLE_CUES[lang], start=1):
+            blocks.append(f"{idx}\n{_fmt_srt_time(start)} --> {_fmt_srt_time(end)}\n{text}\n")
+        path.write_text("\n".join(blocks), encoding="utf-8")
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -122,16 +172,18 @@ def render_video(
     duration: float = 36.0,
     out_mp4: Path = DEFAULT_MP4,
     wav_path: Path = DEFAULT_WAV,
+    lang: str = "en",
 ) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     KEYFRAMES_DIR.mkdir(parents=True, exist_ok=True)
+    write_srt_files()
 
     if not wav_path.exists():
         raise FileNotFoundError(f"Missing audio file: {wav_path}")
 
     total_frames = int(round(fps * duration))
     server, port = start_static_server(WORKSPACE_ROOT)
-    url = f"http://127.0.0.1:{port}/video_3d/index.html?render=1"
+    url = f"http://127.0.0.1:{port}/video_3d/index.html?render=1&lang={lang}"
     errors: list[str] = []
 
     try:
@@ -174,7 +226,7 @@ def render_video(
                 luma_results.append((kf_path.name, kt, luma))
                 print(f"Keyframe {kf_path.name} (t={kt:.1f}s): mean_luma={luma:.2f}")
 
-            # Pipe all frames directly into ffmpeg
+            # Pipe all frames directly into ffmpeg with selectable EN + TR mov_text soft subtitles
             vcodec_args = _detect_h264_args()
             ffmpeg_cmd = [
                 "ffmpeg",
@@ -189,11 +241,33 @@ def render_video(
                 "-",
                 "-i",
                 str(wav_path),
+                "-i",
+                str(SRT_EN_PATH),
+                "-i",
+                str(SRT_TR_PATH),
+                "-map",
+                "0:v:0",
+                "-map",
+                "1:a:0",
+                "-map",
+                "2:s:0",
+                "-map",
+                "3:s:0",
                 *vcodec_args,
                 "-c:a",
                 "aac",
                 "-b:a",
                 "160k",
+                "-c:s",
+                "mov_text",
+                "-metadata:s:s:0",
+                "language=eng",
+                "-metadata:s:s:0",
+                "title=English",
+                "-metadata:s:s:1",
+                "language=tur",
+                "-metadata:s:s:1",
+                "title=Turkish",
                 "-shortest",
                 str(out_mp4),
             ]
@@ -250,9 +324,10 @@ def main() -> int:
     parser.add_argument("--duration", type=float, default=36.0)
     parser.add_argument("--out", type=Path, default=DEFAULT_MP4)
     parser.add_argument("--wav", type=Path, default=DEFAULT_WAV)
+    parser.add_argument("--lang", type=str, default="en", choices=["en", "tr"])
     args = parser.parse_args()
 
-    render_video(fps=args.fps, duration=args.duration, out_mp4=args.out, wav_path=args.wav)
+    render_video(fps=args.fps, duration=args.duration, out_mp4=args.out, wav_path=args.wav, lang=args.lang)
     return 0
 
 
