@@ -1,0 +1,14 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Regenerable audio asset (run: python video_3d/audio_synth.py)
+video_3d/output/ambient_score.wav

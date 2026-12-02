@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuantum Yorumları Ajan Laboratuvarı</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-orb">Ψ</div>
+      <div>
+        <h1>Kuantum Yorumları Ajan Laboratuvarı</h1>
+        <p class="subtitle">Sıfır-Döngüsellik · Sembolik Keşif · Pointer Pusulası · Kripke &amp; Bell Aksiyomları · Bohm &amp; QBism</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <div class="audit-pill" id="audit-badge">Faz 0 Denetimi: Yükleniyor...</div>
+      <div class="server-pill offline" id="server-badge">Sunucu: Kontrol ediliyor...</div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="phase1">Faz 1 · Born Kuralı &amp; Dallanma</button>
+    <button class="tab-btn" data-tab="phase2">Faz 2 · Kuantum Darwinizmi</button>
+    <button class="tab-btn" data-tab="phase3">Faz 3 · Wigner'in Arkadaşı &amp; Kripke</button>
+    <button class="tab-btn" data-tab="phase4">Faz 4 · Çift Yarık &amp; Kuantum Silgisi</button>
+    <button class="tab-btn" data-tab="phase5">Faz 5 · Bell / CHSH Arenası</button>
+  </nav>
+
+  <main class="container">
+    <!-- PHASE 1 -->
+    <section id="tab-phase1" class="tab-panel active">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Faz 1A: Hazırlık Açısı (θ) ve Keşfedilen Bahis Yasaları</h2>
+          <p class="muted">Ajan yalnızca makroskopik θ düğmesini görür; karmaşık genliklere erişemez.</p>
+          <div class="controls-row">
+            <label>θ Açısı: <span id="theta-val">1.57</span> rad (<span id="theta-deg">90°</span>)</label>
+            <input type="range" id="theta-slider" min="0" max="3.14159" step="0.049" value="1.5708" />
+          </div>
+          <div class="toggles-row" id="phase1-toggles"></div>
+          <canvas id="canvas-phase1a" width="620" height="290"></canvas>
+          <div class="live-bar">
+            <select id="p1-arm-select">
+              <option value="zurek_envariance">zurek_envariance</option>
+              <option value="deutsch_wallace">deutsch_wallace</option>
+              <option value="naive_branch_counting">naive_branch_counting</option>
+              <option value="copenhagen_baseline">copenhagen_baseline</option>
+            </select>
+            <label class="inline-lbl">Seed: <input type="number" id="p1-seed-input" value="42" min="0" max="9999" /></label>
+            <button class="btn-primary" id="btn-rerun-p1">Canlı Yeniden Çalıştır</button>
+            <span class="status-note" id="p1-live-status"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Canlı Everett Dallanma Ağacı</h2>
+            <div class="seg-group">
+              <button class="seg-btn active" id="tree-mode-2">2-Dal (Naif)</button>
+              <button class="seg-btn" id="tree-mode-16">M=16 Zurek Mikro-Dal</button>
+            </div>
+          </div>
+          <div id="branch-tree-box" class="tree-box"></div>
+          <canvas id="canvas-everett-tree" width="620" height="210"></canvas>
+          <h3 class="subhead">Sembolik Regresyon Keşfi</h3>
+          <table class="data-table" id="table-phase1-sr">
+            <thead>
+              <tr><th>Deney Kolu</th><th>Keşfedilen Formül</th><th>MSE (Born)</th><th>R²</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Çoklu-Tohum İstatistiksel Kıyaslama (%95 Güven Aralığı)</h2>
+          <p class="muted">5 farklı rastgele tohum üzerinden ortalama MSE, standart sapma ve Welch t-testi p-değerleri.</p>
+          <div class="metrics-strip" id="stats-pvals"></div>
+          <table class="data-table" id="table-stats-ci">
+            <thead>
+              <tr><th>Deney Kolu</th><th>Ortalama MSE</th><th>Std</th><th>%95 GA</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h2>Faz 1B: Kör Hafıza Çıkarımı &amp; Karşı-Olgusal Bulgular</h2>
+          <p class="muted">Ajan yalnızca yerel 0/1 geçmişini (k/n) görür. Dal sayma öğrenemez (0.5); Envariance Bayesyen günceller.</p>
+          <canvas id="canvas-phase1b" width="620" height="210"></canvas>
+          <ul class="causal-list" id="cf-phase1-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 2 -->
+    <section id="tab-phase2" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Faz 2: 3B Pointer Ekseni Pusulası (Sürüklenebilir)</h2>
+            <button class="btn-ghost" id="btn-bloch-reset">Açıyı Sıfırla</button>
+          </div>
+          <p class="muted">Küre üzerinde fareyi sürükleyerek n_true ve öğrenilen n_learned vektörlerini 3B döndürün.</p>
+          <div class="controls-row">
+            <label>Çevrimdışı Çiftlenim Taraması g: <span id="g-val">0.785</span> rad</label>
+            <input type="range" id="g-slider" min="0" max="5" step="1" value="5" />
+          </div>
+          <div class="metrics-strip" id="phase2-metrics"></div>
+          <canvas id="canvas-bloch" width="620" height="310" class="draggable"></canvas>
+          <div class="live-bar">
+            <label class="inline-lbl">n_true:
+              <input type="number" id="p2-nx" value="1.0" step="0.2" class="num-sm" />
+              <input type="number" id="p2-ny" value="1.0" step="0.2" class="num-sm" />
+              <input type="number" id="p2-nz" value="1.0" step="0.2" class="num-sm" />
+            </label>
+            <label class="inline-lbl">g: <input type="number" id="p2-g" value="0.785" step="0.05" min="0" max="3.14" class="num-sm" /></label>
+            <button class="btn-primary" id="btn-rerun-p2">Özel Eksen Çalıştır</button>
+            <span class="status-note" id="p2-live-status"></span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Kuantum Darwinizmi Fazlalık Platosu I(S : Fₘ)</h2>
+          <p class="muted">g arttıkça tek bir küçük çevre parçası bile sistem hakkında tam klasik (1.0 bit) bilgi taşır.</p>
+          <canvas id="canvas-darwinism" width="620" height="310"></canvas>
+          <div class="causal-callout" id="cf-phase2-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 3 -->
+    <section id="tab-phase3" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Faz 3A: Dekoherans Sürgüsü (γ) &amp; GRW Ölçeği (N)</h2>
+          <div class="controls-row">
+            <label>Dekoherans (γ): <span id="gamma-val">0.00</span></label>
+            <input type="range" id="gamma-slider" min="0" max="1" step="0.05" value="0" />
+          </div>
+          <div class="controls-row">
+            <label>GRW Laboratuvar Ölçeği (N): <span id="n-val">1</span></label>
+            <input type="range" id="n-slider" min="1" max="50" step="1" value="1" />
+          </div>
+          <div class="live-bar">
+            <button class="btn-primary" id="btn-rerun-p3">Canlı Tek-Nokta + Kripke Çalıştır</button>
+            <span class="status-note" id="p3-live-status"></span>
+          </div>
+          <canvas id="canvas-phase3a" width="620" height="270"></canvas>
+          <div class="causal-callout" id="cf-phase3-box"></div>
+        </div>
+
+        <div class="card">
+          <h2>Faz 3B: Frauchiger-Renner Kripke Aksiyom Matrisi</h2>
+          <p class="muted">Bir yorumu seçerek biçimsel karşı-örnek ispat izini (proof trace) inceleyin.</p>
+          <table class="data-table clickable" id="table-kripke">
+            <thead>
+              <tr><th>Yorum</th><th>Q</th><th>S</th><th>C</th><th>M</th><th>İhlal</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div class="proof-box" id="kripke-proof-box"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>QBism SIC-POVM Aktif Çıkarım &amp; Dutch-Book Tutarlılığı</h2>
+        <p class="muted">Ajan, tek-kübit SIC-POVM inanç vektörü ve Urgleichung kuralı ile Beklenen Serbest Enerjiyi (EFE) minimize ederek belirsizliği azaltır.</p>
+        <div class="metrics-strip" id="qbism-metrics"></div>
+        <div class="grid-2" style="margin-bottom:0">
+          <canvas id="canvas-qbism-entropy" width="600" height="200"></canvas>
+          <canvas id="canvas-qbism-sic" width="600" height="200"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHASE 4 -->
+    <section id="tab-phase4" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Faz 4: Bohmian 24-Yörünge Çift Yarık &amp; Kuantum Silgisi</h2>
+          <p class="muted">Yörüngeler asla kesişmez (non-crossing); yol bilgisi açıldığında girişim kaybolur, silgi ile geri gelir.</p>
+          <div class="controls-row">
+            <label>Deney Modu:</label>
+            <div class="seg-group" id="p4-mode-group">
+              <button class="seg-btn active" data-mode="no_detector">no_detector</button>
+              <button class="seg-btn" data-mode="which_way">which_way</button>
+              <button class="seg-btn" data-mode="eraser_plus">eraser_plus</button>
+              <button class="seg-btn" data-mode="eraser_minus">eraser_minus</button>
+            </div>
+          </div>
+          <div class="controls-row">
+            <label>Dedektör Örtüşmesi (c = ⟨d₀|d₁⟩): <span id="p4-c-val">1.00</span></label>
+            <input type="range" id="p4-c-slider" min="0" max="1" step="0.05" value="1.0" />
+          </div>
+          <div class="controls-row">
+            <label>GRW Çöküş Ölçeği (N): <span id="p4-n-val">1</span></label>
+            <input type="range" id="p4-n-slider" min="1" max="50" step="1" value="1" />
+          </div>
+          <div class="live-bar">
+            <button class="btn-primary" id="btn-rerun-p4">Canlı Simüle Et</button>
+            <span class="status-note" id="p4-live-status"></span>
+          </div>
+          <div class="metrics-strip" id="p4-metrics"></div>
+        </div>
+
+        <div class="card">
+          <h2>Englert Tamamlayıcılık Göstergesi (V² + D² = 1)</h2>
+          <p class="muted">Görünürlük (V) ve ayırt edilebilirlik (D) arasındaki temel kuantum ödünleşimi ile GRW bozunumu.</p>
+          <canvas id="canvas-phase4-englert" width="620" height="250"></canvas>
+          <div class="causal-callout" id="cf-phase4-box"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Bohmian Yörüngeler x(t) ve Ekran Yoğunluğu P(x)</h2>
+        <canvas id="canvas-phase4-bohm" width="1240" height="360"></canvas>
+      </div>
+    </section>
+
+    <!-- PHASE 5 -->
+    <section id="tab-phase5" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Faz 5: Klasik LHV vs Kuantum vs GRW S(N) Eğrisi</h2>
+          <p class="muted">GRW spontan çöküşü N_Bell ≈ 6.93 eşiğini geçince Bell ihlali (S &gt; 2.0) söner.</p>
+          <div class="controls-row">
+            <label>GRW Laboratuvar Ölçeği (N): <span id="p5-n-val">1</span></label>
+            <input type="range" id="p5-n-slider" min="0" max="40" step="1" value="1" />
+          </div>
+          <div class="live-bar">
+            <label class="inline-lbl">Seed: <input type="number" id="p5-seed-input" value="42" min="0" max="9999" /></label>
+            <button class="btn-primary" id="btn-rerun-p5">Canlı Bell/CHSH Çalıştır</button>
+            <span class="status-note" id="p5-live-status"></span>
+          </div>
+          <div class="metrics-strip" id="p5-metrics"></div>
+          <canvas id="canvas-phase5-sn" width="620" height="260"></canvas>
+        </div>
+
+        <div class="card">
+          <h2>Alice &amp; Bob Öğrenilen Tsirelson Açıları</h2>
+          <p class="muted">PyTorch Adam ajanları yerel ödül optimizasyonuyla S → 2√2 ≈ 2.8284 (P_win ≈ 0.8536) açılarını keşfeder.</p>
+          <canvas id="canvas-phase5-angles" width="620" height="280"></canvas>
+          <div class="causal-callout" id="cf-phase5-box"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Bell / CHSH Aksiyom İhlal Matrisi (L, S, R, I)</h2>
+        <p class="muted">Bir yorumu seçerek Bell teoreminin hangi aksiyomunun ihlal edildiğini (L: Yerellik, S: Tekil Sonuç, R: Gerçekçilik, I: Ölçüm Bağımsızlığı) görün.</p>
+        <table class="data-table clickable" id="table-bell-axioms">
+          <thead>
+            <tr><th>Yorum</th><th>L (Yerellik)</th><th>S (Tekil)</th><th>R (Gerçekçilik)</th><th>I (Bağımsız)</th><th>CHSH S</th><th>İhlal</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <div class="proof-box" id="bell-proof-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/results_bundle.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

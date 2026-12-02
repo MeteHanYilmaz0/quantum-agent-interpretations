@@ -1,0 +1,16 @@
+[project]
+name = "quantum-agent-interpretations"
+version = "0.1.0"
+description = "Non-circular testing of quantum interpretations with learning agents and formal causal explanations"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "sympy>=1.12",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-v"
