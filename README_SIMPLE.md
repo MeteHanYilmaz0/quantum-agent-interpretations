@@ -153,11 +153,11 @@ This project is not just abstract physics curiosity—it has concrete real-world
 
 You don't just have to read about it—you can touch and watch every experiment:
 
-* **Visual Presentation Slides:** Open [./slides/index.html](./slides/index.html) (English) or [./slides/index_tr.html](./slides/index_tr.html) (Türkçe) in your browser for a step-by-step illustrated story.
-* **Interactive Lab (Offline):** Open [./lab_ui/index.html](./lab_ui/index.html) directly in your browser to play with all experiment results with zero setup.
+* **Visual Presentation Slides:** Open [./slides/index.html](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) (English) or [./slides/index_tr.html](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/index_tr.html) (Türkçe) in your browser for a step-by-step illustrated story.
+* **Interactive Lab (Offline):** Open [./lab_ui/index.html](https://metehanyilmaz0.github.io/quantum-agent-interpretations/lab_ui/) directly in your browser to play with all experiment results with zero setup.
 * **Live Experiment Server:** Run live experiments on your own machine with:
   ```bash
   python lab_server.py
   ```
-* **3D Experiment Animation:** Watch [./video_3d/output/quantum_experiments_3d.mp4](./video_3d/output/quantum_experiments_3d.mp4) for a 3D visualization of the double-slit, Bohm trajectories, and Bell test.
+* **3D Experiment Animation:** Watch [./video_3d/output/quantum_experiments_3d.mp4](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4) for a 3D visualization of the double-slit, Bohm trajectories, and Bell test.
 * **Technical & Academic Documentation:** See [./README.md](./README.md) for the full code architecture, test commands, and formal tables.

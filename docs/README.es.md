@@ -6,16 +6,28 @@
 [![Tests 23/23](https://img.shields.io/badge/pytest-23%2F23%20passed-2ea44f)](../tests/)
 [![AST Zero-Circularity](https://img.shields.io/badge/AST%20Audit-Zero--Circularity%20PASSED-0ea5e9)](../core/epistemic_boundary.py)
 [![5 Interpretations](https://img.shields.io/badge/Interpretations-5%20Backends-8b5cf6)](../backends/)
-[![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](../video_3d/output/quantum_experiments_3d.mp4)
+[![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4)
 
 Una plataforma de investigación experimental que compara las interpretaciones de **Everett (Mundos Múltiples)**, **Copenhague**, **Mecánica Bohmiana (Onda Piloto)**, **Colapso Espontáneo GRW** y **QBism** sobre un núcleo tensorial PyTorch `complex128` de caja transparente (*glass-box*) y libre de circularidad (*non-circular*), utilizando agentes de aprendizaje, regresión simbólica, alineación espectral de base puntero (*pointer-basis*), un verificador de lógica modal de Kripke y un motor de causalidad contrafáctica.
 
 > **Acceso Rápido:**
 > - [Explicación Simplificada (README_SIMPLE.md)](../README_SIMPLE.md) — Resumen accesible para todo público
-> - [Diapositivas Interactivas (slides/index.html)](../slides/index.html) — Presentación visual por capítulos
-> - [Interfaz de Laboratorio Interactiva (lab_ui/index.html)](../lab_ui/index.html) — Experimentos sin conexión en el navegador o en vivo mediante `lab_server.py`
-> - [Video 3D de Experimentos (quantum_experiments_3d.mp4)](../video_3d/output/quantum_experiments_3d.mp4) — Narración 3D generada con Three.js + SwiftShader
+> - [Diapositivas Interactivas (slides/index.html)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) — Presentación visual por capítulos
+> - [Interfaz de Laboratorio Interactiva (lab_ui/index.html)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/lab_ui/) — Experimentos sin conexión en el navegador o en vivo mediante `lab_server.py`
+> - [Video 3D de Experimentos (quantum_experiments_3d.mp4)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4) — Narración 3D generada con Three.js + SwiftShader
 > - [Informe Científico Automático (summary_report.md)](../reports/summary_report.md) — Informe compilado directamente desde las salidas experimentales
+
+---
+
+## Vista Previa del Video 3D (Reproducción Automática)
+
+<p align="center">
+  <a href="https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4">
+    <img src="../video_3d/output/preview.gif" alt="Vista previa de video 3D" width="720" />
+  </a>
+</p>
+
+> **Ver e Interactuar:** [MP4 Full-HD 1280×720](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4) · [Reproductor 3D en Vivo (EN/TR)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/) · [Presentación en Vivo (EN)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) · [PDF de Diapositivas (Visor GitHub)](../slides/Quantum_Interpretations_Slides_EN.pdf)
 
 ---
 
@@ -200,8 +212,8 @@ python video_3d/audio_synth.py
 python video_3d/render_video.py
 ```
 
-- **Laboratorio Sin Conexión:** Puede abrir [`lab_ui/index.html`](../lab_ui/index.html) directamente en el navegador sin iniciar el servidor (funciona mediante `lab_ui/data/results_bundle.js`).
-- **Diapositivas de Presentación:** Abra [`slides/index.html`](../slides/index.html) en su navegador para explorar la presentación resumida de todas las fases.
+- **Laboratorio Sin Conexión:** Puede abrir [`lab_ui/index.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/lab_ui/) directamente en el navegador sin iniciar el servidor (funciona mediante `lab_ui/data/results_bundle.js`).
+- **Diapositivas de Presentación:** Abra [`slides/index.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) en su navegador para explorar la presentación resumida de todas las fases.
 
 ---
 

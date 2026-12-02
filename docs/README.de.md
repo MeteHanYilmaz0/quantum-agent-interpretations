@@ -6,16 +6,28 @@
 [![Tests 23/23](https://img.shields.io/badge/pytest-23%2F23%20passed-2ea44f)](../tests/)
 [![AST Zero-Circularity](https://img.shields.io/badge/AST%20Audit-Zero--Circularity%20PASSED-0ea5e9)](../core/epistemic_boundary.py)
 [![5 Interpretations](https://img.shields.io/badge/Interpretations-5%20Backends-8b5cf6)](../backends/)
-[![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](../video_3d/output/quantum_experiments_3d.mp4)
+[![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4)
 
 Eine experimentelle Forschungsplattform zum Vergleich von **Everett (Viele-Welten)**, **Kopenhagen**, **Bohmsche Mechanik (Pilotwelle)**, **GRW Spontaner Kollaps** und **QBism** auf einem zirkularitätsfreien (*non-circular*), transparenten (*glass-box*) PyTorch-`complex128`-Tensorkern — mittels lernender Agenten, symbolischer Regression, spektraler Pointer-Basis-Ausrichtung, Kripke-Modallogik-Prüfer und einer Engine für kontrafaktische Kausalität.
 
 > **Schnellzugriff:**
 > - [Einfache Einführung (README_SIMPLE.md)](../README_SIMPLE.md) — Verständlicher Überblick ohne Vorkenntnisse (Englisch)
-> - [Interaktive Präsentationsfolien (slides/index.html)](../slides/index.html) | [Türkçe (slides/index_tr.html)](../slides/index_tr.html)
-> - [Interaktive Labor-Oberfläche (lab_ui/index.html)](../lab_ui/index.html) — Offline im Browser oder live über `lab_server.py`
-> - [3D-Experimentvideo (quantum_experiments_3d.mp4)](../video_3d/output/quantum_experiments_3d.mp4) — 3D-Visualisierung erstellt mit Three.js + SwiftShader
+> - [Interaktive Präsentationsfolien (slides/index.html)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) | [Türkçe (slides/index_tr.html)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/index_tr.html)
+> - [Interaktive Labor-Oberfläche (lab_ui/index.html)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/lab_ui/) — Offline im Browser oder live über `lab_server.py`
+> - [3D-Experimentvideo (quantum_experiments_3d.mp4)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4) — 3D-Visualisierung erstellt mit Three.js + SwiftShader
 > - [Automatischer Wissenschaftlicher Bericht (summary_report.md)](../reports/summary_report.md) — Direkt aus den Experimentausgaben generierter Rohbericht
+
+---
+
+## 3D-Experimentvideo-Vorschau (Autoplay)
+
+<p align="center">
+  <a href="https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4">
+    <img src="../video_3d/output/preview.gif" alt="3D-Experimentvideo-Vorschau" width="720" />
+  </a>
+</p>
+
+> **Ansehen & Interagieren:** [Full-HD 1280×720 MP4](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4) · [Live-3D-Player (EN/TR)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/) · [Live-Präsentation (EN)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) · [Folien-PDF (GitHub-Ansicht)](../slides/Quantum_Interpretations_Slides_EN.pdf)
 
 ---
 
@@ -200,8 +212,8 @@ python video_3d/audio_synth.py
 python video_3d/render_video.py
 ```
 
-- **Offline-Labor:** Öffnen Sie [`lab_ui/index.html`](../lab_ui/index.html) direkt im Browser ohne laufenden Server (nutzt `lab_ui/data/results_bundle.js`).
-- **Präsentationsfolien:** Öffnen Sie [`slides/index.html`](../slides/index.html) (Englisch) oder [`slides/index_tr.html`](../slides/index_tr.html) (Türkisch) im Browser für eine visuelle Zusammenfassung aller Phasen.
+- **Offline-Labor:** Öffnen Sie [`lab_ui/index.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/lab_ui/) direkt im Browser ohne laufenden Server (nutzt `lab_ui/data/results_bundle.js`).
+- **Präsentationsfolien:** Öffnen Sie [`slides/index.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) (Englisch) oder [`slides/index_tr.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/index_tr.html) (Türkisch) im Browser für eine visuelle Zusammenfassung aller Phasen.
 
 ---
 

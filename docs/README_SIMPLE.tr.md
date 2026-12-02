@@ -150,11 +150,11 @@ Bu proje sadece soyut bir fizik merakı değildir; gerçek dünyada somut faydal
 
 Bu projeyi sadece okuyarak değil, dokunarak ve izleyerek de keşfedebilirsin:
 
-* **Görsel Sunum Slaytları:** Adım adım hikâyeleştirilmiş Türkçe slaytlar için [../slides/index_tr.html](../slides/index_tr.html) (veya İngilizce için [../slides/index.html](../slides/index.html)) dosyasını tarayıcında aç.
-* **İnteraktif Laboratuvar (Çevrimdışı):** Kurulum yapmadan doğrudan deney sonuçlarıyla oynamak için [../lab_ui/index.html](../lab_ui/index.html) dosyasını tarayıcında aç.
+* **Görsel Sunum Slaytları:** Adım adım hikâyeleştirilmiş Türkçe slaytlar için [../slides/index_tr.html](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/index_tr.html) (veya İngilizce için [../slides/index.html](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/)) dosyasını tarayıcında aç.
+* **İnteraktif Laboratuvar (Çevrimdışı):** Kurulum yapmadan doğrudan deney sonuçlarıyla oynamak için [../lab_ui/index.html](https://metehanyilmaz0.github.io/quantum-agent-interpretations/lab_ui/) dosyasını tarayıcında aç.
 * **Canlı Deney Sunucusu:** Kendi bilgisayarında canlı deneyler çalıştırmak için terminalde şu komutu çalıştır:
   ```bash
   python lab_server.py
   ```
-* **3B Deney Animasyonu:** Çift yarık, Bohm yörüngeleri ve Bell deneyinin 3 boyutlu görselleştirmesini izlemek için [../video_3d/output/quantum_experiments_3d.mp4](../video_3d/output/quantum_experiments_3d.mp4) videosunu aç.
+* **3B Deney Animasyonu:** Çift yarık, Bohm yörüngeleri ve Bell deneyinin 3 boyutlu görselleştirmesini izlemek için [../video_3d/output/quantum_experiments_3d.mp4](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4) videosunu aç.
 * **Teknik ve Akademik Dokümantasyon:** Tüm kod mimarisi, test komutları ve teknik detaylar için Türkçe ana [./README.tr.md](./README.tr.md) dosyasına göz at.

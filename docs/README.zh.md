@@ -6,16 +6,28 @@
 [![Tests 23/23](https://img.shields.io/badge/pytest-23%2F23%20passed-2ea44f)](../tests/)
 [![AST Zero-Circularity](https://img.shields.io/badge/AST%20Audit-Zero--Circularity%20PASSED-0ea5e9)](../core/epistemic_boundary.py)
 [![5 Interpretations](https://img.shields.io/badge/Interpretations-5%20Backends-8b5cf6)](../backends/)
-[![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](../video_3d/output/quantum_experiments_3d.mp4)
+[![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4)
 
 一个基于无循环论证（*non-circular*）、透明白盒（*glass-box*）PyTorch `complex128` 张量内核的实验研究平台，通过学习智能体、符号回归、谱指针基（*pointer-basis*）对齐、Kripke 模态逻辑验证器与反事实因果引擎，系统对比 **Everett（多世界）**、**哥本哈根（Copenhagen）**、**Bohm 力学（导航波）**、**GRW 自发坍缩** 与 **QBism** 五大定量物理诠释。
 
 > **快速导航：**
 > - [通俗导读 (README_SIMPLE.md)](../README_SIMPLE.md) — 面向大众的简明科普总结
-> - [交互式演示文稿 (slides/index.html)](../slides/index.html) — 分章节可视化幻灯片
-> - [交互式实验界面 (lab_ui/index.html)](../lab_ui/index.html) — 浏览器离线运行，或通过 `lab_server.py` 启动实时实验
-> - [3D 实验讲解视频 (quantum_experiments_3d.mp4)](../video_3d/output/quantum_experiments_3d.mp4) — 基于 Three.js + SwiftShader 渲染的 3D 可视化视频
+> - [交互式演示文稿 (slides/index.html)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) — 分章节可视化幻灯片
+> - [交互式实验界面 (lab_ui/index.html)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/lab_ui/) — 浏览器离线运行，或通过 `lab_server.py` 启动实时实验
+> - [3D 实验讲解视频 (quantum_experiments_3d.mp4)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4) — 基于 Three.js + SwiftShader 渲染的 3D 可视化视频
 > - [自动科学摘要报告 (summary_report.md)](../reports/summary_report.md) — 由实验输出直接编译生成的原始数据报告
+
+---
+
+## 3D 实验视频预览（自动播放）
+
+<p align="center">
+  <a href="https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4">
+    <img src="../video_3d/output/preview.gif" alt="3D 实验视频预览" width="720" />
+  </a>
+</p>
+
+> **观看与交互：** [Full-HD 1280×720 MP4](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4) · [实时 3D 播放器 (EN/TR)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/) · [实时幻灯片 (EN)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) · [幻灯片 PDF（GitHub 在线预览）](../slides/Quantum_Interpretations_Slides_EN.pdf)
 
 ---
 
@@ -200,8 +212,8 @@ python video_3d/audio_synth.py
 python video_3d/render_video.py
 ```
 
-- **离线实验室：** 无需启动服务器，直接在浏览器中打开 [`lab_ui/index.html`](../lab_ui/index.html) 即可运行（基于 `lab_ui/data/results_bundle.js`）。
-- **演示文稿：** 在浏览器中打开 [`slides/index.html`](../slides/index.html) 即可浏览各阶段的交互式总结幻灯片。
+- **离线实验室：** 无需启动服务器，直接在浏览器中打开 [`lab_ui/index.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/lab_ui/) 即可运行（基于 `lab_ui/data/results_bundle.js`）。
+- **演示文稿：** 在浏览器中打开 [`slides/index.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) 即可浏览各阶段的交互式总结幻灯片。
 
 ---
 

@@ -6,16 +6,28 @@
 [![Tests 23/23](https://img.shields.io/badge/pytest-23%2F23%20passed-2ea44f)](../tests/)
 [![AST Zero-Circularity](https://img.shields.io/badge/AST%20Audit-Zero--Circularity%20PASSED-0ea5e9)](../core/epistemic_boundary.py)
 [![5 Interpretations](https://img.shields.io/badge/Interpretations-5%20Backends-8b5cf6)](../backends/)
-[![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](../video_3d/output/quantum_experiments_3d.mp4)
+[![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4)
 
 **Everett (Çoklu Dünyalar)**, **Kopenhag**, **Bohm Mekaniği (Pilot Dalga)**, **GRW Spontan Çöküş** ve **QBism** yorumlarını; döngüsellikten arındırılmış (*non-circular*), şeffaf (*glass-box*) bir PyTorch `complex128` tensör çekirdeği üzerinde öğrenen ajanlar, sembolik regresyon, spektral pointer-baz hizalaması, Kripke kipli mantık doğrulayıcısı ve karşı-olgusal nedensellik motoruyla karşılaştıran deneysel araştırma platformu.
 
 > **Hızlı Erişim:**
 > - [Basitleştirilmiş Anlatım (README_SIMPLE.tr.md)](./README_SIMPLE.tr.md) — Herkes için sadeleştirilmiş Türkçe özet
-> - [İnteraktif Sunum Slaytları — Türkçe (slides/index_tr.html)](../slides/index_tr.html) | [English (slides/index.html)](../slides/index.html)
-> - [İnteraktif Laboratuvar Arayüzü (lab_ui/index.html)](../lab_ui/index.html) — Tarayıcıda çevrimdışı veya `lab_server.py` ile canlı deneyler
-> - [3B Deney Videosu (quantum_experiments_3d.mp4)](../video_3d/output/quantum_experiments_3d.mp4) — Three.js + SwiftShader ile üretilmiş 3B anlatım
+> - [İnteraktif Sunum Slaytları — Türkçe (slides/index_tr.html)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/index_tr.html) | [English (slides/index.html)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/)
+> - [İnteraktif Laboratuvar Arayüzü (lab_ui/index.html)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/lab_ui/) — Tarayıcıda çevrimdışı veya `lab_server.py` ile canlı deneyler
+> - [3B Deney Videosu (quantum_experiments_3d.mp4)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4) — Three.js + SwiftShader ile üretilmiş 3B anlatım
 > - [Otomatik Bilimsel Özet Raporu (summary_report.md)](../reports/summary_report.md) — Doğrudan deney çıktılarından derlenen ham rapor
+
+---
+
+## 3B Deney Videosu Önizlemesi (Otomatik Oynatma)
+
+<p align="center">
+  <a href="https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4">
+    <img src="../video_3d/output/preview.gif" alt="Kuantum Yorumları 3B Video Önizleme" width="720" />
+  </a>
+</p>
+
+> **İzle & Etkileşime Geç:** [Full-HD 1280×720 MP4](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4) · [Canlı 3B Three.js Oynatıcı (EN/TR)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/) · [Canlı 18 Slayt (EN)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) · [Canlı 18 Slayt (TR)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/index_tr.html) · [Slayt PDF (GitHub Görüntüleyici)](../slides/Quantum_Interpretations_Slides_EN.pdf)
 
 ---
 
@@ -200,8 +212,8 @@ python video_3d/audio_synth.py
 python video_3d/render_video.py
 ```
 
-- **Çevrimdışı Laboratuvar:** Sunucu başlatmadan [`lab_ui/index.html`](../lab_ui/index.html) dosyasını doğrudan tarayıcıda açabilirsiniz (`lab_ui/data/results_bundle.js` üzerinden çalışır).
-- **Sunum Slaytları:** Türkçe slaytlar için [`slides/index_tr.html`](../slides/index_tr.html) (veya İngilizce için [`slides/index.html`](../slides/index.html)) dosyasını tarayıcıda açarak tüm fazların özet sunumunu inceleyebilirsiniz.
+- **Çevrimdışı Laboratuvar:** Sunucu başlatmadan [`lab_ui/index.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/lab_ui/) dosyasını doğrudan tarayıcıda açabilirsiniz (`lab_ui/data/results_bundle.js` üzerinden çalışır).
+- **Sunum Slaytları:** Türkçe slaytlar için [`slides/index_tr.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/index_tr.html) (veya İngilizce için [`slides/index.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/)) dosyasını tarayıcıda açarak tüm fazların özet sunumunu inceleyebilirsiniz.
 
 ---
 
