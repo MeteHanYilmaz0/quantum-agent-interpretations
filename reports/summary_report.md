@@ -91,3 +91,11 @@
 - **Kısmi Dekoherans Kararlılığı:** $`\epsilon = 0.0`$ arbitraj = `1.83e-17` | $`\epsilon = 0.1`$ arbitraj = `0.0299`
 - **Qutrit** ($`d=3`$, Gleason Rejimi): Naif MSE = `0.04297` | Zurek Envariance MSE = `0.00000` | Deutsch–Wallace MSE = `0.00000`
 - **Nedensel Çıkarım:** Everett passes 3/4 adversarial stress tests: irrational probs converge as O(1/M) (slope=-0.96, M=64 max_err=0.0071); Kelly log-utility recovers Born (MSE=0.00010) and CRRA matches Copenhagen (MSE=0.00018); partial decoherence degrades smoothly (eps=0.1 arbitrage=0.0299); qutrit (d=3) recovers Born under Envariance (MSE=0.00000) and DW (MSE=0.00000). EXPOSED DEPENDENCY: Switching to non-additive maximin utility collapses bets back to 1/2 (MSE_half=0.00224) even with full M=16 Envariance.
+
+## Faz 7: 7-Yorum Tam Matrisi ve Bayesçi/Occam Model Kıyaslaması
+- **Dengeli Bilimsel Önsel (Balanced Scientific):** 1. `everett` (`0.8200`), 2. `grw` (`0.7865`), 3. `bohm` (`0.7438`)
+- **Katı Yanlışlanabilirlik (Popperian):** 1. `grw` (`0.8995`), 2. `bohm` (`0.6788`)
+- **Tek-Dünya Gerçekçiliği (Single-World Realism):** 1. `grw` (`0.8125`), 2. `bohm` (`0.7577`)
+- **Yanlışlanabilirlik Geçiş Eşiği (Crossover):** $`w_f^* = 0.2342`$ (altında Everett, üstünde GRW öne geçer)
+- **Süperdeterminizm** ($`I`$ İhlali): Tsirelson $`S = 2\sqrt{2}`$ için ölçüm bağımlılığı $`M = 0.4142`$ ($`0.77`$ bit ince ayar)
+- **Nedensel Çıkarım:** Under balanced_scientific priors (falsifiability=0.20), everett leads (0.8200). Intervening on epistemic prior to increase falsifiability weight above 0.2342 flips the winner to grw (0.8995 under Popperian 0.55). Intervening with single_world_realism selects grw (0.8125). Superdeterminism matches Tsirelson S=2.8284 only by violating Measurement Independence (I) with M=0.4142 (0.77 fine-tuning bits).

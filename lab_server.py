@@ -224,6 +224,14 @@ class LabRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(200, res)
                 return
 
+            if path == "/api/run/phase7":
+                from experiments.phase7_bayesian_occam import run_phase7_custom
+
+                weights = body.get("weights")
+                res = run_phase7_custom(weights=weights)
+                self._send_json(200, res)
+                return
+
             self._send_json(404, {"error": f"Unknown API endpoint: {path}"})
         except Exception as exc:
             self._send_json(500, {"error": str(exc)})

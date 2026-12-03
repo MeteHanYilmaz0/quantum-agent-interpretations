@@ -15,6 +15,7 @@ from experiments.phase3_wigners_friend import run_phase3_suite
 from experiments.phase4_double_slit_eraser import run_phase4_suite
 from experiments.phase5_bell_chsh import run_phase5_suite
 from experiments.phase6_everett_stress_test import run_phase6_suite
+from experiments.phase7_bayesian_occam import run_phase7_suite
 from experiments.stats_benchmark import run_multiseed_benchmark
 from explain.counterfactual import (
     run_phase1_counterfactuals,
@@ -23,6 +24,7 @@ from explain.counterfactual import (
     run_phase4_counterfactuals,
     run_phase5_counterfactuals,
     run_phase6_counterfactuals,
+    run_phase7_counterfactuals,
 )
 from explain.epistemic_logic import verify_bell_chsh_axioms, verify_frauchiger_renner_kripke
 
@@ -163,6 +165,25 @@ def _build_markdown_report(results: dict) -> str:
         ]
     )
 
+    p7 = results["phase7"]
+    cf7 = results["counterfactuals"]["phase7"]
+    sc7 = p7["scorecard"]
+    bal_rank = sc7["profiles"]["balanced_scientific"]["ranking"]
+    pop_rank = sc7["profiles"]["strict_falsifiability_popper"]["ranking"]
+    sw_rank = sc7["profiles"]["single_world_realism"]["ranking"]
+    lines.extend(
+        [
+            "",
+            "## Faz 7: 7-Yorum Tam Matrisi ve Bayesçi/Occam Model Kıyaslaması",
+            f"- **Dengeli Bilimsel Önsel (Balanced Scientific):** 1. `{bal_rank[0]['interpretation']}` (`{bal_rank[0]['score']:.4f}`), 2. `{bal_rank[1]['interpretation']}` (`{bal_rank[1]['score']:.4f}`), 3. `{bal_rank[2]['interpretation']}` (`{bal_rank[2]['score']:.4f}`)",
+            f"- **Katı Yanlışlanabilirlik (Popperian):** 1. `{pop_rank[0]['interpretation']}` (`{pop_rank[0]['score']:.4f}`), 2. `{pop_rank[1]['interpretation']}` (`{pop_rank[1]['score']:.4f}`)",
+            f"- **Tek-Dünya Gerçekçiliği (Single-World Realism):** 1. `{sw_rank[0]['interpretation']}` (`{sw_rank[0]['score']:.4f}`), 2. `{sw_rank[1]['interpretation']}` (`{sw_rank[1]['score']:.4f}`)",
+            f"- **Yanlışlanabilirlik Geçiş Eşiği (Crossover):** $`w_f^* = {cf7['falsifiability_crossover_weight']:.4f}`$ (altında Everett, üstünde GRW öne geçer)",
+            f"- **Süperdeterminizm** ($`I`$ İhlali): Tsirelson $`S = 2\\sqrt{{2}}`$ için ölçüm bağımlılığı $`M = {cf7['superdeterminism_tsirelson_M']:.4f}`$ ($`{cf7['superdeterminism_fine_tuning_bits']:.2f}`$ bit ince ayar)",
+            f"- **Nedensel Çıkarım:** {cf7['causal_statement']}",
+        ]
+    )
+
     return "\n".join(lines) + "\n"
 
 
@@ -244,6 +265,22 @@ def main() -> None:
         f"qutrit_env_mse={cf6['qutrit_envariance_mse']:.5f}"
     )
 
+    partial_results = {
+        "phase1": phase1,
+        "phase2": phase2,
+        "phase3": phase3,
+        "phase4": phase4,
+        "phase5": phase5,
+        "phase6": phase6,
+    }
+    phase7 = run_phase7_suite(existing_results=partial_results)
+    cf7 = run_phase7_counterfactuals(phase7)
+    print(
+        f"[Phase 7]  balanced_winner={cf7['balanced_winner']} ({cf7['balanced_winner_score']:.4f}) | "
+        f"popper_winner={cf7['popper_winner']} ({cf7['popper_winner_score']:.4f}) | "
+        f"crossover_w_f={cf7['falsifiability_crossover_weight']:.4f}"
+    )
+
     results = {
         "phase0_audit": audit,
         "phase1": phase1,
@@ -255,6 +292,7 @@ def main() -> None:
         "phase4": phase4,
         "phase5": phase5,
         "phase6": phase6,
+        "phase7": phase7,
         "bell_axioms": bell_axioms,
         "counterfactuals": {
             "phase1": cf1,
@@ -263,6 +301,7 @@ def main() -> None:
             "phase4": cf4,
             "phase5": cf5,
             "phase6": cf6,
+            "phase7": cf7,
         },
     }
 

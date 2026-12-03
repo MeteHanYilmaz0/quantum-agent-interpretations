@@ -1103,4 +1103,111 @@
       document.getElementById("cf-phase6-box").textContent = DATA.counterfactuals.phase6.causal_statement;
     }
   }
+
+  // ===== PHASE 7 =====
+  const p7Select = document.getElementById("p7-prior-select");
+  const p7RunBtn = document.getElementById("btn-run-p7");
+  if (p7Select) {
+    p7Select.addEventListener("change", () => renderPhase7());
+  }
+  if (p7RunBtn) {
+    p7RunBtn.addEventListener("click", async () => {
+      p7RunBtn.disabled = true;
+      p7RunBtn.textContent = "Hesaplanıyor...";
+      try {
+        const res = await fetch("/api/run/phase7", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({}),
+        });
+        if (res.ok) {
+          DATA.phase7 = await res.json();
+          renderPhase7();
+        }
+      } catch (err) {
+        console.warn("Phase 7 live run failed:", err);
+      } finally {
+        p7RunBtn.disabled = false;
+        p7RunBtn.textContent = "Faz 7 Çalıştır";
+      }
+    });
+  }
+
+  function renderPhase7() {
+    const p7 = DATA && DATA.phase7;
+    if (!p7 || !p7.scorecard) return;
+    const profKey = (p7Select && p7Select.value) || "balanced_scientific";
+    const prof = p7.scorecard.profiles[profKey] || p7.scorecard.profiles.balanced_scientific;
+    const cross = p7.scorecard.falsifiability_sweep.crossover_weight;
+
+    const sumEl = document.getElementById("p7-summary-metrics");
+    if (sumEl) {
+      sumEl.innerHTML =
+        `<div class="metric-badge">Lider Yorum: <strong class="ok">${prof.winner.toUpperCase()}</strong></div>` +
+        `<div class="metric-badge">Lider Skor: <strong>${prof.winner_score.toFixed(4)}</strong></div>` +
+        `<div class="metric-badge">GRW/Everett Geçiş Eşiği: <strong>w_f* = ${cross.toFixed(4)}</strong></div>`;
+    }
+
+    // 7A: 7-interpretation bar chart
+    const cRank = document.getElementById("canvas-p7-ranking").getContext("2d");
+    const wR = 620, hR = 260;
+    cRank.clearRect(0, 0, wR, hR);
+    const ranking = prof.ranking || [];
+    const barH = 24, gap = 8, startY = 18, leftPad = 140, rightPad = 55;
+    ranking.forEach((item, idx) => {
+      const y = startY + idx * (barH + gap);
+      const barW = Math.max(4, item.score * (wR - leftPad - rightPad));
+      cRank.fillStyle = idx === 0 ? "#4ade80" : "#60a5fa";
+      cRank.fillRect(leftPad, y, barW, barH);
+      cRank.fillStyle = "#e2e8f0";
+      cRank.font = "12px sans-serif";
+      cRank.fillText(item.interpretation, 12, y + 16);
+      cRank.fillText(item.score.toFixed(4), leftPad + barW + 6, y + 16);
+    });
+
+    // 7B: Falsifiability sweep (Everett vs GRW)
+    const cSd = document.getElementById("canvas-p7-sd").getContext("2d");
+    const wS = 620, hS = 260, padS = { l: 46, r: 20, t: 20, b: 36 };
+    cSd.clearRect(0, 0, wS, hS);
+    const pts = p7.scorecard.falsifiability_sweep.points || [];
+    const drawLine = (key, color) => {
+      cSd.strokeStyle = color;
+      cSd.lineWidth = 2.4;
+      cSd.beginPath();
+      pts.forEach((pt, i) => {
+        const x = padS.l + (pt.falsifiability_weight / 0.8) * (wS - padS.l - padS.r);
+        const y = padS.t + (1 - pt[key]) * (hS - padS.t - padS.b);
+        if (i === 0) cSd.moveTo(x, y); else cSd.lineTo(x, y);
+      });
+      cSd.stroke();
+    };
+    drawLine("everett_score", "#60a5fa");
+    drawLine("grw_score", "#4ade80");
+    const cx = padS.l + (cross / 0.8) * (wS - padS.l - padS.r);
+    cSd.strokeStyle = "#fbbf24";
+    cSd.setLineDash([4, 4]);
+    cSd.beginPath(); cSd.moveTo(cx, padS.t); cSd.lineTo(cx, hS - padS.b); cSd.stroke();
+    cSd.setLineDash([]);
+    cSd.fillStyle = "#98a6cf"; cSd.font = "11px sans-serif";
+    cSd.fillText("Everett (mavi) vs GRW (yeşil) | Geçiş w_f* = " + cross.toFixed(3), padS.l, hS - 10);
+
+    // 7C: 7-interpretation Bell L/S/R/I table
+    const tblEl = document.getElementById("p7-bell-table");
+    if (tblEl && p7.bell_matrix_7) {
+      const rows = Object.values(p7.bell_matrix_7).map((r) => {
+        const ax = r.axioms;
+        const badge = (ok) => ok ? '<span class="ok">✓</span>' : '<span class="fail">✗</span>';
+        return `<tr><td><strong>${r.interpretation}</strong></td><td>${r.S_value.toFixed(4)}</td>` +
+          `<td>${badge(ax.L)}</td><td>${badge(ax.S)}</td><td>${badge(ax.R)}</td><td>${badge(ax.I)}</td>` +
+          `<td>${r.violated_axioms.join(", ") || "Yok"}</td></tr>`;
+      }).join("");
+      tblEl.innerHTML = `<table class="data-table"><thead><tr><th>Yorum</th><th>S_CHSH</th><th>L</th><th>S</th><th>R</th><th>I</th><th>İhlal Edilen</th></tr></thead><tbody>${rows}</tbody></table>`;
+    }
+
+    if (DATA.counterfactuals && DATA.counterfactuals.phase7) {
+      document.getElementById("cf-phase7-box").textContent = DATA.counterfactuals.phase7.causal_statement;
+    }
+  }
+
+  renderPhase7();
 })();

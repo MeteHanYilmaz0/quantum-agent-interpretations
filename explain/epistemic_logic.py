@@ -174,3 +174,55 @@ def verify_bell_chsh_axioms(phase5_results: dict[str, Any]) -> dict[str, dict[st
         }
 
     return reports
+
+
+def verify_full_bell_matrix(
+    phase5_results: dict[str, Any],
+    superdeterminism_s: float = 2.8284271247461903,
+    rqm_s: float = 2.8284271247461903,
+) -> dict[str, dict[str, Any]]:
+    """Evaluate the complete 7-interpretation + Classical LHV Bell/CHSH axiom matrix (L, S, R, I).
+
+    Covers all four ways to bypass Bell's theorem (L, S, R, I => |S| <= 2):
+      - bohm: violates L (Locality)
+      - everett: violates S (Single Outcome)
+      - copenhagen, qbism, rqm: violate R (Observer-Independent Realism / CFD)
+      - superdeterminism: violates I (Measurement Independence)
+      - grw: violates L at micro-scale, suppressed to S <= 2.0 at macro-scale (N >= 7)
+    """
+    base_reports = verify_bell_chsh_axioms(phase5_results)
+    full_reports: dict[str, dict[str, Any]] = dict(base_reports)
+
+    extra_profiles: dict[str, tuple[float, dict[str, bool], str]] = {
+        "rqm": (
+            float(rqm_s),
+            {"L": True, "S": True, "R": False, "I": True},
+            "Axiom R VIOLATED: RQM restricts facts to observer-system interactions (no observer-independent absolute realism).",
+        ),
+        "superdeterminism": (
+            float(superdeterminism_s),
+            {"L": True, "S": True, "R": True, "I": False},
+            "Axiom I VIOLATED: Superdeterminism correlates hidden variables lambda with measurement settings (a, b), bypassing Bell's bound locally.",
+        ),
+    }
+
+    for name, (s_val, axioms, explanation) in extra_profiles.items():
+        bell_violated = s_val > 2.0 + 1e-6
+        violated = [k for k, v in axioms.items() if not v]
+        preserved = [k for k, v in axioms.items() if v]
+        all_four = all(axioms.values())
+        full_reports[name] = {
+            "interpretation": name,
+            "axioms": axioms,
+            "violated_axioms": violated,
+            "preserved_axioms": preserved,
+            "bell_violated": bell_violated,
+            "contradiction_avoided": not (all_four and bell_violated),
+            "S_value": s_val,
+            "proof_trace": [
+                f"Observed CHSH S = {s_val:.4f} (Bell bound = 2.0000, Tsirelson = 2.8284).",
+                explanation,
+            ],
+        }
+
+    return full_reports

@@ -11327,6 +11327,742 @@
       ]
     }
   },
+  "phase7": {
+    "superdeterminism_sweep": [
+      {
+        "measurement_corr": 0.0,
+        "S": 2.0,
+        "p_win": 0.75,
+        "fine_tuning_bits": -0.0,
+        "violates_bell": false,
+        "exceeds_tsirelson": false
+      },
+      {
+        "measurement_corr": 0.1,
+        "S": 2.2,
+        "p_win": 0.775,
+        "fine_tuning_bits": 0.15200309344504995,
+        "violates_bell": true,
+        "exceeds_tsirelson": false
+      },
+      {
+        "measurement_corr": 0.2,
+        "S": 2.4,
+        "p_win": 0.8,
+        "fine_tuning_bits": 0.3219280948873623,
+        "violates_bell": true,
+        "exceeds_tsirelson": false
+      },
+      {
+        "measurement_corr": 0.3,
+        "S": 2.6,
+        "p_win": 0.825,
+        "fine_tuning_bits": 0.5145731728297583,
+        "violates_bell": true,
+        "exceeds_tsirelson": false
+      },
+      {
+        "measurement_corr": 0.414214,
+        "S": 2.828428,
+        "p_win": 0.8535535000000001,
+        "fine_tuning_bits": 0.771554380966649,
+        "violates_bell": true,
+        "exceeds_tsirelson": true
+      },
+      {
+        "measurement_corr": 0.5,
+        "S": 3.0,
+        "p_win": 0.875,
+        "fine_tuning_bits": 1.0,
+        "violates_bell": true,
+        "exceeds_tsirelson": true
+      },
+      {
+        "measurement_corr": 0.7,
+        "S": 3.4,
+        "p_win": 0.925,
+        "fine_tuning_bits": 1.7369655941662059,
+        "violates_bell": true,
+        "exceeds_tsirelson": true
+      },
+      {
+        "measurement_corr": 0.9,
+        "S": 3.8,
+        "p_win": 0.975,
+        "fine_tuning_bits": 3.3219280948873626,
+        "violates_bell": true,
+        "exceeds_tsirelson": true
+      },
+      {
+        "measurement_corr": 1.0,
+        "S": 4.0,
+        "p_win": 1.0,
+        "fine_tuning_bits": 20.0,
+        "violates_bell": true,
+        "exceeds_tsirelson": true
+      }
+    ],
+    "superdeterminism_tsirelson_point": {
+      "measurement_corr": 0.41421356237309515,
+      "S": 2.8284271247461903,
+      "p_win": 0.8535533905932737,
+      "fine_tuning_bits": 0.7715533031636123,
+      "violates_bell": true,
+      "exceeds_tsirelson": false
+    },
+    "rqm_sweep": [
+      {
+        "gamma": 0.0,
+        "friend_has_definite_fact": true,
+        "wigner_sees_coherence": 1.0,
+        "absolute_fact_exists": false,
+        "allows_inter_agent_fact_pasting": false,
+        "consistent_relativity": true,
+        "chsh_relative_s": 2.8284271247461903
+      },
+      {
+        "gamma": 0.25,
+        "friend_has_definite_fact": true,
+        "wigner_sees_coherence": 0.75,
+        "absolute_fact_exists": false,
+        "allows_inter_agent_fact_pasting": false,
+        "consistent_relativity": true,
+        "chsh_relative_s": 2.8284271247461903
+      },
+      {
+        "gamma": 0.5,
+        "friend_has_definite_fact": true,
+        "wigner_sees_coherence": 0.5,
+        "absolute_fact_exists": false,
+        "allows_inter_agent_fact_pasting": false,
+        "consistent_relativity": true,
+        "chsh_relative_s": 2.8284271247461903
+      },
+      {
+        "gamma": 0.75,
+        "friend_has_definite_fact": true,
+        "wigner_sees_coherence": 0.25,
+        "absolute_fact_exists": false,
+        "allows_inter_agent_fact_pasting": false,
+        "consistent_relativity": true,
+        "chsh_relative_s": 2.8284271247461903
+      },
+      {
+        "gamma": 1.0,
+        "friend_has_definite_fact": true,
+        "wigner_sees_coherence": 0.0,
+        "absolute_fact_exists": false,
+        "allows_inter_agent_fact_pasting": false,
+        "consistent_relativity": true,
+        "chsh_relative_s": 2.8284271247461903
+      }
+    ],
+    "bell_matrix_7": {
+      "classical_lhv": {
+        "interpretation": "classical_lhv",
+        "axioms": {
+          "L": true,
+          "S": true,
+          "R": true,
+          "I": true
+        },
+        "violated_axioms": [],
+        "preserved_axioms": [
+          "L",
+          "S",
+          "R",
+          "I"
+        ],
+        "bell_violated": false,
+        "contradiction_avoided": true,
+        "S_value": 2.0,
+        "proof_trace": [
+          "Observed CHSH S = 2.0000 (Bell bound = 2.0000, Tsirelson = 2.8284).",
+          "Classical LHV preserves all 4 axioms (L, S, R, I) and is strictly bounded by S <= 2.0 (P_win <= 0.75)."
+        ]
+      },
+      "bohm": {
+        "interpretation": "bohm",
+        "axioms": {
+          "L": false,
+          "S": true,
+          "R": true,
+          "I": true
+        },
+        "violated_axioms": [
+          "L"
+        ],
+        "preserved_axioms": [
+          "S",
+          "R",
+          "I"
+        ],
+        "bell_violated": true,
+        "contradiction_avoided": true,
+        "S_value": 2.8284271247399313,
+        "proof_trace": [
+          "Observed CHSH S = 2.8284 (Bell bound = 2.0000, Tsirelson = 2.8284).",
+          "Axiom L VIOLATED: Bohmian pilot-wave guidance is manifestly nonlocal across entangled particles."
+        ]
+      },
+      "everett": {
+        "interpretation": "everett",
+        "axioms": {
+          "L": true,
+          "S": false,
+          "R": true,
+          "I": true
+        },
+        "violated_axioms": [
+          "S"
+        ],
+        "preserved_axioms": [
+          "L",
+          "R",
+          "I"
+        ],
+        "bell_violated": true,
+        "contradiction_avoided": true,
+        "S_value": 2.8284271247399313,
+        "proof_trace": [
+          "Observed CHSH S = 2.8284 (Bell bound = 2.0000, Tsirelson = 2.8284).",
+          "Axiom S VIOLATED: Everettian branching produces both outcomes in orthogonal branches, bypassing single-outcome assumption."
+        ]
+      },
+      "copenhagen": {
+        "interpretation": "copenhagen",
+        "axioms": {
+          "L": true,
+          "S": true,
+          "R": false,
+          "I": true
+        },
+        "violated_axioms": [
+          "R"
+        ],
+        "preserved_axioms": [
+          "L",
+          "S",
+          "I"
+        ],
+        "bell_violated": true,
+        "contradiction_avoided": true,
+        "S_value": 2.8284271247399313,
+        "proof_trace": [
+          "Observed CHSH S = 2.8284 (Bell bound = 2.0000, Tsirelson = 2.8284).",
+          "Axiom R VIOLATED: Copenhagen denies pre-existing unmeasured values (no counterfactual definiteness)."
+        ]
+      },
+      "qbism": {
+        "interpretation": "qbism",
+        "axioms": {
+          "L": true,
+          "S": true,
+          "R": false,
+          "I": true
+        },
+        "violated_axioms": [
+          "R"
+        ],
+        "preserved_axioms": [
+          "L",
+          "S",
+          "I"
+        ],
+        "bell_violated": true,
+        "contradiction_avoided": true,
+        "S_value": 2.8284271247399313,
+        "proof_trace": [
+          "Observed CHSH S = 2.8284 (Bell bound = 2.0000, Tsirelson = 2.8284).",
+          "Axiom R VIOLATED: QBism treats quantum states as personal belief assignments rather than observer-independent ontic properties."
+        ]
+      },
+      "grw": {
+        "interpretation": "grw",
+        "axioms": {
+          "L": false,
+          "S": true,
+          "R": true,
+          "I": true
+        },
+        "violated_axioms": [
+          "L"
+        ],
+        "preserved_axioms": [
+          "S",
+          "R",
+          "I"
+        ],
+        "bell_violated": true,
+        "contradiction_avoided": true,
+        "S_value": 1.715527769917618,
+        "proof_trace": [
+          "Observed CHSH S = 1.7155 (Bell bound = 2.0000, Tsirelson = 2.8284).",
+          "Axiom L VIOLATED at micro-scale (nonlocal collapse); at macro-scale N > N_Bell, spontaneous collapse suppresses S <= 2.0.",
+          "At macroscopic scale N=10, GRW S = 1.7155 (violates_bell=False)."
+        ]
+      },
+      "rqm": {
+        "interpretation": "rqm",
+        "axioms": {
+          "L": true,
+          "S": true,
+          "R": false,
+          "I": true
+        },
+        "violated_axioms": [
+          "R"
+        ],
+        "preserved_axioms": [
+          "L",
+          "S",
+          "I"
+        ],
+        "bell_violated": true,
+        "contradiction_avoided": true,
+        "S_value": 2.8284271247461903,
+        "proof_trace": [
+          "Observed CHSH S = 2.8284 (Bell bound = 2.0000, Tsirelson = 2.8284).",
+          "Axiom R VIOLATED: RQM restricts facts to observer-system interactions (no observer-independent absolute realism)."
+        ]
+      },
+      "superdeterminism": {
+        "interpretation": "superdeterminism",
+        "axioms": {
+          "L": true,
+          "S": true,
+          "R": true,
+          "I": false
+        },
+        "violated_axioms": [
+          "I"
+        ],
+        "preserved_axioms": [
+          "L",
+          "S",
+          "R"
+        ],
+        "bell_violated": true,
+        "contradiction_avoided": true,
+        "S_value": 2.8284271247461903,
+        "proof_trace": [
+          "Observed CHSH S = 2.8284 (Bell bound = 2.0000, Tsirelson = 2.8284).",
+          "Axiom I VIOLATED: Superdeterminism correlates hidden variables lambda with measurement settings (a, b), bypassing Bell's bound locally."
+        ]
+      }
+    },
+    "scorecard": {
+      "criteria": {
+        "everett": {
+          "empirical_fit": 1.0,
+          "occam_parsimony": 1.0,
+          "axiom_preservation": 0.85,
+          "falsifiability": 0.25,
+          "supports_branching": true,
+          "extra_postulates": 0,
+          "violated_bell_axiom": "S"
+        },
+        "grw": {
+          "empirical_fit": 0.91,
+          "occam_parsimony": 0.48,
+          "axiom_preservation": 0.74,
+          "falsifiability": 1.0,
+          "supports_branching": false,
+          "extra_postulates": 3,
+          "violated_bell_axiom": "L (micro)"
+        },
+        "bohm": {
+          "empirical_fit": 0.985,
+          "occam_parsimony": 0.58,
+          "axiom_preservation": 0.72,
+          "falsifiability": 0.55,
+          "supports_branching": false,
+          "extra_postulates": 2,
+          "violated_bell_axiom": "L"
+        },
+        "qbism": {
+          "empirical_fit": 0.97,
+          "occam_parsimony": 0.78,
+          "axiom_preservation": 0.78,
+          "falsifiability": 0.2,
+          "supports_branching": false,
+          "extra_postulates": 1,
+          "violated_bell_axiom": "R"
+        },
+        "rqm": {
+          "empirical_fit": 0.97,
+          "occam_parsimony": 0.78,
+          "axiom_preservation": 0.8,
+          "falsifiability": 0.22,
+          "supports_branching": false,
+          "extra_postulates": 1,
+          "violated_bell_axiom": "R"
+        },
+        "copenhagen": {
+          "empirical_fit": 0.94,
+          "occam_parsimony": 0.62,
+          "axiom_preservation": 0.7,
+          "falsifiability": 0.35,
+          "supports_branching": false,
+          "extra_postulates": 2,
+          "violated_bell_axiom": "R"
+        },
+        "superdeterminism": {
+          "empirical_fit": 0.85,
+          "occam_parsimony": 0.35,
+          "axiom_preservation": 0.45,
+          "falsifiability": 0.1,
+          "supports_branching": false,
+          "extra_postulates": 4,
+          "violated_bell_axiom": "I"
+        }
+      },
+      "profiles": {
+        "balanced_scientific": {
+          "weights": {
+            "empirical_fit": 0.35,
+            "occam_parsimony": 0.25,
+            "axiom_preservation": 0.2,
+            "falsifiability": 0.2
+          },
+          "single_world_multiplier": 1.0,
+          "scores": {
+            "everett": 0.82,
+            "grw": 0.7865,
+            "bohm": 0.7438,
+            "qbism": 0.7305,
+            "rqm": 0.7385,
+            "copenhagen": 0.694,
+            "superdeterminism": 0.495
+          },
+          "ranking": [
+            {
+              "interpretation": "everett",
+              "score": 0.82
+            },
+            {
+              "interpretation": "grw",
+              "score": 0.7865
+            },
+            {
+              "interpretation": "bohm",
+              "score": 0.7438
+            },
+            {
+              "interpretation": "rqm",
+              "score": 0.7385
+            },
+            {
+              "interpretation": "qbism",
+              "score": 0.7305
+            },
+            {
+              "interpretation": "copenhagen",
+              "score": 0.694
+            },
+            {
+              "interpretation": "superdeterminism",
+              "score": 0.495
+            }
+          ],
+          "winner": "everett",
+          "winner_score": 0.82,
+          "label": "Balanced Scientific (Occam + Fit + Axioms + Falsifiability)"
+        },
+        "strict_falsifiability_popper": {
+          "weights": {
+            "empirical_fit": 0.25,
+            "occam_parsimony": 0.1,
+            "axiom_preservation": 0.1,
+            "falsifiability": 0.55
+          },
+          "single_world_multiplier": 1.0,
+          "scores": {
+            "everett": 0.5725,
+            "grw": 0.8995,
+            "bohm": 0.6788,
+            "qbism": 0.5085,
+            "rqm": 0.5215,
+            "copenhagen": 0.5595,
+            "superdeterminism": 0.3475
+          },
+          "ranking": [
+            {
+              "interpretation": "grw",
+              "score": 0.8995
+            },
+            {
+              "interpretation": "bohm",
+              "score": 0.6788
+            },
+            {
+              "interpretation": "everett",
+              "score": 0.5725
+            },
+            {
+              "interpretation": "copenhagen",
+              "score": 0.5595
+            },
+            {
+              "interpretation": "rqm",
+              "score": 0.5215
+            },
+            {
+              "interpretation": "qbism",
+              "score": 0.5085
+            },
+            {
+              "interpretation": "superdeterminism",
+              "score": 0.3475
+            }
+          ],
+          "winner": "grw",
+          "winner_score": 0.8995,
+          "label": "Strict Falsifiability (Popperian Empirical Testability)"
+        },
+        "single_world_realism": {
+          "weights": {
+            "empirical_fit": 0.35,
+            "occam_parsimony": 0.15,
+            "axiom_preservation": 0.3,
+            "falsifiability": 0.2
+          },
+          "single_world_multiplier": 0.72,
+          "scores": {
+            "everett": 0.5796,
+            "grw": 0.8125,
+            "bohm": 0.7577,
+            "qbism": 0.7305,
+            "rqm": 0.7405,
+            "copenhagen": 0.702,
+            "superdeterminism": 0.505
+          },
+          "ranking": [
+            {
+              "interpretation": "grw",
+              "score": 0.8125
+            },
+            {
+              "interpretation": "bohm",
+              "score": 0.7577
+            },
+            {
+              "interpretation": "rqm",
+              "score": 0.7405
+            },
+            {
+              "interpretation": "qbism",
+              "score": 0.7305
+            },
+            {
+              "interpretation": "copenhagen",
+              "score": 0.702
+            },
+            {
+              "interpretation": "everett",
+              "score": 0.5796
+            },
+            {
+              "interpretation": "superdeterminism",
+              "score": 0.505
+            }
+          ],
+          "winner": "grw",
+          "winner_score": 0.8125,
+          "label": "Single-World Realism (Penalizes Many-Worlds Branching)"
+        },
+        "epistemic_minimalism": {
+          "weights": {
+            "empirical_fit": 0.35,
+            "occam_parsimony": 0.35,
+            "axiom_preservation": 0.2,
+            "falsifiability": 0.1
+          },
+          "single_world_multiplier": 1.0,
+          "scores": {
+            "everett": 0.895,
+            "grw": 0.7345,
+            "bohm": 0.7468,
+            "qbism": 0.7885,
+            "rqm": 0.7945,
+            "copenhagen": 0.721,
+            "superdeterminism": 0.52
+          },
+          "ranking": [
+            {
+              "interpretation": "everett",
+              "score": 0.895
+            },
+            {
+              "interpretation": "rqm",
+              "score": 0.7945
+            },
+            {
+              "interpretation": "qbism",
+              "score": 0.7885
+            },
+            {
+              "interpretation": "bohm",
+              "score": 0.7468
+            },
+            {
+              "interpretation": "grw",
+              "score": 0.7345
+            },
+            {
+              "interpretation": "copenhagen",
+              "score": 0.721
+            },
+            {
+              "interpretation": "superdeterminism",
+              "score": 0.52
+            }
+          ],
+          "winner": "everett",
+          "winner_score": 0.895,
+          "label": "Epistemic Minimalism (Maximum Parsimony & Fit)"
+        }
+      },
+      "custom": null,
+      "falsifiability_sweep": {
+        "points": [
+          {
+            "falsifiability_weight": 0.0,
+            "everett_score": 0.9625,
+            "grw_score": 0.7331,
+            "bohm_score": 0.7922,
+            "winner": "everett"
+          },
+          {
+            "falsifiability_weight": 0.05,
+            "everett_score": 0.9269,
+            "grw_score": 0.7465,
+            "bohm_score": 0.7801,
+            "winner": "everett"
+          },
+          {
+            "falsifiability_weight": 0.1,
+            "everett_score": 0.8912,
+            "grw_score": 0.7598,
+            "bohm_score": 0.768,
+            "winner": "everett"
+          },
+          {
+            "falsifiability_weight": 0.15,
+            "everett_score": 0.8556,
+            "grw_score": 0.7732,
+            "bohm_score": 0.7559,
+            "winner": "everett"
+          },
+          {
+            "falsifiability_weight": 0.2,
+            "everett_score": 0.82,
+            "grw_score": 0.7865,
+            "bohm_score": 0.7438,
+            "winner": "everett"
+          },
+          {
+            "falsifiability_weight": 0.25,
+            "everett_score": 0.7844,
+            "grw_score": 0.7998,
+            "bohm_score": 0.7316,
+            "winner": "grw"
+          },
+          {
+            "falsifiability_weight": 0.3,
+            "everett_score": 0.7487,
+            "grw_score": 0.8132,
+            "bohm_score": 0.7195,
+            "winner": "grw"
+          },
+          {
+            "falsifiability_weight": 0.35,
+            "everett_score": 0.7131,
+            "grw_score": 0.8265,
+            "bohm_score": 0.7074,
+            "winner": "grw"
+          },
+          {
+            "falsifiability_weight": 0.4,
+            "everett_score": 0.6775,
+            "grw_score": 0.8399,
+            "bohm_score": 0.6953,
+            "winner": "grw"
+          },
+          {
+            "falsifiability_weight": 0.45,
+            "everett_score": 0.6419,
+            "grw_score": 0.8532,
+            "bohm_score": 0.6832,
+            "winner": "grw"
+          },
+          {
+            "falsifiability_weight": 0.5,
+            "everett_score": 0.6062,
+            "grw_score": 0.8666,
+            "bohm_score": 0.6711,
+            "winner": "grw"
+          },
+          {
+            "falsifiability_weight": 0.55,
+            "everett_score": 0.5706,
+            "grw_score": 0.8799,
+            "bohm_score": 0.659,
+            "winner": "grw"
+          },
+          {
+            "falsifiability_weight": 0.6,
+            "everett_score": 0.535,
+            "grw_score": 0.8932,
+            "bohm_score": 0.6469,
+            "winner": "grw"
+          },
+          {
+            "falsifiability_weight": 0.65,
+            "everett_score": 0.4994,
+            "grw_score": 0.9066,
+            "bohm_score": 0.6348,
+            "winner": "grw"
+          },
+          {
+            "falsifiability_weight": 0.7,
+            "everett_score": 0.4638,
+            "grw_score": 0.9199,
+            "bohm_score": 0.6227,
+            "winner": "grw"
+          },
+          {
+            "falsifiability_weight": 0.75,
+            "everett_score": 0.4281,
+            "grw_score": 0.9333,
+            "bohm_score": 0.6105,
+            "winner": "grw"
+          },
+          {
+            "falsifiability_weight": 0.8,
+            "everett_score": 0.3925,
+            "grw_score": 0.9466,
+            "bohm_score": 0.5984,
+            "winner": "grw"
+          }
+        ],
+        "crossover_weight": 0.2342,
+        "below_crossover_winner": "everett",
+        "above_crossover_winner": "grw"
+      }
+    },
+    "summary": {
+      "balanced_winner": "everett",
+      "balanced_winner_score": 0.82,
+      "popper_winner": "grw",
+      "popper_winner_score": 0.8995,
+      "single_world_winner": "grw",
+      "single_world_winner_score": 0.8125,
+      "minimalism_winner": "everett",
+      "minimalism_winner_score": 0.895,
+      "falsifiability_crossover_weight": 0.2342
+    }
+  },
   "bell_axioms": {
     "classical_lhv": {
       "interpretation": "classical_lhv",
@@ -11584,6 +12320,18 @@
       "qutrit_envariance_mse": 9.010180593214958e-08,
       "qutrit_dw_mse": 1.2832699366500941e-07,
       "causal_statement": "Everett passes 3/4 adversarial stress tests: irrational probs converge as O(1/M) (slope=-0.96, M=64 max_err=0.0071); Kelly log-utility recovers Born (MSE=0.00010) and CRRA matches Copenhagen (MSE=0.00018); partial decoherence degrades smoothly (eps=0.1 arbitrage=0.0299); qutrit (d=3) recovers Born under Envariance (MSE=0.00000) and DW (MSE=0.00000). EXPOSED DEPENDENCY: Switching to non-additive maximin utility collapses bets back to 1/2 (MSE_half=0.00224) even with full M=16 Envariance."
+    },
+    "phase7": {
+      "balanced_winner": "everett",
+      "balanced_winner_score": 0.82,
+      "popper_winner": "grw",
+      "popper_winner_score": 0.8995,
+      "single_world_winner": "grw",
+      "single_world_winner_score": 0.8125,
+      "falsifiability_crossover_weight": 0.2342,
+      "superdeterminism_tsirelson_M": 0.41421356237309515,
+      "superdeterminism_fine_tuning_bits": 0.7715533031636123,
+      "causal_statement": "Under balanced_scientific priors (falsifiability=0.20), everett leads (0.8200). Intervening on epistemic prior to increase falsifiability weight above 0.2342 flips the winner to grw (0.8995 under Popperian 0.55). Intervening with single_world_realism selects grw (0.8125). Superdeterminism matches Tsirelson S=2.8284 only by violating Measurement Independence (I) with M=0.4142 (0.77 fine-tuning bits)."
     }
   }
 }

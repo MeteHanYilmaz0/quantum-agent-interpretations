@@ -28,6 +28,7 @@
     <button class="tab-btn" data-tab="phase4">Faz 4 · Çift Yarık &amp; Kuantum Silgisi</button>
     <button class="tab-btn" data-tab="phase5">Faz 5 · Bell / CHSH Arenası</button>
     <button class="tab-btn" data-tab="phase6">Faz 6 · Everett Stres Testi</button>
+    <button class="tab-btn" data-tab="phase7">Faz 7 · Bayesçi / Occam Puanlama</button>
   </nav>
 
   <main class="container">
@@ -290,6 +291,38 @@
           <div class="metrics-strip" id="p6-qutrit-metrics"></div>
           <div class="causal-callout" id="cf-phase6-box"></div>
         </div>
+      </div>
+    </section>
+
+    <!-- PHASE 7 -->
+    <section id="tab-phase7" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>7A · 7-Yorum Bayesçi / Occam Sıralaması</h2>
+          <p class="muted">Epistemik önsel profilini seçerek 7 kuantum yorumunun ampirik uyum, Occam tutumluluğu, aksiyom koruma ve yanlışlanabilirlik puanlarını karşılaştırın.</p>
+          <div class="controls-row">
+            <label for="p7-prior-select">Epistemik Önsel Profili:</label>
+            <select id="p7-prior-select">
+              <option value="balanced_scientific">Balanced Scientific (Occam + Uyum + Aksiyom + Test)</option>
+              <option value="strict_falsifiability_popper">Strict Falsifiability (Popperian Test Edilebilirlik)</option>
+              <option value="single_world_realism">Single-World Realism (Tek-Dünya Gerçekçiliği)</option>
+              <option value="epistemic_minimalism">Epistemic Minimalism (Maksimum Tutumluluk)</option>
+            </select>
+            <button id="btn-run-p7" class="btn-primary">Faz 7 Çalıştır</button>
+          </div>
+          <div class="metrics-strip" id="p7-summary-metrics"></div>
+          <canvas id="canvas-p7-ranking" width="620" height="260"></canvas>
+        </div>
+        <div class="card">
+          <h2>7B · Yanlışlanabilirlik Geçişi &amp; Süperdeterminizm S(M)</h2>
+          <p class="muted">Yanlışlanabilirlik ağırlığı w_f arttıkça GRW'nin Everett'i geçtiği eşik ve Süperdeterminizmin ölçüm bağımlılığı M ile S(M) artışı.</p>
+          <canvas id="canvas-p7-sd" width="620" height="260"></canvas>
+          <div class="causal-callout" id="cf-phase7-box"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>7C · Tam 7-Yorum Bell / CHSH Aksiyom Matrisi (L, S, R, I)</h2>
+        <div id="p7-bell-table"></div>
       </div>
     </section>
   </main>

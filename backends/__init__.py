@@ -4,6 +4,8 @@ from backends.copenhagen import CopenhagenBackend
 from backends.everett import EverettBackend
 from backends.grw import GRWBackend
 from backends.qbism import QBismBackend
+from backends.rqm import RQMBackend
+from backends.superdeterminism import SuperdeterminismBackend
 
 __all__ = [
     "BohmBackend",
@@ -13,4 +15,6 @@ __all__ = [
     "InterpretationBackend",
     "InterpretationCapabilities",
     "QBismBackend",
+    "RQMBackend",
+    "SuperdeterminismBackend",
 ]

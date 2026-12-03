@@ -236,3 +236,32 @@ def run_phase6_counterfactuals(phase6_results: dict[str, Any]) -> dict[str, Any]
             f"(MSE_half={util['maximin_worst_case']['mse_vs_half_interior']:.5f}) even with full M=16 Envariance."
         ),
     }
+
+
+def run_phase7_counterfactuals(phase7_results: dict[str, Any]) -> dict[str, Any]:
+    """Counterfactual prior-sensitivity intervention for Phase 7."""
+    sc = phase7_results["scorecard"]
+    bal = sc["profiles"]["balanced_scientific"]
+    pop = sc["profiles"]["strict_falsifiability_popper"]
+    sw = sc["profiles"]["single_world_realism"]
+    cross = sc["falsifiability_sweep"]["crossover_weight"]
+    tsir = phase7_results["superdeterminism_tsirelson_point"]
+    return {
+        "balanced_winner": bal["winner"],
+        "balanced_winner_score": bal["winner_score"],
+        "popper_winner": pop["winner"],
+        "popper_winner_score": pop["winner_score"],
+        "single_world_winner": sw["winner"],
+        "single_world_winner_score": sw["winner_score"],
+        "falsifiability_crossover_weight": cross,
+        "superdeterminism_tsirelson_M": tsir["measurement_corr"],
+        "superdeterminism_fine_tuning_bits": tsir["fine_tuning_bits"],
+        "causal_statement": (
+            f"Under balanced_scientific priors (falsifiability=0.20), {bal['winner']} leads ({bal['winner_score']:.4f}). "
+            f"Intervening on epistemic prior to increase falsifiability weight above {cross:.4f} flips the winner to "
+            f"{pop['winner']} ({pop['winner_score']:.4f} under Popperian 0.55). "
+            f"Intervening with single_world_realism selects {sw['winner']} ({sw['winner_score']:.4f}). "
+            f"Superdeterminism matches Tsirelson S=2.8284 only by violating Measurement Independence (I) with "
+            f"M={tsir['measurement_corr']:.4f} ({tsir['fine_tuning_bits']:.2f} fine-tuning bits)."
+        ),
+    }
