@@ -265,3 +265,30 @@ def run_phase7_counterfactuals(phase7_results: dict[str, Any]) -> dict[str, Any]
             f"M={tsir['measurement_corr']:.4f} ({tsir['fine_tuning_bits']:.2f} fine-tuning bits)."
         ),
     }
+
+
+def run_phase8_counterfactuals(phase8_results: dict[str, Any]) -> dict[str, Any]:
+    """Counterfactual causal summary for Phase 8 Leggett-Garg and GRW experimental bounds."""
+    lg = phase8_results["leggett_garg"]
+    ex = phase8_results["grw_exclusion"]
+    bu = phase8_results["bayesian_update"]
+    return {
+        "learned_K3": lg["learned_K3"],
+        "learned_tau": lg["learned_tau"],
+        "N_LG_critical": lg["N_LG_critical"],
+        "first_discrete_crossing_N": lg["first_discrete_crossing_N"],
+        "surviving_fraction": ex["surviving_fraction"],
+        "excluded_fraction": ex["excluded_fraction"],
+        "adler_2007_survived": ex["benchmarks"]["adler_2007"]["survived"],
+        "grw_1986_survived": ex["benchmarks"]["grw_1986"]["survived"],
+        "pre_phase8_crossover": bu["pre_phase8_crossover"],
+        "post_phase8_crossover": bu["post_phase8_crossover"],
+        "causal_statement": (
+            f"Differentiable Adam agent discovers Luders bound K3={lg['learned_K3']:.4f} at tau={lg['learned_tau']:.4f} "
+            f"(classical macrorealism <= 1.0). Under GRW collapse (lambda={lg['grw_lambda']}), K3 drops below 1.0 at "
+            f"N_LG={lg['N_LG_critical']:.2f} (discrete N={lg['first_discrete_crossing_N']}). "
+            f"Real-world CSL/GRW exclusion bounds eliminate {100.0 * ex['excluded_fraction']:.1f}% of parameter space "
+            f"(Adler 2007 ruled out; GRW 1986 survives), shifting the Bayesian falsifiability crossover from "
+            f"{bu['pre_phase8_crossover']:.4f} to {bu['post_phase8_crossover']:.4f}."
+        ),
+    }

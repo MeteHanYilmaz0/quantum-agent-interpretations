@@ -3,12 +3,12 @@
 # Kuantum Yorumlarını Ajanlarla Test Etme (Quantum Interpretations Agent Lab)
 
 [![PyTorch complex128](https://img.shields.io/badge/PyTorch-complex128-EE4C2C?logo=pytorch&logoColor=white)](../core/quantum_kernel.py)
-[![Tests 23/23](https://img.shields.io/badge/pytest-23%2F23%20passed-2ea44f)](../tests/)
+[![Tests 38/38](https://img.shields.io/badge/pytest-38%2F38%20passed-2ea44f)](../tests/)
 [![AST Zero-Circularity](https://img.shields.io/badge/AST%20Audit-Zero--Circularity%20PASSED-0ea5e9)](../core/epistemic_boundary.py)
-[![5 Interpretations](https://img.shields.io/badge/Interpretations-5%20Backends-8b5cf6)](../backends/)
+[![7 Interpretations](https://img.shields.io/badge/Interpretations-7%20Backends-8b5cf6)](../backends/)
 [![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4)
 
-**Everett (Çoklu Dünyalar)**, **Kopenhag**, **Bohm Mekaniği (Pilot Dalga)**, **GRW Spontan Çöküş** ve **QBism** yorumlarını; döngüsellikten arındırılmış (*non-circular*), şeffaf (*glass-box*) bir PyTorch `complex128` tensör çekirdeği üzerinde öğrenen ajanlar, sembolik regresyon, spektral pointer-baz hizalaması, Kripke kipli mantık doğrulayıcısı ve karşı-olgusal nedensellik motoruyla karşılaştıran deneysel araştırma platformu.
+**Everett (Çoklu Dünyalar)**, **Kopenhag**, **Bohm Mekaniği (Pilot Dalga)**, **GRW Spontan Çöküş**, **QBism**, **İlişkisel Kuantum Mekaniği (RQM)** ve **Süperdeterminizm** yorumlarını; döngüsellikten arındırılmış (*non-circular*), şeffaf (*glass-box*) bir PyTorch `complex128` tensör çekirdeği üzerinde **Faz 0–8** boyunca öğrenen ajanlar, sembolik regresyon, spektral pointer-baz hizalaması, Kripke/Bell mantık doğrulayıcıları, Bayesçi/Occam model seçimi ve karşı-olgusal nedensellik motoruyla karşılaştıran deneysel araştırma platformu.
 
 > **Hızlı Erişim:**
 > - [Basitleştirilmiş Anlatım (README_SIMPLE.tr.md)](./README_SIMPLE.tr.md) — Herkes için sadeleştirilmiş Türkçe özet
@@ -195,13 +195,30 @@ $$
 
 ---
 
+## Faz 6 – Faz 8 Genişletilmiş Deneyler (Stres Testleri, Bayesçi/Occam & Gerçek Deney Sınırları)
+
+### Faz 6: Everett Born Kuralı Saldırı Testleri (3/4 Geçti)
+- **İrrasyonel Envariance Yakınsaması:** $`O(1/M)`$ hızında yakınsar (log-log eğim `-0.96`, $`M=64`$ maks. hata `0.0071`).
+- **Fayda Değişmezliği ve Açığa Çıkan Bağımlılık:** Kelly log-fayda (`MSE = 0.00010`) ve CRRA (`MSE = 0.00018`) Born kuralını kurtarırken, toplamsal olmayan `maximin_worst_case` tam $`M=16`$ Envariance açıkken bile `1/2` tuzağına çöker (`MSE_half = 0.00224`).
+- **Kısmi Dekoherans & Qutrit** ($`d=3`$, Gleason Rejimi): Pürüzsüz kararlılık ($`\epsilon = 0.1`$ arbitraj `0.0299`); naif `1/3` başarısız olurken (`0.04297`), Zurek Envariance ve Deutsch–Wallace `0.00000` MSE değerine ulaşır.
+
+### Faz 7: 7-Yorum Bell Matrisi ve Bayesçi / Occam Model Seçimi
+- **Tam Bell Aksiyom Matrisi (`L, S, R, I`):** **RQM** (`R` ihlali, gözlemciler arası olgu yapıştırmayı yasaklar) ve **Süperdeterminizm** (`I` ihlali, Tsirelson $`S = 2.8284`$ için $`M = 0.4142`$ / `0.77` bit ince ayar gerektirir) eklendi.
+- **Epistemik Önsel Duyarlılığı:** `balanced_scientific` ($`w_f = 0.20`$) profilinde **Everett** (`0.8200`) öndeyken, `strict_falsifiability_popper` ($`w_f = 0.55`$) profilinde **GRW** (`0.8995`) öne geçer. Analitik geçiş eşiği $`w_f^* = 0.2342`$ olarak bulundu.
+
+### Faz 8: Leggett–Garg Zamansal Makrogerçekçilik ($`K_3`$) ve Gerçek GRW Deney Sınırları
+- **Leggett–Garg** ($`K_3`$): `complex128` üzerindeki türevlenebilir Adam ajanı $`\tau = \pi/3`$ noktasında Lüders sınırı $`K_3^* = 1.5000`$ değerini keşfeder (klasik sınır $`\le 1.0`$). GRW zamansal çöküşü $`N_{\mathrm{LG}} = 5.96`$ (ayrık `N = 6`) eşiğinde `1.0` altına düşer.
+- **Gerçek GRW/CSL Dışlama Haritası:** Majorana X-ray, Vinante Cantilever, LISA Pathfinder ve Fein madde-dalgası sınırlarına göre **Adler 2007** `ELENDİ`, **GRW 1986** `YAŞIYOR` (parametre uzayının `44.85%` bölümü hayatta). Bu güncelleme Bayesçi geçiş eşiğini `0.2342` değerinden `0.2615` düzeyine kaydırır.
+
+---
+
 ## Hızlı Başlangıç (Tekrarlanabilir Çalıştırma)
 
 ```bash
-# 1. Tüm birim ve fiziksel derinlik testlerini çalıştır (23/23)
+# 1. Tüm birim ve fiziksel derinlik testlerini çalıştır (38/38)
 pytest -v
 
-# 2. Faz 0-5 deneylerini, çoklu-tohum istatistiklerini ve summary_report.md çıktısını üret
+# 2. Faz 0-8 deneylerini, çoklu-tohum istatistiklerini ve summary_report.md çıktısını üret
 python run_all.py
 
 # 3. İnteraktif laboratuvar sunucusunu başlat (http://127.0.0.1:8765)

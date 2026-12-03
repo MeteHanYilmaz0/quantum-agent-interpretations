@@ -29,6 +29,7 @@
     <button class="tab-btn" data-tab="phase5">Faz 5 · Bell / CHSH Arenası</button>
     <button class="tab-btn" data-tab="phase6">Faz 6 · Everett Stres Testi</button>
     <button class="tab-btn" data-tab="phase7">Faz 7 · Bayesçi / Occam Puanlama</button>
+    <button class="tab-btn" data-tab="phase8">Faz 8 · Leggett–Garg &amp; GRW Sınırları</button>
   </nav>
 
   <main class="container">
@@ -323,6 +324,32 @@
       <div class="card">
         <h2>7C · Tam 7-Yorum Bell / CHSH Aksiyom Matrisi (L, S, R, I)</h2>
         <div id="p7-bell-table"></div>
+      </div>
+    </section>
+
+    <!-- PHASE 8 -->
+    <section id="tab-phase8" class="tab-panel">
+      <div class="card">
+        <div class="controls-row">
+          <h2>Faz 8 · Leggett–Garg Zamansal Makrogerçekçilik &amp; Gerçek GRW Deney Sınırları</h2>
+          <button id="btn-run-p8" class="btn-primary">Faz 8 Çalıştır</button>
+        </div>
+        <div class="metrics-strip" id="p8-summary-metrics"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>8A · Leggett–Garg K₃(N) ve GRW Çöküş Eşiği</h2>
+          <p class="muted">Klasik makrogerçekçilik sınırı K₃ ≤ 1.0 (kırmızı) ve Lüders sınırı 1.5 (kesikli); GRW N ≥ 6'da sınırı kaybeder.</p>
+          <canvas id="canvas-p8-lg" width="620" height="260"></canvas>
+        </div>
+        <div class="card">
+          <h2>8B · Gerçek GRW/CSL Dışlama Haritası (log₁₀ r_C, log₁₀ λ)</h2>
+          <p class="muted">Majorana X-ray, Vinante Cantilever, LISA Pathfinder ve Fein madde-dalgası sınırları: Adler 2007 ELENDİ, GRW 1986 YAŞIYOR.</p>
+          <canvas id="canvas-p8-grw" width="620" height="260"></canvas>
+        </div>
+      </div>
+      <div class="card">
+        <div class="causal-callout" id="cf-phase8-box"></div>
       </div>
     </section>
   </main>

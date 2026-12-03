@@ -9,12 +9,12 @@
 # Testing Quantum Interpretations with Learning Agents (Quantum Interpretations Agent Lab)
 
 [![PyTorch complex128](https://img.shields.io/badge/PyTorch-complex128-EE4C2C?logo=pytorch&logoColor=white)](./core/quantum_kernel.py)
-[![Tests 23/23](https://img.shields.io/badge/pytest-23%2F23%20passed-2ea44f)](./tests/)
+[![Tests 38/38](https://img.shields.io/badge/pytest-38%2F38%20passed-2ea44f)](./tests/)
 [![AST Zero-Circularity](https://img.shields.io/badge/AST%20Audit-Zero--Circularity%20PASSED-0ea5e9)](./core/epistemic_boundary.py)
-[![5 Interpretations](https://img.shields.io/badge/Interpretations-5%20Backends-8b5cf6)](./backends/)
+[![7 Interpretations](https://img.shields.io/badge/Interpretations-7%20Backends-8b5cf6)](./backends/)
 [![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4)
 
-An experimental research platform that evaluates **Everett (Many-Worlds)**, **Copenhagen**, **Bohmian Mechanics (Pilot-Wave)**, **GRW Spontaneous Collapse**, and **QBism** on a non-circular, glass-box PyTorch `complex128` tensor kernel using learning agents, symbolic regression, spectral pointer-basis alignment, a Kripke modal logic model checker, and a counterfactual causal intervention engine.
+An experimental research platform that evaluates **Everett (Many-Worlds)**, **Copenhagen**, **Bohmian Mechanics (Pilot-Wave)**, **GRW Spontaneous Collapse**, **QBism**, **Relational Quantum Mechanics (RQM)**, and **Superdeterminism** on a non-circular, glass-box PyTorch `complex128` tensor kernel across **Phases 0–8** using learning agents, symbolic regression, spectral pointer-basis alignment, Kripke/Bell modal logic verifiers, Bayesian/Occam model selection, and a counterfactual causal intervention engine.
 
 > **Quick Access:**
 > - [Plain-Language Guide (README_SIMPLE.md)](./README_SIMPLE.md) — Intuition-first overview for everyone
@@ -201,13 +201,30 @@ $$
 
 ---
 
+## Phase 6 – Phase 8 Extended Experiments (Stress Tests, Bayesian/Occam & Real-World Bounds)
+
+### Phase 6: Everett Born Rule Adversarial Stress Tests (3/4 Passed)
+- **Irrational Envariance Convergence:** Converges as $`O(1/M)`$ (log-log slope `-0.96`, $`M=64`$ max error `0.0071`).
+- **Utility Invariance & Exposed Dependency:** Kelly log-utility (`MSE = 0.00010`) and CRRA (`MSE = 0.00018`) recover the Born rule, whereas non-additive `maximin_worst_case` collapses to the `1/2` trap (`MSE_half = 0.00224`) even with full $`M=16`$ Envariance.
+- **Partial Decoherence & Qutrit** ($`d=3`$, Gleason Regime): Smooth stability ($`\epsilon = 0.1`$ arbitrage `0.0299`); naive `1/3` fails (`0.04297`), while Zurek Envariance and Deutsch–Wallace achieve `0.00000` MSE.
+
+### Phase 7: 7-Interpretation Bell Matrix & Bayesian / Occam Model Selection
+- **Complete Bell Axiom Matrix (`L, S, R, I`):** Adds **RQM** (drops `R`, forbids inter-agent fact pasting) and **Superdeterminism** (drops `I`, requires $`M = 0.4142`$ / `0.77` fine-tuning bits for Tsirelson $`S = 2.8284`$).
+- **Epistemic Prior Sensitivity:** Under `balanced_scientific` ($`w_f = 0.20`$), **Everett** leads (`0.8200`) ahead of GRW (`0.7865`) and Bohm (`0.7438`). Under `strict_falsifiability_popper` ($`w_f = 0.55`$), **GRW** leads (`0.8995`). The analytical falsifiability crossover threshold is $`w_f^* = 0.2342`$.
+
+### Phase 8: Leggett–Garg Temporal Macrorealism ($`K_3`$) & Real-World GRW Exclusion Bounds
+- **Leggett–Garg** ($`K_3`$): Differentiable Adam agent on `complex128` discovers the Lüders bound $`K_3^* = 1.5000`$ at $`\tau = \pi/3`$ (classical macrorealism $`\le 1.0`$). GRW temporal collapse drops below `1.0` at $`N_{\mathrm{LG}} = 5.96`$ (discrete `N = 6`).
+- **Real-World GRW/CSL Exclusion Map:** Evaluates Majorana X-ray, Vinante cantilever, LISA Pathfinder, and Fein matter-wave bounds: **Adler 2007** is `EXCLUDED`, while **GRW 1986** `SURVIVES` (`44.85%` parameter space survives), shifting the Bayesian falsifiability crossover upward from `0.2342` to `0.2615`.
+
+---
+
 ## Quick Start (Reproducible Execution)
 
 ```bash
-# 1. Run all unit and physical-depth tests (23/23)
+# 1. Run all unit and physical-depth tests (38/38)
 pytest -v
 
-# 2. Execute Phase 0-5 experiments, multi-seed stats, and regenerate summary_report.md
+# 2. Execute Phase 0-8 experiments, multi-seed stats, and regenerate summary_report.md
 python run_all.py
 
 # 3. Launch the interactive lab server (http://127.0.0.1:8765)
@@ -219,7 +236,7 @@ python video_3d/render_video.py
 ```
 
 - **Offline Lab:** Open [`lab_ui/index.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/lab_ui/) directly in any browser without starting a server (powered by `lab_ui/data/results_bundle.js`).
-- **Presentation Slides:** Open [`slides/index.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) (English) or [`slides/index_tr.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/index_tr.html) (Türkçe) in your browser for the 18-slide visual walkthrough.
+- **Presentation Slides:** Open [`slides/index.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/) (English) or [`slides/index_tr.html`](https://metehanyilmaz0.github.io/quantum-agent-interpretations/slides/index_tr.html) (Türkçe) in your browser for the 21-slide visual walkthrough.
 
 ---
 

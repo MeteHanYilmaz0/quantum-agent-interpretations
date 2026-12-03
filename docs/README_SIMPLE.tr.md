@@ -4,7 +4,7 @@
 
 > *"Bir şeyi basit anlatamıyorsan, tam anlamamışsın demektir."* — Albert Einstein
 
-Kuantum fiziği genelde karmaşık denklemlerin ve felsefi tartışmaların arkasına saklanır. Bu rehberde tek bir matematik önkoşulu olmadan, günlük hayattan benzetmelerle **bu projenin ne yaptığını, 5 büyük kuantum yorumunun ne dediğini ve bilgisayar ortamında yaptığımız 5 deneyden çıkan gerçek sonuçları** adım adım göreceksin.
+Kuantum fiziği genelde karmaşık denklemlerin ve felsefi tartışmaların arkasına saklanır. Bu rehberde tek bir matematik önkoşulu olmadan, günlük hayattan benzetmelerle **bu projenin ne yaptığını, 7 büyük kuantum yorumunun ne dediğini ve bilgisayar ortamında yaptığımız 8 deneyden (Faz 0–8) çıkan gerçek sonuçları** adım adım göreceksin.
 
 ---
 
@@ -143,6 +143,8 @@ Bu proje sadece soyut bir fizik merakı değildir; gerçek dünyada somut faydal
 | **Bohm Yörüngesi** | Görünmez bir pilot dalganın yönlendirdiği parçacığın, diğer yollarla hiç kesişmeden izlediği gerçek rota. | Faz 4 |
 | **Bell / CHSH Testi** | Evrenin klasik kurallarla (%75 / `S = 2`) mı yoksa kuantum dolanıklığıyla (%85.4 / `S = 2.8284`) mı işlediğini ölçen oyun. | Faz 5 |
 | **Tsirelson Sınırı** | Kuantum fiziğinin Bell oyununda ulaşabileceği en yüksek teorik skor ($`2\sqrt{2} \approx 2.8284`$). | Faz 5 |
+| **Bayesçi / Occam Puanlama** | RQM ve Süperdeterminizm dahil 7 yorumu sadelik ve test edilebilirlik açısından kıyaslar: $`w_f^* = 0.2342`$ altında Everett, üstünde GRW öne geçer. | Faz 6–7 |
+| **Leggett–Garg & GRW Sınırları** | Zamansal korelasyonu ($`K_3 = 1.5`$) ve gerçek deney sınırlarını test eder: Adler 2007 elenirken GRW 1986 yaşar (`%44.85` uzay), eşik `0.2615` olur. | Faz 8 |
 
 ---
 

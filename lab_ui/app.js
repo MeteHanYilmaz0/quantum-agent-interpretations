@@ -1210,4 +1210,111 @@
   }
 
   renderPhase7();
+
+  // ===== PHASE 8 =====
+  const p8RunBtn = document.getElementById("btn-run-p8");
+  if (p8RunBtn) {
+    p8RunBtn.addEventListener("click", async () => {
+      p8RunBtn.disabled = true;
+      p8RunBtn.textContent = "Hesaplanıyor...";
+      try {
+        const res = await fetch("/api/run/phase8", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ lam: 0.05, seed: 42 }),
+        });
+        if (res.ok) {
+          DATA.phase8 = await res.json();
+          renderPhase8();
+        }
+      } catch (err) {
+        console.warn("Phase 8 live run failed:", err);
+      } finally {
+        p8RunBtn.disabled = false;
+        p8RunBtn.textContent = "Faz 8 Çalıştır";
+      }
+    });
+  }
+
+  function renderPhase8() {
+    const p8 = DATA && DATA.phase8;
+    if (!p8 || !p8.leggett_garg) return;
+    const lg = p8.leggett_garg;
+    const ex = p8.grw_exclusion;
+    const bu = p8.bayesian_update;
+
+    const sumEl = document.getElementById("p8-summary-metrics");
+    if (sumEl) {
+      sumEl.innerHTML =
+        `<div class="metric-badge">K₃*: <strong class="ok">${lg.learned_K3.toFixed(4)}</strong> (Lüders 1.50)</div>` +
+        `<div class="metric-badge">N_LG Eşiği: <strong>${lg.N_LG_critical.toFixed(2)}</strong> (N=${lg.first_discrete_crossing_N})</div>` +
+        `<div class="metric-badge">GRW Hayatta Kalan Uzay: <strong>${(100 * ex.surviving_fraction).toFixed(2)}%</strong></div>` +
+        `<div class="metric-badge">Geçiş Eşiği w_f*: <strong>${bu.pre_phase8_crossover.toFixed(4)} → ${bu.post_phase8_crossover.toFixed(4)}</strong></div>`;
+    }
+
+    // 8A: Leggett-Garg K3_grw(N)
+    const cLg = document.getElementById("canvas-p8-lg").getContext("2d");
+    const wL = 620, hL = 260, padL = { l: 46, r: 20, t: 20, b: 36 };
+    cLg.clearRect(0, 0, wL, hL);
+    const yFromK3 = (k3) => padL.t + (1 - Math.max(0, Math.min(1.6, k3)) / 1.6) * (hL - padL.t - padL.b);
+    // Classical bound K3 = 1.0
+    cLg.strokeStyle = "#fb7185"; cLg.lineWidth = 1.6; cLg.setLineDash([5, 4]);
+    cLg.beginPath(); cLg.moveTo(padL.l, yFromK3(1.0)); cLg.lineTo(wL - padL.r, yFromK3(1.0)); cLg.stroke();
+    // Luders bound K3 = 1.5
+    cLg.strokeStyle = "#4ade80";
+    cLg.beginPath(); cLg.moveTo(padL.l, yFromK3(1.5)); cLg.lineTo(wL - padL.r, yFromK3(1.5)); cLg.stroke();
+    cLg.setLineDash([]);
+    // GRW decay curve
+    cLg.strokeStyle = "#60a5fa"; cLg.lineWidth = 2.4; cLg.beginPath();
+    (lg.grw_n_sweep || []).forEach((pt, i) => {
+      const x = padL.l + ((pt.N - 1) / 19) * (wL - padL.l - padL.r);
+      const y = yFromK3(pt.K3_grw);
+      if (i === 0) cLg.moveTo(x, y); else cLg.lineTo(x, y);
+    });
+    cLg.stroke();
+    cLg.fillStyle = "#98a6cf"; cLg.font = "11px sans-serif";
+    cLg.fillText("N=1..20 | K₃ <= 1.0 Klasik (kırmızı) | Lüders 1.5 (yeşil) | N_LG = " + lg.N_LG_critical.toFixed(2), padL.l, hL - 10);
+
+    // 8B: GRW Exclusion Map
+    const cGrw = document.getElementById("canvas-p8-grw").getContext("2d");
+    const wG = 620, hG = 260, padG = { l: 46, r: 20, t: 20, b: 36 };
+    cGrw.clearRect(0, 0, wG, hG);
+    const xFromRc = (lrc) => padG.l + ((lrc + 8.0) / 4.0) * (wG - padG.l - padG.r);
+    const yFromLam = (llam) => padG.t + (1 - (llam + 19.0) / 14.0) * (hG - padG.t - padG.b);
+    const curves = ex.boundary_curves || [];
+    const boundMeta = [
+      ["xray_majorana", "#fb7185"],
+      ["cantilever_vinante", "#f59e0b"],
+      ["lisa_pathfinder", "#a78bfa"],
+      ["matter_wave_fein", "#38bdf8"],
+      ["theoretical_macro_lower", "#94a3b8"],
+    ];
+    boundMeta.forEach(([key, color]) => {
+      cGrw.strokeStyle = color; cGrw.lineWidth = 2.0; cGrw.beginPath();
+      curves.forEach((pt, i) => {
+        const x = xFromRc(pt.log_rc);
+        const y = yFromLam(Math.max(-19.0, Math.min(-5.0, pt[key])));
+        if (i === 0) cGrw.moveTo(x, y); else cGrw.lineTo(x, y);
+      });
+      cGrw.stroke();
+    });
+    // Benchmark markers
+    const drawMarker = (lrc, llam, color, label) => {
+      const x = xFromRc(lrc), y = yFromLam(llam);
+      cGrw.fillStyle = color;
+      cGrw.beginPath(); cGrw.arc(x, y, 5, 0, 2 * Math.PI); cGrw.fill();
+      cGrw.font = "11px sans-serif";
+      cGrw.fillText(label, x + 8, y + 4);
+    };
+    drawMarker(-7.0, -8.0, "#fb7185", "Adler 2007 (ELENDİ)");
+    drawMarker(-7.0, -16.0, "#4ade80", "GRW 1986 (YAŞIYOR)");
+    cGrw.fillStyle = "#98a6cf"; cGrw.font = "11px sans-serif";
+    cGrw.fillText("log₁₀(r_C) ∈ [-8, -4] | log₁₀(λ) ∈ [-19, -5]", padG.l, hG - 10);
+
+    if (DATA.counterfactuals && DATA.counterfactuals.phase8) {
+      document.getElementById("cf-phase8-box").textContent = DATA.counterfactuals.phase8.causal_statement;
+    }
+  }
+
+  renderPhase8();
 })();

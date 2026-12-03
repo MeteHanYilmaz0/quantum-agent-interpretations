@@ -232,6 +232,15 @@ class LabRequestHandler(BaseHTTPRequestHandler):
                 self._send_json(200, res)
                 return
 
+            if path == "/api/run/phase8":
+                from experiments.phase8_leggett_garg_grw_bounds import run_phase8_custom
+
+                lam = float(body.get("lam", 0.05))
+                seed = int(body.get("seed", 42))
+                res = run_phase8_custom(lam=lam, seed=seed)
+                self._send_json(200, res)
+                return
+
             self._send_json(404, {"error": f"Unknown API endpoint: {path}"})
         except Exception as exc:
             self._send_json(500, {"error": str(exc)})

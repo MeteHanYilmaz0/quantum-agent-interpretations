@@ -21,23 +21,23 @@
           <div class="slide-body">
             <div class="cover-layout">
               <div>
-                <div class="slide-kicker">SCIENTIFIC AGENT LAB · 5 INTERPRETATIONS · 6 PHASES</div>
+                <div class="slide-kicker">SCIENTIFIC AGENT LAB · 7 INTERPRETATIONS · 9 PHASES</div>
                 <h1 class="cover-title">Testing Quantum Interpretations with Agents</h1>
                 <p class="cover-desc">
-                  Same quantum equations, 5 different stories of reality. Which interpretation sacrifices which axiom under which condition? <strong>Glass-Box</strong> verification with AI agents, Kripke modal logic, and counterfactual simulations.
+                  Same quantum equations, 7 different stories of reality. Which interpretation sacrifices which axiom under which condition? <strong>Glass-Box</strong> verification with AI agents, Kripke modal logic, Bayesian/Occam scoring, and counterfactual simulations.
                 </p>
                 <div class="metric-row">
                   <div class="metric-box">
                     <div class="metric-label">Interpretations</div>
-                    <div class="metric-val">5 Theories</div>
+                    <div class="metric-val">7 Theories</div>
                   </div>
                   <div class="metric-box">
                     <div class="metric-label">Experimental Phases</div>
-                    <div class="metric-val">Phase 0 – 5</div>
+                    <div class="metric-val">Phase 0 – 8</div>
                   </div>
                   <div class="metric-box">
                     <div class="metric-label">Test Suite</div>
-                    <div class="metric-val" style="color: var(--accent-emerald);">23 / 23</div>
+                    <div class="metric-val" style="color: var(--accent-emerald);">38 / 38</div>
                   </div>
                   <div class="metric-box">
                     <div class="metric-label">AST Audit</div>
@@ -1122,8 +1122,107 @@
           </div>
         </section>
 
-        <!-- ==================== SLIDE 18: REAL BENEFITS & LIVE LAB ==================== -->
-        <section class="slide" data-notes="In this final slide, I share the 4 concrete scientific and educational benefits of the project and how you can explore it yourself—via the interactive web lab (lab_server.py), the 6-chapter 3D animations in video_3d/, or the full reproducible codebase and 23/23 test suite. Thank you for listening!">
+        <!-- ==================== SLIDE 18: PHASE 6 EVERETT STRESS TEST ==================== -->
+        <section class="slide" data-notes="Phase 6 stress-tests Everett's Born rule derivation against 4 adversarial attacks: irrational amplitudes, non-additive utility functions, partial decoherence overlap, and 3-outcome qutrits (Gleason regime). Everett passes 3/4, but maximin utility exposes a hidden dependence on additive risk neutrality.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">PHASE 6 · ADVERSARIAL STRESS TESTS</div>
+              <h2 class="slide-title">Everett Born Rule Under Attack (3/4 Passed)</h2>
+            </div>
+            <div class="slide-subtitle">Irrational O(1/M), Kelly/CRRA, Partial Decoherence &amp; Qutrit d=3</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card card-accent-emerald">
+                <div class="card-title">3 Passed Stress Tests</div>
+                <ul class="card-list" style="gap: 8px;">
+                  <li><strong>Irrational Envariance:</strong> Converges as <span class="math"><em>O</em>(1/<em>M</em>)</span> (slope <code>-0.96</code>, M=64 max err <code>0.0071</code>).</li>
+                  <li><strong>Utility Invariance:</strong> Kelly log-utility (MSE <code>0.00010</code>) &amp; CRRA (<code>0.00018</code>) both recover Born.</li>
+                  <li><strong>Partial Decoherence:</strong> Smooth stability (<span class="math"><em>ε</em> = 0.1</span> arbitrage <code>0.0299</code>).</li>
+                  <li><strong>Qutrit (d=3, Gleason):</strong> Naive <code>1/3</code> fails (<code>0.04297</code>); Envariance &amp; DW hit <code>0.00000</code> MSE.</li>
+                </ul>
+              </div>
+              <div class="card card-accent-rose">
+                <div class="card-title">1 Exposed Dependency: Maximin Utility</div>
+                <ul class="card-list" style="gap: 10px;">
+                  <li><strong>The Attack:</strong> Replace expected utility with non-additive <code>maximin_worst_case</code>.</li>
+                  <li><strong>Result:</strong> Even with full <span class="math"><em>M</em> = 16</span> Envariance, the agent collapses back to the <code>1/2</code> trap (<code>MSE_half = 0.00224</code>, <code>MSE_Born = 0.09194</code>).</li>
+                  <li><strong>Lesson:</strong> Everettian Born derivation requires additive/diachronic decision axioms.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 19: PHASE 7 BAYESIAN / OCCAM COMPARATOR ==================== -->
+        <section class="slide" data-notes="Phase 7 adds Superdeterminism (violating Measurement Independence I) and Relational Quantum Mechanics (RQM, violating observer-independent Realism R) to complete the 7-interpretation Bell matrix, then runs a transparent Bayesian/Occam model comparison across 4 epistemic prior profiles.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">PHASE 7 · 7-INTERPRETATION MATRIX &amp; MODEL SELECTION</div>
+              <h2 class="slide-title">Bayesian / Occam Prior Sensitivity</h2>
+            </div>
+            <div class="slide-subtitle">Completing L, S, R, I &amp; Discovering the Falsifiability Crossover</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card card-accent-violet">
+                <div class="card-title">Complete Bell Axiom Matrix (L, S, R, I)</div>
+                <ul class="card-list" style="gap: 8px;">
+                  <li><strong>Bohm:</strong> Drops <code>L</code> (nonlocal pilot wave)</li>
+                  <li><strong>Everett:</strong> Drops <code>S</code> (many-worlds branching)</li>
+                  <li><strong>Copenhagen / QBism / RQM:</strong> Drop <code>R</code> (no observer-independent facts)</li>
+                  <li><strong>Superdeterminism:</strong> Drops <code>I</code> (<span class="math"><em>M</em> = 0.4142</span>, <code>0.77</code> fine-tuning bits)</li>
+                  <li><strong>GRW:</strong> Macro collapse suppresses <span class="math"><em>S</em> ≤ 2</span> at <span class="math"><em>N</em><sub>Bell</sub> = 6.93</span></li>
+                </ul>
+              </div>
+              <div class="card card-accent-cyan">
+                <div class="card-title">Epistemic Prior Crossover (<span class="math"><em>w<sub>f</sub></em><sup>*</sup> = 0.2342</span>)</div>
+                <ul class="card-list" style="gap: 8px;">
+                  <li><strong>Balanced Scientific (w<sub>f</sub>=0.20):</strong> 1. <strong>Everett</strong> (<code>0.8200</code>), 2. GRW (<code>0.7865</code>), 3. Bohm (<code>0.7438</code>).</li>
+                  <li><strong>Strict Falsifiability (Popper, w<sub>f</sub>=0.55):</strong> 1. <strong>GRW</strong> (<code>0.8995</code>), 2. Bohm (<code>0.6788</code>).</li>
+                  <li><strong>Single-World Realism:</strong> 1. <strong>GRW</strong> (<code>0.8125</code>), 2. Bohm (<code>0.7577</code>).</li>
+                  <li><strong>Takeaway:</strong> Below <code>23.4%</code> falsifiability weight, Everett wins on Occam parsimony; above it, GRW wins on testability.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 20: PHASE 8 LEGGETT-GARG & GRW BOUNDS ==================== -->
+        <section class="slide" data-notes="Phase 8 tests temporal macrorealism via Leggett-Garg K3 on PyTorch complex128 and maps real-world experimental bounds on GRW/CSL collapse parameters (Majorana X-ray, Vinante cantilever, LISA Pathfinder, Fein matter-wave).">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">PHASE 8 · TEMPORAL MACROREALISM &amp; REAL-WORLD BOUNDS</div>
+              <h2 class="slide-title">Leggett–Garg K₃ &amp; Experimental GRW Exclusion</h2>
+            </div>
+            <div class="slide-subtitle">Does GRW survive real laboratory constraints?</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card card-accent-cyan">
+                <div class="card-title">8A · Leggett–Garg Temporal Bound (K₃)</div>
+                <ul class="card-list" style="gap: 8px;">
+                  <li><strong>Adam Agent Discovery:</strong> Learns Lüders bound <span class="math"><em>K</em><sub>3</sub><sup>*</sup> = 1.5000</span> at <span class="math"><em>τ</em> = π/3</span> (classical macrorealism ≤ <code>1.0</code>).</li>
+                  <li><strong>GRW Temporal Collapse:</strong> Crosses below <code>1.0</code> at <span class="math"><em>N</em><sub>LG</sub> = 5.96</span> (first discrete crossing at <code>N = 6</code>).</li>
+                </ul>
+              </div>
+              <div class="card card-accent-emerald">
+                <div class="card-title">8B · Real-World GRW/CSL Exclusion Map</div>
+                <ul class="card-list" style="gap: 8px;">
+                  <li><strong>4 Experimental Bounds:</strong> Majorana X-ray, Vinante cantilever, LISA Pathfinder, Fein matter-wave.</li>
+                  <li><strong>Benchmarks:</strong> <strong>Adler 2007</strong> is <code>EXCLUDED</code>; <strong>GRW 1986</strong> <code>SURVIVES</code> (<code>44.85%</code> parameter space survives).</li>
+                  <li><strong>Bayesian Update:</strong> Exclusion penalty shifts the falsifiability crossover upward: <span class="math"><em>w<sub>f</sub></em><sup>*</sup>: 0.2342 → 0.2615</span>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 21: REAL BENEFITS & LIVE LAB ==================== -->
+        <section class="slide" data-notes="In this final slide, I share the 4 concrete scientific and educational benefits of the project and how you can explore it yourself—via the interactive web lab (lab_server.py), the 3D animations in video_3d/, or the full reproducible codebase and 38/38 test suite. Thank you for listening!">
           <header class="slide-header">
             <div>
               <div class="slide-kicker">CONCLUSION &amp; LIVE EXPLORATION</div>
@@ -1138,18 +1237,18 @@
                 <div class="card-title">4 Concrete Scientific &amp; Educational Benefits</div>
                 <ul class="card-list" style="gap: 8px;">
                   <li><strong>1. Intuitive Education:</strong> Turns abstract interpretation debates into visual trajectories and live sliders.</li>
-                  <li><strong>2. Formal Comparison:</strong> Clarifies each theory's exact axiom cost via Kripke logic and Bell matrices.</li>
+                  <li><strong>2. Formal Comparison:</strong> Clarifies each theory's exact axiom cost via Kripke logic, Bell matrices, and Bayesian scoring.</li>
                   <li><strong>3. Zero-Circularity:</strong> AST auditing ensures AI agents genuinely discover physics without shortcuts.</li>
-                  <li><strong>4. Reproducible Science:</strong> Fixed seeds, 95% confidence intervals, and 23/23 tests provide transparent proof.</li>
+                  <li><strong>4. Reproducible Science:</strong> Fixed seeds, 95% confidence intervals, and 38/38 tests provide transparent proof.</li>
                 </ul>
               </div>
 
               <div class="card card-accent-emerald">
                 <div class="card-title">Explore It Yourself</div>
                 <ul class="card-list" style="gap: 10px;">
-                  <li><strong>Interactive Web Lab:</strong><br>Run <code>python lab_server.py</code> to play with decoherence, cut, and Bell sliders live.</li>
-                  <li><strong>3D Cinematic Visualization:</strong><br>Explore the 6-chapter 3D rendered frames and animations under <code>video_3d/</code>.</li>
-                  <li><strong>Automated Report &amp; Tests:</strong><br>Verify every number with <code>pytest</code> (23/23) and <code>reports/summary_report.md</code>.</li>
+                  <li><strong>Interactive Web Lab:</strong><br>Run <code>python lab_server.py</code> to explore Phases 1–8 live in your browser.</li>
+                  <li><strong>3D Cinematic Visualization:</strong><br>Explore the 3D rendered frames and animations under <code>video_3d/</code>.</li>
+                  <li><strong>Automated Report &amp; Tests:</strong><br>Verify every number with <code>pytest</code> (38/38) and <code>reports/summary_report.md</code>.</li>
                   <li><strong>GitHub Repository:</strong><br><code>quantum-agent-interpretations</code></li>
                 </ul>
               </div>
@@ -1164,7 +1263,7 @@
         <div class="hud-group">
           <button type="button" class="hud-btn" id="prevBtn" title="Previous (Left Arrow)">← Prev</button>
           <button type="button" class="hud-btn" id="nextBtn" title="Next (Right Arrow / Space)">Next →</button>
-          <span class="hud-counter" id="slideCounter">1 / 18</span>
+          <span class="hud-counter" id="slideCounter">1 / 21</span>
         </div>
         <div class="hud-group">
           <button type="button" class="hud-btn" id="gridBtn" title="Grid View (G)">Grid [G]</button>
@@ -1187,7 +1286,7 @@
   <!-- Grid Overview Modal -->
   <div class="grid-modal" id="gridModal" aria-label="All Slides">
     <div class="grid-modal-header">
-      <h2 style="font-size: 18px; color: var(--accent-cyan); font-family: var(--font-mono);">ALL SLIDES (1 – 18)</h2>
+      <h2 style="font-size: 18px; color: var(--accent-cyan); font-family: var(--font-mono);">ALL SLIDES (1 – 21)</h2>
       <button type="button" class="hud-btn" id="closeGridBtn">Close [G / Esc]</button>
     </div>
     <div class="grid-modal-items" id="gridItems"></div>

@@ -21,23 +21,23 @@
           <div class="slide-body">
             <div class="cover-layout">
               <div>
-                <div class="slide-kicker">BİLİMSEL AJAN LABORATUVARI · 5 YORUM · 6 FAZ</div>
+                <div class="slide-kicker">BİLİMSEL AJAN LABORATUVARI · 7 YORUM · 9 FAZ</div>
                 <h1 class="cover-title">Kuantum Yorumlarını Ajanlarla Test Etmek</h1>
                 <p class="cover-desc">
-                  Aynı kuantum denklemleri, 5 farklı gerçeklik hikayesi. Hangi yorum hangi koşulda hangi aksiyomu feda eder? Yapay zeka ajanları, Kripke mantığı ve karşı-olgusal simülasyonlarla <strong>Cam Kutu (Glass-Box)</strong> doğrulama.
+                  Aynı kuantum denklemleri, 7 farklı gerçeklik hikayesi. Hangi yorum hangi koşulda hangi aksiyomu feda eder? Yapay zeka ajanları, Kripke mantığı, Bayesçi/Occam puanlama ve karşı-olgusal simülasyonlarla <strong>Cam Kutu (Glass-Box)</strong> doğrulama.
                 </p>
                 <div class="metric-row">
                   <div class="metric-box">
                     <div class="metric-label">Yorum Sayısı</div>
-                    <div class="metric-val">5 Yorum</div>
+                    <div class="metric-val">7 Yorum</div>
                   </div>
                   <div class="metric-box">
                     <div class="metric-label">Deneysel Faz</div>
-                    <div class="metric-val">Faz 0 – 5</div>
+                    <div class="metric-val">Faz 0 – 8</div>
                   </div>
                   <div class="metric-box">
                     <div class="metric-label">Test Paketi</div>
-                    <div class="metric-val" style="color: var(--accent-emerald);">23 / 23</div>
+                    <div class="metric-val" style="color: var(--accent-emerald);">38 / 38</div>
                   </div>
                   <div class="metric-box">
                     <div class="metric-label">AST Denetimi</div>
@@ -1142,8 +1142,107 @@
           </div>
         </section>
 
-        <!-- ==================== SLIDE 18: PROJENİN GERÇEK FAYDASI & CANLI KEŞİF ==================== -->
-        <section class="slide" data-notes="Son slaytta projenin gerçek dünyadaki 4 somut faydasını ve kendiniz nasıl keşfedebileceğinizi paylaşıyorum. İster lab_server.py ile interaktif web laboratuvarını başlatın, ister video_3d ile sinematik animasyonları izleyin, ister GitHub üzerinden tüm kodu ve 23/23 testi çalıştırın. Dinlediğiniz için teşekkürler!">
+        <!-- ==================== SLIDE 18: FAZ 6 EVERETT STRES TESTİ ==================== -->
+        <section class="slide" data-notes="Faz 6'da Everett'in Born kuralı türetimini 4 zorlu saldırı testine soktuk: irrasyonel genlikler, toplamsal olmayan fayda fonksiyonları, kısmi dekoherans örtüşmesi ve 3 sonuçlu qutrit (Gleason rejimi). Everett 3/4 testi geçti ancak maximin faydası gizli bir bağımlılığı açığa çıkardı.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">FAZ 6 · SALDIRI VE STRES TESTLERİ</div>
+              <h2 class="slide-title">Everett Born Kuralı Saldırı Altında (3/4 Geçti)</h2>
+            </div>
+            <div class="slide-subtitle">İrrasyonel O(1/M), Kelly/CRRA, Kısmi Dekoherans &amp; Qutrit d=3</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card card-accent-emerald">
+                <div class="card-title">Geçilen 3 Stres Testi</div>
+                <ul class="card-list" style="gap: 8px;">
+                  <li><strong>İrrasyonel Envariance:</strong> <span class="math"><em>O</em>(1/<em>M</em>)</span> hızında yakınsar (eğim <code>-0.96</code>, M=64 maks. hata <code>0.0071</code>).</li>
+                  <li><strong>Fayda Değişmezliği:</strong> Kelly log-fayda (MSE <code>0.00010</code>) &amp; CRRA (<code>0.00018</code>) Born'a yakınsar.</li>
+                  <li><strong>Kısmi Dekoherans:</strong> Pürüzsüz kararlılık (<span class="math"><em>ε</em> = 0.1</span> arbitraj <code>0.0299</code>).</li>
+                  <li><strong>Qutrit (d=3, Gleason):</strong> Naif <code>1/3</code> başarısız (<code>0.04297</code>); Envariance &amp; DW <code>0.00000</code> MSE.</li>
+                </ul>
+              </div>
+              <div class="card card-accent-rose">
+                <div class="card-title">Açığa Çıkan 1 Bağımlılık: Maximin Fayda</div>
+                <ul class="card-list" style="gap: 10px;">
+                  <li><strong>Saldırı:</strong> Beklenen faydayı toplamsal olmayan <code>maximin_worst_case</code> ile değiştirin.</li>
+                  <li><strong>Sonuç:</strong> Tam <span class="math"><em>M</em> = 16</span> Envariance açıkken bile ajan <code>1/2</code> tuzağına çöker (<code>MSE_half = 0.00224</code>, <code>MSE_Born = 0.09194</code>).</li>
+                  <li><strong>Ders:</strong> Everettçi Born türetimi toplamsal/diyakronik karar aksiyomlarına dayanır.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 19: FAZ 7 BAYESÇİ / OCCAM PUANLAMA ==================== -->
+        <section class="slide" data-notes="Faz 7'de Süperdeterminizm (Ölçüm Bağımsızlığı I ihlali) ve İlişkisel Kuantum Mekaniği (RQM, mutlak gerçeklik R ihlali) eklenerek 7 yorumlu Bell matrisi tamamlandı ve 4 epistemik önsel profili üzerinde Bayesçi/Occam kıyaslaması yapıldı.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">FAZ 7 · 7-YORUM MATRİSİ VE MODEL SEÇİMİ</div>
+              <h2 class="slide-title">Bayesçi / Occam Önsel Duyarlılığı</h2>
+            </div>
+            <div class="slide-subtitle">L, S, R, I Tamamlanması &amp; Yanlışlanabilirlik Geçiş Eşiği</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card card-accent-violet">
+                <div class="card-title">Tam Bell Aksiyom Matrisi (L, S, R, I)</div>
+                <ul class="card-list" style="gap: 8px;">
+                  <li><strong>Bohm:</strong> <code>L</code> aksiyomunu feda eder (yerel-olmayan pilot dalga)</li>
+                  <li><strong>Everett:</strong> <code>S</code> aksiyomunu feda eder (çoklu-dünya dallanması)</li>
+                  <li><strong>Kopenhag / QBism / RQM:</strong> <code>R</code> aksiyomunu feda eder (gözlemci-bağımlı olgular)</li>
+                  <li><strong>Süperdeterminizm:</strong> <code>I</code> ihlali (<span class="math"><em>M</em> = 0.4142</span>, <code>0.77</code> bit ince ayar)</li>
+                  <li><strong>GRW:</strong> Makro çöküş <span class="math"><em>N</em><sub>Bell</sub> = 6.93</span> eşiğinde <span class="math"><em>S</em> ≤ 2</span> verir</li>
+                </ul>
+              </div>
+              <div class="card card-accent-cyan">
+                <div class="card-title">Epistemik Geçiş Eşiği (<span class="math"><em>w<sub>f</sub></em><sup>*</sup> = 0.2342</span>)</div>
+                <ul class="card-list" style="gap: 8px;">
+                  <li><strong>Balanced Scientific (w<sub>f</sub>=0.20):</strong> 1. <strong>Everett</strong> (<code>0.8200</code>), 2. GRW (<code>0.7865</code>), 3. Bohm (<code>0.7438</code>).</li>
+                  <li><strong>Popperian Yanlışlanabilirlik (w<sub>f</sub>=0.55):</strong> 1. <strong>GRW</strong> (<code>0.8995</code>), 2. Bohm (<code>0.6788</code>).</li>
+                  <li><strong>Tek-Dünya Gerçekçiliği:</strong> 1. <strong>GRW</strong> (<code>0.8125</code>), 2. Bohm (<code>0.7577</code>).</li>
+                  <li><strong>Sonuç:</strong> <code>%23.4</code> yanlışlanabilirlik ağırlığının altında Everett, üstünde GRW kazanır.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 20: FAZ 8 LEGGETT-GARG & GRW SINIRLARI ==================== -->
+        <section class="slide" data-notes="Faz 8'de PyTorch complex128 üzerinde Leggett-Garg K3 zamansal makrogerçekçilik testi yapıldı ve gerçek dünyadaki GRW/CSL deney sınırları (Majorana X-ray, Vinante Cantilever, LISA Pathfinder, Fein madde-dalgası) haritalandı.">
+          <header class="slide-header">
+            <div>
+              <div class="slide-kicker">FAZ 8 · ZAMANSAL MAKROGERÇEKÇİLİK &amp; GERÇEK DENEY SINIRLARI</div>
+              <h2 class="slide-title">Leggett–Garg K₃ &amp; GRW Deneysel Dışlama Haritası</h2>
+            </div>
+            <div class="slide-subtitle">GRW gerçek laboratuvar sınırlarından sağ çıkıyor mu?</div>
+          </header>
+
+          <div class="slide-body">
+            <div class="grid-2">
+              <div class="card card-accent-cyan">
+                <div class="card-title">8A · Leggett–Garg Zamansal Sınırı (K₃)</div>
+                <ul class="card-list" style="gap: 8px;">
+                  <li><strong>Adam Ajanı Keşfi:</strong> <span class="math"><em>τ</em> = π/3</span>'te Lüders sınırını (<span class="math"><em>K</em><sub>3</sub><sup>*</sup> = 1.5000</span>) öğrenir (klasik sınır ≤ <code>1.0</code>).</li>
+                  <li><strong>GRW Zamansal Çöküşü:</strong> <span class="math"><em>N</em><sub>LG</sub> = 5.96</span> eşiğinde (ayrık <code>N = 6</code>) <code>1.0</code> altına düşer.</li>
+                </ul>
+              </div>
+              <div class="card card-accent-emerald">
+                <div class="card-title">8B · Gerçek GRW/CSL Parametre Uzayı</div>
+                <ul class="card-list" style="gap: 8px;">
+                  <li><strong>4 Deney Sınırı:</strong> Majorana X-ray, Vinante Cantilever, LISA Pathfinder, Fein madde-dalgası.</li>
+                  <li><strong>Sonuçlar:</strong> <strong>Adler 2007</strong> <code>ELENDİ</code>; <strong>GRW 1986</strong> <code>YAŞIYOR</code> (uzayın <code>%44.85</code>'i hayatta).</li>
+                  <li><strong>Bayesçi Güncelleme:</strong> Dışlama cezası geçiş eşiğini yukarı kaydırır: <span class="math"><em>w<sub>f</sub></em><sup>*</sup>: 0.2342 → 0.2615</span>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SLIDE 21: PROJENİN GERÇEK FAYDASI & CANLI KEŞİF ==================== -->
+        <section class="slide" data-notes="Son slaytta projenin gerçek dünyadaki 4 somut faydasını ve kendiniz nasıl keşfedebileceğinizi paylaşıyorum. İster lab_server.py ile interaktif web laboratuvarını başlatın, ister video_3d ile sinematik animasyonları izleyin, ister GitHub üzerinden tüm kodu ve 38/38 testi çalıştırın. Dinlediğiniz için teşekkürler!">
           <header class="slide-header">
             <div>
               <div class="slide-kicker">SONUÇ &amp; CANLI KEŞİF</div>
@@ -1158,18 +1257,18 @@
                 <div class="card-title">4 Somut Bilimsel &amp; Eğitsel Fayda</div>
                 <ul class="card-list" style="gap: 8px;">
                   <li><strong>1. Sezgisel Eğitim:</strong> Soyut yorum tartışmalarını görsel yörüngeler ve canlı sürgülerle somutlaştırır.</li>
-                  <li><strong>2. Biçimsel Karşılaştırma:</strong> Kripke mantığı ve Bell matrisiyle her yorumun bedelini netleştirir.</li>
+                  <li><strong>2. Biçimsel Karşılaştırma:</strong> Kripke mantığı, Bell matrisi ve Bayesçi puanlama ile her yorumun bedelini netleştirir.</li>
                   <li><strong>3. Sıfır-Döngüsellik:</strong> AST denetimiyle yapay zeka ajanlarının hile yapmadan fizik keşfetmesini sağlar.</li>
-                  <li><strong>4. Tekrarlanabilir Bilim:</strong> Sabit tohumlar, %95 güven aralıkları ve 23/23 testle şeffaf kanıt sunar.</li>
+                  <li><strong>4. Tekrarlanabilir Bilim:</strong> Sabit tohumlar, %95 güven aralıkları ve 38/38 testle şeffaf kanıt sunar.</li>
                 </ul>
               </div>
 
               <div class="card card-accent-emerald">
                 <div class="card-title">Kendiniz Keşfedin</div>
                 <ul class="card-list" style="gap: 10px;">
-                  <li><strong>İnteraktif Web Laboratuvarı:</strong><br><code>python lab_server.py</code> ile dekoherans, kesim ve Bell sürgülerini canlı oynayın.</li>
-                  <li><strong>3B Sinematik Görselleştirme:</strong><br><code>video_3d/</code> altındaki 6 bölümlük 3B render karelerini ve animasyonu inceleyin.</li>
-                  <li><strong>Otomatik Rapor &amp; Testler:</strong><br><code>pytest</code> (23/23) ve <code>reports/summary_report.md</code> ile tüm sayıları doğrulayın.</li>
+                  <li><strong>İnteraktif Web Laboratuvarı:</strong><br><code>python lab_server.py</code> ile Faz 1–8 arası tüm deneyleri canlı oynayın.</li>
+                  <li><strong>3B Sinematik Görselleştirme:</strong><br><code>video_3d/</code> altındaki 3B render karelerini ve animasyonu inceleyin.</li>
+                  <li><strong>Otomatik Rapor &amp; Testler:</strong><br><code>pytest</code> (38/38) ve <code>reports/summary_report.md</code> ile tüm sayıları doğrulayın.</li>
                   <li><strong>GitHub Deposu:</strong><br><code>quantum-agent-interpretations</code></li>
                 </ul>
               </div>
@@ -1184,7 +1283,7 @@
         <div class="hud-group">
           <button type="button" class="hud-btn" id="prevBtn" title="Önceki (Sol Ok)">← Önceki</button>
           <button type="button" class="hud-btn" id="nextBtn" title="Sonraki (Sağ Ok / Space)">Sonraki →</button>
-          <span class="hud-counter" id="slideCounter">1 / 18</span>
+          <span class="hud-counter" id="slideCounter">1 / 21</span>
         </div>
         <div class="hud-group">
           <button type="button" class="hud-btn" id="gridBtn" title="Izgara Görünümü (G)">Izgara [G]</button>
@@ -1207,7 +1306,7 @@
   <!-- Grid Overview Modal -->
   <div class="grid-modal" id="gridModal" aria-label="Tüm Slaytlar">
     <div class="grid-modal-header">
-      <h2 style="font-size: 18px; color: var(--accent-cyan); font-family: var(--font-mono);">TÜM SLAYTLAR (1 – 18)</h2>
+      <h2 style="font-size: 18px; color: var(--accent-cyan); font-family: var(--font-mono);">TÜM SLAYTLAR (1 – 21)</h2>
       <button type="button" class="hud-btn" id="closeGridBtn">Kapat [G / Esc]</button>
     </div>
     <div class="grid-modal-items" id="gridItems"></div>

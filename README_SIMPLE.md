@@ -7,7 +7,7 @@
 
 > "If you can't explain it simply, you don't understand it well enough." — Albert Einstein
 
-Quantum physics is usually hidden behind intimidating equations and century-old philosophical debates. In this guide—with zero math prerequisites—you will see through everyday analogies **what this project does, what the 5 major quantum interpretations claim, and what real numbers came out of our 5 computer experiments**.
+Quantum physics is usually hidden behind intimidating equations and century-old philosophical debates. In this guide—with zero math prerequisites—you will see through everyday analogies **what this project does, what the 7 major quantum interpretations claim, and what real numbers came out of our 8 computer experiments (Phases 0–8)**.
 
 ---
 
@@ -146,6 +146,8 @@ This project is not just abstract physics curiosity—it has concrete real-world
 | **Bohmian Trajectory** | The real, non-crossing path a particle follows while steered by an invisible pilot wave. | Phase 4 |
 | **Bell / CHSH Test** | The game testing whether reality obeys classical limits (75% / $`S=2`$) or quantum entanglement (85.4% / $`S=2.8284`$). | Phase 5 |
 | **Tsirelson Bound** | The highest theoretical score quantum physics can achieve in the Bell game ($`2\sqrt{2} \approx 2.8284`$). | Phase 5 |
+| **Bayesian / Occam Scorecard** | Comparing all 7 theories (adding RQM & Superdeterminism) by simplicity vs. testability: Everett leads below $`w_f^* = 0.2342`$, GRW above it. | Phase 6–7 |
+| **Leggett–Garg & GRW Exclusion** | Testing time-correlations ($`K_3 = 1.5`$) and real lab limits: Adler 2007 is ruled out while GRW 1986 survives (`44.85%` space), shifting $`w_f^*`$ to `0.2615`. | Phase 8 |
 
 ---
 

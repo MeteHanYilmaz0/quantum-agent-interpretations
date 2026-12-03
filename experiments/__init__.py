@@ -13,6 +13,7 @@ from experiments.phase4_double_slit_eraser import run_phase4_custom, run_phase4_
 from experiments.phase5_bell_chsh import run_phase5_custom, run_phase5_suite
 from experiments.phase6_everett_stress_test import run_phase6_custom, run_phase6_suite
 from experiments.phase7_bayesian_occam import run_phase7_custom, run_phase7_suite
+from experiments.phase8_leggett_garg_grw_bounds import run_phase8_custom, run_phase8_suite
 from experiments.stats_benchmark import run_multiseed_benchmark
 
 __all__ = [
@@ -33,4 +34,6 @@ __all__ = [
     "run_phase6_suite",
     "run_phase7_custom",
     "run_phase7_suite",
+    "run_phase8_custom",
+    "run_phase8_suite",
 ]

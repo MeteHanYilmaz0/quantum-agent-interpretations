@@ -3,12 +3,12 @@
 # 量子诠释智能体实验平台 (Quantum Interpretations Agent Lab)
 
 [![PyTorch complex128](https://img.shields.io/badge/PyTorch-complex128-EE4C2C?logo=pytorch&logoColor=white)](../core/quantum_kernel.py)
-[![Tests 23/23](https://img.shields.io/badge/pytest-23%2F23%20passed-2ea44f)](../tests/)
+[![Tests 38/38](https://img.shields.io/badge/pytest-38%2F38%20passed-2ea44f)](../tests/)
 [![AST Zero-Circularity](https://img.shields.io/badge/AST%20Audit-Zero--Circularity%20PASSED-0ea5e9)](../core/epistemic_boundary.py)
-[![5 Interpretations](https://img.shields.io/badge/Interpretations-5%20Backends-8b5cf6)](../backends/)
+[![7 Interpretations](https://img.shields.io/badge/Interpretations-7%20Backends-8b5cf6)](../backends/)
 [![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4)
 
-一个基于无循环论证（*non-circular*）、透明白盒（*glass-box*）PyTorch `complex128` 张量内核的实验研究平台，通过学习智能体、符号回归、谱指针基（*pointer-basis*）对齐、Kripke 模态逻辑验证器与反事实因果引擎，系统对比 **Everett（多世界）**、**哥本哈根（Copenhagen）**、**Bohm 力学（导航波）**、**GRW 自发坍缩** 与 **QBism** 五大定量物理诠释。
+一个基于无循环论证（*non-circular*）、透明白盒（*glass-box*）PyTorch `complex128` 张量内核的实验研究平台，涵盖 **第 0–8 阶段**，通过学习智能体、符号回归、谱指针基对齐、Kripke/Bell 模态逻辑验证器、贝叶斯/奥卡姆模型评估与反事实因果引擎，系统对比 **Everett（多世界）**、**哥本哈根**、**Bohm 力学**、**GRW 自发坍缩**、**QBism**、**关系量子力学（RQM）** 与 **超决定论（Superdeterminism）** 七大量子诠释。
 
 > **快速导航：**
 > - [通俗导读 (README_SIMPLE.md)](../README_SIMPLE.md) — 面向大众的简明科普总结
@@ -195,13 +195,21 @@ $$
 
 ---
 
+## 第 6–8 阶段扩展实验（压力测试、贝叶斯/奥卡姆评估与真实实验边界）
+
+- **第 6 阶段（Everett 玻恩规则压力测试，通过 3/4）：** 无理数纠缠方差以 $`O(1/M)`$ 收敛（斜率 `-0.96`），Kelly/CRRA 与 Qutrit（$`d=3`$，MSE `0.00000`）均通过，但非加性 `maximin_worst_case` 退化回 `1/2` 陷阱（`MSE_half = 0.00224`）。
+- **第 7 阶段（7 诠释 Bell 矩阵与贝叶斯/奥卡姆选择）：** 新增 **RQM**（违背 `R`）与 **超决定论**（违背 `I`，Tsirelson 需 $`M = 0.4142`$ / `0.77` bit 微调）。在 `balanced_scientific` 下 **Everett** 领先（`0.8200`）；在 `strict_falsifiability_popper` 下 **GRW** 领先（`0.8995`）；交叉阈值 $`w_f^* = 0.2342`$。
+- **第 8 阶段（Leggett–Garg** $`K_3`$ **与真实 GRW 实验边界）：** Adam 智能体发现 Lüders 界 $`K_3^* = 1.5000`$（$`N_{\mathrm{LG}} = 5.96`$）。结合 Majorana、Vinante、LISA Pathfinder 与 Fein 物质波边界，**Adler 2007** 被排除，**GRW 1986** 存活（`44.85%` 参数空间），贝叶斯交叉阈值上移至 `0.2615`。
+
+---
+
 ## 快速开始（可复现运行）
 
 ```bash
-# 1. 运行全部单元测试与物理深度测试 (23/23)
+# 1. 运行全部单元测试与物理深度测试 (38/38)
 pytest -v
 
-# 2. 运行第 0-5 阶段实验、多种子统计分析并生成 summary_report.md
+# 2. 运行第 0-8 阶段实验、多种子统计分析并生成 summary_report.md
 python run_all.py
 
 # 3. 启动交互式实验室服务器 (http://127.0.0.1:8765)

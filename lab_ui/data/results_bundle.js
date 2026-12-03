@@ -12063,6 +12063,960 @@ window.QUANTUM_LAB_RESULTS = {
       "falsifiability_crossover_weight": 0.2342
     }
   },
+  "phase8": {
+    "leggett_garg": {
+      "learned_tau": 1.04696,
+      "learned_K3": 1.5,
+      "classical_bound": 1.0,
+      "luders_bound": 1.5,
+      "optimal_tau": 1.047198,
+      "grw_lambda": 0.05,
+      "N_LG_critical": 5.957,
+      "first_discrete_crossing_N": 6,
+      "tau_sweep": [
+        {
+          "tau": 0.0,
+          "K3": 1.0
+        },
+        {
+          "tau": 0.04909,
+          "K3": 1.002406
+        },
+        {
+          "tau": 0.09817,
+          "K3": 1.009584
+        },
+        {
+          "tau": 0.14726,
+          "K3": 1.021413
+        },
+        {
+          "tau": 0.19635,
+          "K3": 1.037691
+        },
+        {
+          "tau": 0.24544,
+          "K3": 1.058141
+        },
+        {
+          "tau": 0.29452,
+          "K3": 1.082411
+        },
+        {
+          "tau": 0.34361,
+          "K3": 1.110078
+        },
+        {
+          "tau": 0.3927,
+          "K3": 1.140652
+        },
+        {
+          "tau": 0.44179,
+          "K3": 1.173585
+        },
+        {
+          "tau": 0.49087,
+          "K3": 1.208272
+        },
+        {
+          "tau": 0.53996,
+          "K3": 1.24406
+        },
+        {
+          "tau": 0.58905,
+          "K3": 1.280256
+        },
+        {
+          "tau": 0.63814,
+          "K3": 1.31613
+        },
+        {
+          "tau": 0.68722,
+          "K3": 1.350931
+        },
+        {
+          "tau": 0.73631,
+          "K3": 1.383885
+        },
+        {
+          "tau": 0.7854,
+          "K3": 1.414214
+        },
+        {
+          "tau": 0.83449,
+          "K3": 1.441135
+        },
+        {
+          "tau": 0.88357,
+          "K3": 1.463877
+        },
+        {
+          "tau": 0.93266,
+          "K3": 1.481683
+        },
+        {
+          "tau": 0.98175,
+          "K3": 1.493824
+        },
+        {
+          "tau": 1.03084,
+          "K3": 1.499602
+        },
+        {
+          "tau": 1.07992,
+          "K3": 1.498364
+        },
+        {
+          "tau": 1.12901,
+          "K3": 1.489503
+        },
+        {
+          "tau": 1.1781,
+          "K3": 1.472474
+        },
+        {
+          "tau": 1.22718,
+          "K3": 1.44679
+        },
+        {
+          "tau": 1.27627,
+          "K3": 1.412039
+        },
+        {
+          "tau": 1.32536,
+          "K3": 1.367882
+        },
+        {
+          "tau": 1.37445,
+          "K3": 1.31406
+        },
+        {
+          "tau": 1.42353,
+          "K3": 1.250401
+        },
+        {
+          "tau": 1.47262,
+          "K3": 1.17682
+        },
+        {
+          "tau": 1.52171,
+          "K3": 1.09332
+        },
+        {
+          "tau": 1.5708,
+          "K3": 1.0
+        },
+        {
+          "tau": 1.61988,
+          "K3": 0.897049
+        },
+        {
+          "tau": 1.66897,
+          "K3": 0.784751
+        },
+        {
+          "tau": 1.71806,
+          "K3": 0.663479
+        },
+        {
+          "tau": 1.76715,
+          "K3": 0.533699
+        },
+        {
+          "tau": 1.81623,
+          "K3": 0.395961
+        },
+        {
+          "tau": 1.86532,
+          "K3": 0.2509
+        },
+        {
+          "tau": 1.91441,
+          "K3": 0.099231
+        },
+        {
+          "tau": 1.9635,
+          "K3": -0.05826
+        },
+        {
+          "tau": 2.01258,
+          "K3": -0.220717
+        },
+        {
+          "tau": 2.06167,
+          "K3": -0.387223
+        },
+        {
+          "tau": 2.11076,
+          "K3": -0.556809
+        },
+        {
+          "tau": 2.15984,
+          "K3": -0.728457
+        },
+        {
+          "tau": 2.20893,
+          "K3": -0.901114
+        },
+        {
+          "tau": 2.25802,
+          "K3": -1.073696
+        },
+        {
+          "tau": 2.30711,
+          "K3": -1.245101
+        },
+        {
+          "tau": 2.35619,
+          "K3": -1.414214
+        },
+        {
+          "tau": 2.40528,
+          "K3": -1.579919
+        },
+        {
+          "tau": 2.45437,
+          "K3": -1.741111
+        },
+        {
+          "tau": 2.50346,
+          "K3": -1.8967
+        },
+        {
+          "tau": 2.55254,
+          "K3": -2.045623
+        },
+        {
+          "tau": 2.60163,
+          "K3": -2.186854
+        },
+        {
+          "tau": 2.65072,
+          "K3": -2.319413
+        },
+        {
+          "tau": 2.69981,
+          "K3": -2.442372
+        },
+        {
+          "tau": 2.74889,
+          "K3": -2.554866
+        },
+        {
+          "tau": 2.79798,
+          "K3": -2.656099
+        },
+        {
+          "tau": 2.84707,
+          "K3": -2.74535
+        },
+        {
+          "tau": 2.89616,
+          "K3": -2.821984
+        },
+        {
+          "tau": 2.94524,
+          "K3": -2.88545
+        },
+        {
+          "tau": 2.99433,
+          "K3": -2.935293
+        },
+        {
+          "tau": 3.04342,
+          "K3": -2.971155
+        },
+        {
+          "tau": 3.09251,
+          "K3": -2.992776
+        },
+        {
+          "tau": 3.14159,
+          "K3": -3.0
+        }
+      ],
+      "grw_n_sweep": [
+        {
+          "N": 1,
+          "K3_grw": 1.399276,
+          "violates_macrorealism": true
+        },
+        {
+          "N": 2,
+          "K3_grw": 1.306096,
+          "violates_macrorealism": true
+        },
+        {
+          "N": 3,
+          "K3_grw": 1.219837,
+          "violates_macrorealism": true
+        },
+        {
+          "N": 4,
+          "K3_grw": 1.139931,
+          "violates_macrorealism": true
+        },
+        {
+          "N": 5,
+          "K3_grw": 1.065858,
+          "violates_macrorealism": true
+        },
+        {
+          "N": 6,
+          "K3_grw": 0.997147,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 7,
+          "K3_grw": 0.933366,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 8,
+          "K3_grw": 0.874124,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 9,
+          "K3_grw": 0.819059,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 10,
+          "K3_grw": 0.767845,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 11,
+          "K3_grw": 0.720181,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 12,
+          "K3_grw": 0.675793,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 13,
+          "K3_grw": 0.63443,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 14,
+          "K3_grw": 0.595862,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 15,
+          "K3_grw": 0.559878,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 16,
+          "K3_grw": 0.526285,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 17,
+          "K3_grw": 0.494907,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 18,
+          "K3_grw": 0.465579,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 19,
+          "K3_grw": 0.438153,
+          "violates_macrorealism": false
+        },
+        {
+          "N": 20,
+          "K3_grw": 0.412492,
+          "violates_macrorealism": false
+        }
+      ]
+    },
+    "grw_exclusion": {
+      "grid_shape": [
+        41,
+        41
+      ],
+      "total_points": 1681,
+      "surviving_points": 754,
+      "surviving_fraction": 0.448543,
+      "excluded_fraction": 0.551457,
+      "boundary_curves": [
+        {
+          "log_rc": -8.0,
+          "xray_majorana": -12.28,
+          "cantilever_vinante": -9.2,
+          "lisa_pathfinder": -5.0,
+          "matter_wave_fein": -6.0,
+          "theoretical_macro_lower": -19.0
+        },
+        {
+          "log_rc": -7.9,
+          "xray_majorana": -12.08,
+          "cantilever_vinante": -9.35,
+          "lisa_pathfinder": -5.2,
+          "matter_wave_fein": -6.1,
+          "theoretical_macro_lower": -18.8
+        },
+        {
+          "log_rc": -7.8,
+          "xray_majorana": -11.88,
+          "cantilever_vinante": -9.5,
+          "lisa_pathfinder": -5.4,
+          "matter_wave_fein": -6.2,
+          "theoretical_macro_lower": -18.6
+        },
+        {
+          "log_rc": -7.7,
+          "xray_majorana": -11.68,
+          "cantilever_vinante": -9.65,
+          "lisa_pathfinder": -5.6,
+          "matter_wave_fein": -6.3,
+          "theoretical_macro_lower": -18.4
+        },
+        {
+          "log_rc": -7.6,
+          "xray_majorana": -11.48,
+          "cantilever_vinante": -9.8,
+          "lisa_pathfinder": -5.8,
+          "matter_wave_fein": -6.4,
+          "theoretical_macro_lower": -18.2
+        },
+        {
+          "log_rc": -7.5,
+          "xray_majorana": -11.28,
+          "cantilever_vinante": -9.95,
+          "lisa_pathfinder": -6.0,
+          "matter_wave_fein": -6.5,
+          "theoretical_macro_lower": -18.0
+        },
+        {
+          "log_rc": -7.4,
+          "xray_majorana": -11.08,
+          "cantilever_vinante": -10.1,
+          "lisa_pathfinder": -6.2,
+          "matter_wave_fein": -6.6,
+          "theoretical_macro_lower": -17.8
+        },
+        {
+          "log_rc": -7.3,
+          "xray_majorana": -10.88,
+          "cantilever_vinante": -10.25,
+          "lisa_pathfinder": -6.4,
+          "matter_wave_fein": -6.7,
+          "theoretical_macro_lower": -17.6
+        },
+        {
+          "log_rc": -7.2,
+          "xray_majorana": -10.68,
+          "cantilever_vinante": -10.4,
+          "lisa_pathfinder": -6.6,
+          "matter_wave_fein": -6.8,
+          "theoretical_macro_lower": -17.4
+        },
+        {
+          "log_rc": -7.1,
+          "xray_majorana": -10.48,
+          "cantilever_vinante": -10.55,
+          "lisa_pathfinder": -6.8,
+          "matter_wave_fein": -6.9,
+          "theoretical_macro_lower": -17.2
+        },
+        {
+          "log_rc": -7.0,
+          "xray_majorana": -10.28,
+          "cantilever_vinante": -10.7,
+          "lisa_pathfinder": -7.0,
+          "matter_wave_fein": -7.0,
+          "theoretical_macro_lower": -17.0
+        },
+        {
+          "log_rc": -6.9,
+          "xray_majorana": -10.08,
+          "cantilever_vinante": -10.55,
+          "lisa_pathfinder": -7.2,
+          "matter_wave_fein": -6.9,
+          "theoretical_macro_lower": -16.95
+        },
+        {
+          "log_rc": -6.8,
+          "xray_majorana": -9.88,
+          "cantilever_vinante": -10.4,
+          "lisa_pathfinder": -7.4,
+          "matter_wave_fein": -6.8,
+          "theoretical_macro_lower": -16.9
+        },
+        {
+          "log_rc": -6.7,
+          "xray_majorana": -9.68,
+          "cantilever_vinante": -10.25,
+          "lisa_pathfinder": -7.6,
+          "matter_wave_fein": -6.7,
+          "theoretical_macro_lower": -16.85
+        },
+        {
+          "log_rc": -6.6,
+          "xray_majorana": -9.48,
+          "cantilever_vinante": -10.1,
+          "lisa_pathfinder": -7.8,
+          "matter_wave_fein": -6.6,
+          "theoretical_macro_lower": -16.8
+        },
+        {
+          "log_rc": -6.5,
+          "xray_majorana": -9.28,
+          "cantilever_vinante": -9.95,
+          "lisa_pathfinder": -8.0,
+          "matter_wave_fein": -6.5,
+          "theoretical_macro_lower": -16.75
+        },
+        {
+          "log_rc": -6.4,
+          "xray_majorana": -9.08,
+          "cantilever_vinante": -9.8,
+          "lisa_pathfinder": -8.2,
+          "matter_wave_fein": -6.4,
+          "theoretical_macro_lower": -16.7
+        },
+        {
+          "log_rc": -6.3,
+          "xray_majorana": -8.88,
+          "cantilever_vinante": -9.65,
+          "lisa_pathfinder": -8.4,
+          "matter_wave_fein": -6.3,
+          "theoretical_macro_lower": -16.65
+        },
+        {
+          "log_rc": -6.2,
+          "xray_majorana": -8.68,
+          "cantilever_vinante": -9.5,
+          "lisa_pathfinder": -8.6,
+          "matter_wave_fein": -6.2,
+          "theoretical_macro_lower": -16.6
+        },
+        {
+          "log_rc": -6.1,
+          "xray_majorana": -8.48,
+          "cantilever_vinante": -9.35,
+          "lisa_pathfinder": -8.8,
+          "matter_wave_fein": -6.1,
+          "theoretical_macro_lower": -16.55
+        },
+        {
+          "log_rc": -6.0,
+          "xray_majorana": -8.28,
+          "cantilever_vinante": -9.2,
+          "lisa_pathfinder": -9.0,
+          "matter_wave_fein": -6.0,
+          "theoretical_macro_lower": -16.5
+        },
+        {
+          "log_rc": -5.9,
+          "xray_majorana": -8.08,
+          "cantilever_vinante": -9.05,
+          "lisa_pathfinder": -9.2,
+          "matter_wave_fein": -5.9,
+          "theoretical_macro_lower": -16.45
+        },
+        {
+          "log_rc": -5.8,
+          "xray_majorana": -7.88,
+          "cantilever_vinante": -8.9,
+          "lisa_pathfinder": -9.4,
+          "matter_wave_fein": -5.8,
+          "theoretical_macro_lower": -16.4
+        },
+        {
+          "log_rc": -5.7,
+          "xray_majorana": -7.68,
+          "cantilever_vinante": -8.75,
+          "lisa_pathfinder": -9.6,
+          "matter_wave_fein": -5.7,
+          "theoretical_macro_lower": -16.35
+        },
+        {
+          "log_rc": -5.6,
+          "xray_majorana": -7.48,
+          "cantilever_vinante": -8.6,
+          "lisa_pathfinder": -9.8,
+          "matter_wave_fein": -5.6,
+          "theoretical_macro_lower": -16.3
+        },
+        {
+          "log_rc": -5.5,
+          "xray_majorana": -7.28,
+          "cantilever_vinante": -8.45,
+          "lisa_pathfinder": -10.0,
+          "matter_wave_fein": -5.5,
+          "theoretical_macro_lower": -16.25
+        },
+        {
+          "log_rc": -5.4,
+          "xray_majorana": -7.08,
+          "cantilever_vinante": -8.3,
+          "lisa_pathfinder": -10.2,
+          "matter_wave_fein": -5.4,
+          "theoretical_macro_lower": -16.2
+        },
+        {
+          "log_rc": -5.3,
+          "xray_majorana": -6.88,
+          "cantilever_vinante": -8.15,
+          "lisa_pathfinder": -10.4,
+          "matter_wave_fein": -5.3,
+          "theoretical_macro_lower": -16.15
+        },
+        {
+          "log_rc": -5.2,
+          "xray_majorana": -6.68,
+          "cantilever_vinante": -8.0,
+          "lisa_pathfinder": -10.6,
+          "matter_wave_fein": -5.2,
+          "theoretical_macro_lower": -16.1
+        },
+        {
+          "log_rc": -5.1,
+          "xray_majorana": -6.48,
+          "cantilever_vinante": -7.85,
+          "lisa_pathfinder": -10.8,
+          "matter_wave_fein": -5.1,
+          "theoretical_macro_lower": -16.05
+        },
+        {
+          "log_rc": -5.0,
+          "xray_majorana": -6.28,
+          "cantilever_vinante": -7.7,
+          "lisa_pathfinder": -11.0,
+          "matter_wave_fein": -5.0,
+          "theoretical_macro_lower": -16.0
+        },
+        {
+          "log_rc": -4.9,
+          "xray_majorana": -6.08,
+          "cantilever_vinante": -7.55,
+          "lisa_pathfinder": -10.8,
+          "matter_wave_fein": -4.9,
+          "theoretical_macro_lower": -15.95
+        },
+        {
+          "log_rc": -4.8,
+          "xray_majorana": -5.88,
+          "cantilever_vinante": -7.4,
+          "lisa_pathfinder": -10.6,
+          "matter_wave_fein": -4.8,
+          "theoretical_macro_lower": -15.9
+        },
+        {
+          "log_rc": -4.7,
+          "xray_majorana": -5.68,
+          "cantilever_vinante": -7.25,
+          "lisa_pathfinder": -10.4,
+          "matter_wave_fein": -4.7,
+          "theoretical_macro_lower": -15.85
+        },
+        {
+          "log_rc": -4.6,
+          "xray_majorana": -5.48,
+          "cantilever_vinante": -7.1,
+          "lisa_pathfinder": -10.2,
+          "matter_wave_fein": -4.6,
+          "theoretical_macro_lower": -15.8
+        },
+        {
+          "log_rc": -4.5,
+          "xray_majorana": -5.28,
+          "cantilever_vinante": -6.95,
+          "lisa_pathfinder": -10.0,
+          "matter_wave_fein": -4.5,
+          "theoretical_macro_lower": -15.75
+        },
+        {
+          "log_rc": -4.4,
+          "xray_majorana": -5.08,
+          "cantilever_vinante": -6.8,
+          "lisa_pathfinder": -9.8,
+          "matter_wave_fein": -4.4,
+          "theoretical_macro_lower": -15.7
+        },
+        {
+          "log_rc": -4.3,
+          "xray_majorana": -4.88,
+          "cantilever_vinante": -6.65,
+          "lisa_pathfinder": -9.6,
+          "matter_wave_fein": -4.3,
+          "theoretical_macro_lower": -15.65
+        },
+        {
+          "log_rc": -4.2,
+          "xray_majorana": -4.68,
+          "cantilever_vinante": -6.5,
+          "lisa_pathfinder": -9.4,
+          "matter_wave_fein": -4.2,
+          "theoretical_macro_lower": -15.6
+        },
+        {
+          "log_rc": -4.1,
+          "xray_majorana": -4.48,
+          "cantilever_vinante": -6.35,
+          "lisa_pathfinder": -9.2,
+          "matter_wave_fein": -4.1,
+          "theoretical_macro_lower": -15.55
+        },
+        {
+          "log_rc": -4.0,
+          "xray_majorana": -4.28,
+          "cantilever_vinante": -6.2,
+          "lisa_pathfinder": -9.0,
+          "matter_wave_fein": -4.0,
+          "theoretical_macro_lower": -15.5
+        }
+      ],
+      "benchmarks": {
+        "adler_2007": {
+          "log_rc": -7.0,
+          "log_lam": -8.0,
+          "survived": false,
+          "excluded_by": [
+            "xray_majorana",
+            "cantilever_vinante"
+          ]
+        },
+        "grw_1986": {
+          "log_rc": -7.0,
+          "log_lam": -16.0,
+          "survived": true,
+          "excluded_by": []
+        }
+      }
+    },
+    "bayesian_update": {
+      "grw_fit_pre": 0.91,
+      "grw_fit_post": 0.8273,
+      "pre_phase8_crossover": 0.2342,
+      "post_phase8_crossover": 0.2615,
+      "profiles": {
+        "balanced_scientific": {
+          "weights": {
+            "empirical_fit": 0.35,
+            "occam_parsimony": 0.25,
+            "axiom_preservation": 0.2,
+            "falsifiability": 0.2
+          },
+          "single_world_multiplier": 1.0,
+          "scores": {
+            "everett": 0.82,
+            "grw": 0.7576,
+            "bohm": 0.7438,
+            "qbism": 0.7305,
+            "rqm": 0.7385,
+            "copenhagen": 0.694,
+            "superdeterminism": 0.495
+          },
+          "ranking": [
+            {
+              "interpretation": "everett",
+              "score": 0.82
+            },
+            {
+              "interpretation": "grw",
+              "score": 0.7576
+            },
+            {
+              "interpretation": "bohm",
+              "score": 0.7438
+            },
+            {
+              "interpretation": "rqm",
+              "score": 0.7385
+            },
+            {
+              "interpretation": "qbism",
+              "score": 0.7305
+            },
+            {
+              "interpretation": "copenhagen",
+              "score": 0.694
+            },
+            {
+              "interpretation": "superdeterminism",
+              "score": 0.495
+            }
+          ],
+          "winner": "everett",
+          "winner_score": 0.82,
+          "label": "Balanced Scientific (Occam + Fit + Axioms + Falsifiability)"
+        },
+        "strict_falsifiability_popper": {
+          "weights": {
+            "empirical_fit": 0.25,
+            "occam_parsimony": 0.1,
+            "axiom_preservation": 0.1,
+            "falsifiability": 0.55
+          },
+          "single_world_multiplier": 1.0,
+          "scores": {
+            "everett": 0.5725,
+            "grw": 0.8788,
+            "bohm": 0.6788,
+            "qbism": 0.5085,
+            "rqm": 0.5215,
+            "copenhagen": 0.5595,
+            "superdeterminism": 0.3475
+          },
+          "ranking": [
+            {
+              "interpretation": "grw",
+              "score": 0.8788
+            },
+            {
+              "interpretation": "bohm",
+              "score": 0.6788
+            },
+            {
+              "interpretation": "everett",
+              "score": 0.5725
+            },
+            {
+              "interpretation": "copenhagen",
+              "score": 0.5595
+            },
+            {
+              "interpretation": "rqm",
+              "score": 0.5215
+            },
+            {
+              "interpretation": "qbism",
+              "score": 0.5085
+            },
+            {
+              "interpretation": "superdeterminism",
+              "score": 0.3475
+            }
+          ],
+          "winner": "grw",
+          "winner_score": 0.8788,
+          "label": "Strict Falsifiability (Popperian Empirical Testability)"
+        },
+        "single_world_realism": {
+          "weights": {
+            "empirical_fit": 0.35,
+            "occam_parsimony": 0.15,
+            "axiom_preservation": 0.3,
+            "falsifiability": 0.2
+          },
+          "single_world_multiplier": 0.72,
+          "scores": {
+            "everett": 0.5796,
+            "grw": 0.7836,
+            "bohm": 0.7577,
+            "qbism": 0.7305,
+            "rqm": 0.7405,
+            "copenhagen": 0.702,
+            "superdeterminism": 0.505
+          },
+          "ranking": [
+            {
+              "interpretation": "grw",
+              "score": 0.7836
+            },
+            {
+              "interpretation": "bohm",
+              "score": 0.7577
+            },
+            {
+              "interpretation": "rqm",
+              "score": 0.7405
+            },
+            {
+              "interpretation": "qbism",
+              "score": 0.7305
+            },
+            {
+              "interpretation": "copenhagen",
+              "score": 0.702
+            },
+            {
+              "interpretation": "everett",
+              "score": 0.5796
+            },
+            {
+              "interpretation": "superdeterminism",
+              "score": 0.505
+            }
+          ],
+          "winner": "grw",
+          "winner_score": 0.7836,
+          "label": "Single-World Realism (Penalizes Many-Worlds Branching)"
+        },
+        "epistemic_minimalism": {
+          "weights": {
+            "empirical_fit": 0.35,
+            "occam_parsimony": 0.35,
+            "axiom_preservation": 0.2,
+            "falsifiability": 0.1
+          },
+          "single_world_multiplier": 1.0,
+          "scores": {
+            "everett": 0.895,
+            "grw": 0.7056,
+            "bohm": 0.7468,
+            "qbism": 0.7885,
+            "rqm": 0.7945,
+            "copenhagen": 0.721,
+            "superdeterminism": 0.52
+          },
+          "ranking": [
+            {
+              "interpretation": "everett",
+              "score": 0.895
+            },
+            {
+              "interpretation": "rqm",
+              "score": 0.7945
+            },
+            {
+              "interpretation": "qbism",
+              "score": 0.7885
+            },
+            {
+              "interpretation": "bohm",
+              "score": 0.7468
+            },
+            {
+              "interpretation": "copenhagen",
+              "score": 0.721
+            },
+            {
+              "interpretation": "grw",
+              "score": 0.7056
+            },
+            {
+              "interpretation": "superdeterminism",
+              "score": 0.52
+            }
+          ],
+          "winner": "everett",
+          "winner_score": 0.895,
+          "label": "Epistemic Minimalism (Maximum Parsimony & Fit)"
+        }
+      },
+      "interpretation_order": [
+        "everett",
+        "grw",
+        "bohm",
+        "qbism",
+        "rqm",
+        "copenhagen",
+        "superdeterminism"
+      ]
+    }
+  },
   "bell_axioms": {
     "classical_lhv": {
       "interpretation": "classical_lhv",
@@ -12332,6 +13286,19 @@ window.QUANTUM_LAB_RESULTS = {
       "superdeterminism_tsirelson_M": 0.41421356237309515,
       "superdeterminism_fine_tuning_bits": 0.7715533031636123,
       "causal_statement": "Under balanced_scientific priors (falsifiability=0.20), everett leads (0.8200). Intervening on epistemic prior to increase falsifiability weight above 0.2342 flips the winner to grw (0.8995 under Popperian 0.55). Intervening with single_world_realism selects grw (0.8125). Superdeterminism matches Tsirelson S=2.8284 only by violating Measurement Independence (I) with M=0.4142 (0.77 fine-tuning bits)."
+    },
+    "phase8": {
+      "learned_K3": 1.5,
+      "learned_tau": 1.04696,
+      "N_LG_critical": 5.957,
+      "first_discrete_crossing_N": 6,
+      "surviving_fraction": 0.448543,
+      "excluded_fraction": 0.551457,
+      "adler_2007_survived": false,
+      "grw_1986_survived": true,
+      "pre_phase8_crossover": 0.2342,
+      "post_phase8_crossover": 0.2615,
+      "causal_statement": "Differentiable Adam agent discovers Luders bound K3=1.5000 at tau=1.0470 (classical macrorealism <= 1.0). Under GRW collapse (lambda=0.05), K3 drops below 1.0 at N_LG=5.96 (discrete N=6). Real-world CSL/GRW exclusion bounds eliminate 55.1% of parameter space (Adler 2007 ruled out; GRW 1986 survives), shifting the Bayesian falsifiability crossover from 0.2342 to 0.2615."
     }
   }
 };

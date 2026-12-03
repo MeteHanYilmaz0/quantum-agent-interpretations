@@ -16,6 +16,7 @@ from experiments.phase4_double_slit_eraser import run_phase4_suite
 from experiments.phase5_bell_chsh import run_phase5_suite
 from experiments.phase6_everett_stress_test import run_phase6_suite
 from experiments.phase7_bayesian_occam import run_phase7_suite
+from experiments.phase8_leggett_garg_grw_bounds import run_phase8_suite
 from experiments.stats_benchmark import run_multiseed_benchmark
 from explain.counterfactual import (
     run_phase1_counterfactuals,
@@ -25,6 +26,7 @@ from explain.counterfactual import (
     run_phase5_counterfactuals,
     run_phase6_counterfactuals,
     run_phase7_counterfactuals,
+    run_phase8_counterfactuals,
 )
 from explain.epistemic_logic import verify_bell_chsh_axioms, verify_frauchiger_renner_kripke
 
@@ -184,6 +186,20 @@ def _build_markdown_report(results: dict) -> str:
         ]
     )
 
+    cf8 = results["counterfactuals"]["phase8"]
+    lines.extend(
+        [
+            "",
+            "## Faz 8: Leggett–Garg Zamansal Makrogerçekçilik ve Gerçek GRW Deney Sınırları",
+            f"- **Öğrenilen Leggett–Garg** ($`K_3^*$): `{cf8['learned_K3']:.4f}` (Lüders Sınırı: `1.5000`, Klasik Sınır: `1.0000`, $`\\tau = {cf8['learned_tau']:.4f}`$)",
+            f"- **GRW Zamansal Çöküş Eşiği** ($`N_{{\\mathrm{{LG}}}}`$): `{cf8['N_LG_critical']:.2f}` (ilk ayrık geçiş: `N = {cf8['first_discrete_crossing_N']}`)",
+            f"- **Gerçek GRW/CSL Parametre Uzayı:** Hayatta kalan bölge = `{100.0 * cf8['surviving_fraction']:.2f}%` | Elenen bölge = `{100.0 * cf8['excluded_fraction']:.2f}%`",
+            f"- **Literatür Kriterleri:** Adler 2007 (`survived={cf8['adler_2007_survived']}` — ELENDİ) | GRW 1986 (`survived={cf8['grw_1986_survived']}` — YAŞIYOR)",
+            f"- **Faz 8 Sonrası Bayesçi Geçiş Eşiği:** $`w_f^*`$: `{cf8['pre_phase8_crossover']:.4f}` → `{cf8['post_phase8_crossover']:.4f}`",
+            f"- **Nedensel Çıkarım:** {cf8['causal_statement']}",
+        ]
+    )
+
     return "\n".join(lines) + "\n"
 
 
@@ -281,6 +297,14 @@ def main() -> None:
         f"crossover_w_f={cf7['falsifiability_crossover_weight']:.4f}"
     )
 
+    phase8 = run_phase8_suite(existing_results=partial_results, seed=42)
+    cf8 = run_phase8_counterfactuals(phase8)
+    print(
+        f"[Phase 8]  learned_K3={cf8['learned_K3']:.4f} | N_LG={cf8['N_LG_critical']:.2f} | "
+        f"surviving={100.0 * cf8['surviving_fraction']:.2f}% | "
+        f"crossover={cf8['pre_phase8_crossover']:.4f}->{cf8['post_phase8_crossover']:.4f}"
+    )
+
     results = {
         "phase0_audit": audit,
         "phase1": phase1,
@@ -293,6 +317,7 @@ def main() -> None:
         "phase5": phase5,
         "phase6": phase6,
         "phase7": phase7,
+        "phase8": phase8,
         "bell_axioms": bell_axioms,
         "counterfactuals": {
             "phase1": cf1,
@@ -302,6 +327,7 @@ def main() -> None:
             "phase5": cf5,
             "phase6": cf6,
             "phase7": cf7,
+            "phase8": cf8,
         },
     }
 

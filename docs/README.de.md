@@ -3,12 +3,12 @@
 # Quanteninterpretationen mit Agenten testen (Quantum Interpretations Agent Lab)
 
 [![PyTorch complex128](https://img.shields.io/badge/PyTorch-complex128-EE4C2C?logo=pytorch&logoColor=white)](../core/quantum_kernel.py)
-[![Tests 23/23](https://img.shields.io/badge/pytest-23%2F23%20passed-2ea44f)](../tests/)
+[![Tests 38/38](https://img.shields.io/badge/pytest-38%2F38%20passed-2ea44f)](../tests/)
 [![AST Zero-Circularity](https://img.shields.io/badge/AST%20Audit-Zero--Circularity%20PASSED-0ea5e9)](../core/epistemic_boundary.py)
-[![5 Interpretations](https://img.shields.io/badge/Interpretations-5%20Backends-8b5cf6)](../backends/)
+[![7 Interpretations](https://img.shields.io/badge/Interpretations-7%20Backends-8b5cf6)](../backends/)
 [![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4)
 
-Eine experimentelle Forschungsplattform zum Vergleich von **Everett (Viele-Welten)**, **Kopenhagen**, **Bohmsche Mechanik (Pilotwelle)**, **GRW Spontaner Kollaps** und **QBism** auf einem zirkularitätsfreien (*non-circular*), transparenten (*glass-box*) PyTorch-`complex128`-Tensorkern — mittels lernender Agenten, symbolischer Regression, spektraler Pointer-Basis-Ausrichtung, Kripke-Modallogik-Prüfer und einer Engine für kontrafaktische Kausalität.
+Eine experimentelle Forschungsplattform zum Vergleich von **Everett (Viele-Welten)**, **Kopenhagen**, **Bohmsche Mechanik (Pilotwelle)**, **GRW Spontaner Kollaps**, **QBism**, **Relationale Quantenmechanik (RQM)** und **Superdeterminismus** über **Phasen 0–8** auf einem zirkularitätsfreien (*non-circular*), transparenten (*glass-box*) PyTorch-`complex128`-Tensorkern — mittels lernender Agenten, symbolischer Regression, spektraler Pointer-Basis-Ausrichtung, Kripke/Bell-Logikprüfern, Bayes/Occam-Modellauswahl und einer Engine für kontrafaktische Kausalität.
 
 > **Schnellzugriff:**
 > - [Einfache Einführung (README_SIMPLE.md)](../README_SIMPLE.md) — Verständlicher Überblick ohne Vorkenntnisse (Englisch)
@@ -195,13 +195,21 @@ $$
 
 ---
 
+## Phase 6 – Phase 8 Erweiterte Experimente (Stresstests, Bayes/Occam & Realgrenzen)
+
+- **Phase 6 (Everett Born-Stresstest, 3/4 bestanden):** Irrationale Envariance konvergiert mit $`O(1/M)`$ (Steigung `-0.96`), Kelly/CRRA und Qutrit ($`d=3`$, MSE `0.00000`) gelingen; nicht-additives `maximin_worst_case` kollabiert jedoch auf `1/2` (`MSE_half = 0.00224`).
+- **Phase 7 (7-Interpretationen-Bell-Matrix & Bayes/Occam):** Ergänzt **RQM** (`R`-Verletzung) und **Superdeterminismus** (`I`-Verletzung, $`M = 0.4142`$ / `0.77` Bit Fine-Tuning). Bei `balanced_scientific` führt **Everett** (`0.8200`), bei `strict_falsifiability_popper` führt **GRW** (`0.8995`); Übergangsschwelle $`w_f^* = 0.2342`$.
+- **Phase 8 (Leggett–Garg** $`K_3`$ **& Reale GRW-Grenzen):** Adam-Agent entdeckt die Lüders-Grenze $`K_3^* = 1.5000`$ ($`N_{\mathrm{LG}} = 5.96`$). Reale CSL/GRW-Schranken (Majorana, Vinante, LISA Pathfinder, Fein) schließen **Adler 2007** aus, während **GRW 1986** überlebt (`44.85%` Parameterraum), was die Bayes-Schwelle auf `0.2615` verschiebt.
+
+---
+
 ## Schnellstart (Reproduzierbare Ausführung)
 
 ```bash
-# 1. Alle Unit- und physikalischen Tiefentests ausführen (23/23)
+# 1. Alle Unit- und physikalischen Tiefentests ausführen (38/38)
 pytest -v
 
-# 2. Phase-0-bis-5-Experimente, Multi-Seed-Statistiken und summary_report.md generieren
+# 2. Phase-0-bis-8-Experimente, Multi-Seed-Statistiken und summary_report.md generieren
 python run_all.py
 
 # 3. Interaktiven Labor-Server starten (http://127.0.0.1:8765)

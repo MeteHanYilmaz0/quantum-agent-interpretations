@@ -99,3 +99,11 @@
 - **Yanlışlanabilirlik Geçiş Eşiği (Crossover):** $`w_f^* = 0.2342`$ (altında Everett, üstünde GRW öne geçer)
 - **Süperdeterminizm** ($`I`$ İhlali): Tsirelson $`S = 2\sqrt{2}`$ için ölçüm bağımlılığı $`M = 0.4142`$ ($`0.77`$ bit ince ayar)
 - **Nedensel Çıkarım:** Under balanced_scientific priors (falsifiability=0.20), everett leads (0.8200). Intervening on epistemic prior to increase falsifiability weight above 0.2342 flips the winner to grw (0.8995 under Popperian 0.55). Intervening with single_world_realism selects grw (0.8125). Superdeterminism matches Tsirelson S=2.8284 only by violating Measurement Independence (I) with M=0.4142 (0.77 fine-tuning bits).
+
+## Faz 8: Leggett–Garg Zamansal Makrogerçekçilik ve Gerçek GRW Deney Sınırları
+- **Öğrenilen Leggett–Garg** ($`K_3^*$): `1.5000` (Lüders Sınırı: `1.5000`, Klasik Sınır: `1.0000`, $`\tau = 1.0470`$)
+- **GRW Zamansal Çöküş Eşiği** ($`N_{\mathrm{LG}}`$): `5.96` (ilk ayrık geçiş: `N = 6`)
+- **Gerçek GRW/CSL Parametre Uzayı:** Hayatta kalan bölge = `44.85%` | Elenen bölge = `55.15%`
+- **Literatür Kriterleri:** Adler 2007 (`survived=False` — ELENDİ) | GRW 1986 (`survived=True` — YAŞIYOR)
+- **Faz 8 Sonrası Bayesçi Geçiş Eşiği:** $`w_f^*`$: `0.2342` → `0.2615`
+- **Nedensel Çıkarım:** Differentiable Adam agent discovers Luders bound K3=1.5000 at tau=1.0470 (classical macrorealism <= 1.0). Under GRW collapse (lambda=0.05), K3 drops below 1.0 at N_LG=5.96 (discrete N=6). Real-world CSL/GRW exclusion bounds eliminate 55.1% of parameter space (Adler 2007 ruled out; GRW 1986 survives), shifting the Bayesian falsifiability crossover from 0.2342 to 0.2615.

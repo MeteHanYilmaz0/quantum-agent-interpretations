@@ -3,12 +3,12 @@
 # Laboratorio de Agentes para Interpretaciones Cuánticas (Quantum Interpretations Agent Lab)
 
 [![PyTorch complex128](https://img.shields.io/badge/PyTorch-complex128-EE4C2C?logo=pytorch&logoColor=white)](../core/quantum_kernel.py)
-[![Tests 23/23](https://img.shields.io/badge/pytest-23%2F23%20passed-2ea44f)](../tests/)
+[![Tests 38/38](https://img.shields.io/badge/pytest-38%2F38%20passed-2ea44f)](../tests/)
 [![AST Zero-Circularity](https://img.shields.io/badge/AST%20Audit-Zero--Circularity%20PASSED-0ea5e9)](../core/epistemic_boundary.py)
-[![5 Interpretations](https://img.shields.io/badge/Interpretations-5%20Backends-8b5cf6)](../backends/)
+[![7 Interpretations](https://img.shields.io/badge/Interpretations-7%20Backends-8b5cf6)](../backends/)
 [![Three.js 3D](https://img.shields.io/badge/3D%20Visualization-Three.js%20%2B%20MP4-f59e0b)](https://metehanyilmaz0.github.io/quantum-agent-interpretations/video_3d/output/quantum_experiments_3d.mp4)
 
-Una plataforma de investigación experimental que compara las interpretaciones de **Everett (Mundos Múltiples)**, **Copenhague**, **Mecánica Bohmiana (Onda Piloto)**, **Colapso Espontáneo GRW** y **QBism** sobre un núcleo tensorial PyTorch `complex128` de caja transparente (*glass-box*) y libre de circularidad (*non-circular*), utilizando agentes de aprendizaje, regresión simbólica, alineación espectral de base puntero (*pointer-basis*), un verificador de lógica modal de Kripke y un motor de causalidad contrafáctica.
+Una plataforma de investigación experimental que compara **Everett (Mundos Múltiples)**, **Copenhague**, **Mecánica Bohmiana (Onda Piloto)**, **Colapso Espontáneo GRW**, **QBism**, **Mecánica Cuántica Relacional (RQM)** y **Superdeterminismo** a lo largo de las **Fases 0–8** sobre un núcleo tensorial PyTorch `complex128` de caja transparente (*glass-box*) y libre de circularidad (*non-circular*), utilizando agentes de aprendizaje, regresión simbólica, alineación espectral, verificadores Kripke/Bell, selección bayesiana/Occam y causalidad contrafáctica.
 
 > **Acceso Rápido:**
 > - [Explicación Simplificada (README_SIMPLE.md)](../README_SIMPLE.md) — Resumen accesible para todo público
@@ -195,13 +195,21 @@ $$
 
 ---
 
+## Fases 6 – 8 Experimentos Extendidos (Pruebas de Estrés, Bayes/Occam y Límites Reales)
+
+- **Fase 6 (Prueba de Estrés de Everett, 3/4 superadas):** La envarianza irracional converge como $`O(1/M)`$ (pendiente `-0.96`), Kelly/CRRA y Qutrit ($`d=3`$, MSE `0.00000`) superan el test, pero `maximin_worst_case` colapsa a `1/2` (`MSE_half = 0.00224`).
+- **Fase 7 (Matriz Bell de 7 Interpretaciones y Bayes/Occam):** Añade **RQM** (viola `R`) y **Superdeterminismo** (viola `I`, $`M = 0.4142`$ / `0.77` bits de ajuste fino). Con `balanced_scientific` lidera **Everett** (`0.8200`); con `strict_falsifiability_popper` lidera **GRW** (`0.8995`); umbral de cruce $`w_f^* = 0.2342`$.
+- **Fase 8 (Leggett–Garg** $`K_3`$ **y Límites Experimentales GRW):** El agente Adam descubre el límite de Lüders $`K_3^* = 1.5000`$ ($`N_{\mathrm{LG}} = 5.96`$). Los límites reales (Majorana, Vinante, LISA Pathfinder, Fein) descartan **Adler 2007** mientras **GRW 1986** sobrevive (`44.85%` del espacio), desplazando el cruce bayesiano a `0.2615`.
+
+---
+
 ## Inicio Rápido (Ejecución Reproducible)
 
 ```bash
-# 1. Ejecutar todas las pruebas unitarias y de profundidad física (23/23)
+# 1. Ejecutar todas las pruebas unitarias y de profundidad física (38/38)
 pytest -v
 
-# 2. Generar los experimentos de Fase 0-5, estadísticas multi-semilla y summary_report.md
+# 2. Generar los experimentos de Fase 0-8, estadísticas multi-semilla y summary_report.md
 python run_all.py
 
 # 3. Iniciar el servidor de laboratorio interactivo (http://127.0.0.1:8765)
